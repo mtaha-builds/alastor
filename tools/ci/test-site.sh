@@ -30,7 +30,6 @@ define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 defined( 'DISABLE_WP_CRON' ) || define( 'DISABLE_WP_CRON', true ); // The benchmark sets it before.
-define( 'AUTOMATIC_UPDATER_DISABLED', true );
 define( 'ALASTOR_VAULT_DIR', __DIR__ . '/wp-content/alastor-vault-test' );
 PHP
 run core install --url="$url" --title='ALASTOR tests' --admin_user=tester --admin_password="$(php -r 'echo bin2hex(random_bytes(16));')" --admin_email=tester@example.invalid --skip-email
