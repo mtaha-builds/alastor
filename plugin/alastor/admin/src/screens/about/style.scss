@@ -1,0 +1,9 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-about-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--al-6); align-items: center; color: var(--al-metal); & p { color: var(--al-text); } & .al-dim { color: var(--al-dim); margin-top: var(--al-3); } }
+.al-about-lead { font-size: var(--al-fs-20); line-height: 1.4; max-width: 56ch; }
+.al-about-text { max-width: var(--al-measure); }
+.al-about-url { overflow-wrap: anywhere; }
+.al-about-steps { counter-reset: step; display: grid; gap: var(--al-5); max-width: 760px; & > li { position: relative; padding-left: 40px; counter-increment: step; min-width: 0; } & > li::before { content: counter(step); position: absolute; left: 0; top: 0; color: var(--al-dim); font-size: var(--al-fs-20); line-height: 1.1; } & .al-row, & .al-codeblock { margin-top: var(--al-3); } }
+.al-about-commands { border-top: 1px solid var(--al-line); & > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--al-1) var(--al-5); align-items: center; padding: 6px 0; border-bottom: 1px solid var(--al-line); } & code { overflow-wrap: anywhere; } }
+@media (max-width: 782px) { .al-about-commands > li { grid-template-columns: minmax(0, 1fr); padding: var(--al-3) 0; } .al-about-head { grid-template-columns: minmax(0, 1fr); gap: var(--al-4); } }

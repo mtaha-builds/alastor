@@ -1,0 +1,225 @@
+{
+	"schema": 1,
+	"version": "1.0.0",
+	"updated": "2026-12-28",
+	"copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+	"rules": [
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-401",
+			"on": "path",
+			"code": true,
+			"severity": "high",
+			"confidence": "medium",
+			"title": "PHP file in the uploads folder",
+			"pattern": "(?:^|/)uploads/(?:.*/)?[^/]+\\.(?:php[0-9]?|phtml|phar|phps|pht)$",
+			"reason": "The uploads folder is for pictures and documents. A PHP file here can be opened by anyone and is a common way back in.",
+			"limitation": "A few plugins keep generated PHP files in uploads."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-402",
+			"on": "path",
+			"severity": "high",
+			"confidence": "high",
+			"title": "PHP file dressed up as something else",
+			"pattern": "\\.(?:jpe?g|png|gif|webp|ico|bmp|pdf|docx?|zip)\\.(?:php[0-9]?|phtml|phar|phps|pht)$",
+			"reason": "The name looks like a picture or document, but the server runs the file as PHP."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-403",
+			"on": "path",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "PHP ending in the middle of a file name",
+			"pattern": "\\.(?:php[0-9]?|phtml|phar|phps|pht)\\.(?:jpe?g|png|gif|webp|ico|bmp|pdf|zip|suspected)$",
+			"reason": "Some servers run a file as PHP when .php appears anywhere in its name."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-404",
+			"on": "path",
+			"code": true,
+			"data": false,
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Hidden PHP file",
+			"pattern": "(?:^|/)\\.(?!php-cs-fixer|phpstorm\\.meta)[^/]+\\.(?:php[0-9]?|phtml|phar|phps|pht)$",
+			"reason": "The name starts with a dot, so many file managers do not show the file."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-405",
+			"on": "path",
+			"severity": "low",
+			"confidence": "low",
+			"title": "Hidden PHP file with the name of a developer tool",
+			"pattern": "(?:^|/)\\.(?:php-cs-fixer|phpstorm\\.meta)[^/]*\\.(?:php[0-9]?|phtml|phar|phps|pht)$",
+			"reason": "Files with this name are normally settings of a developer tool. They are not needed on a live site."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-406",
+			"on": "path",
+			"code": true,
+			"severity": "high",
+			"confidence": "medium",
+			"title": "PHP file in a folder for pictures of WordPress",
+			"pattern": "^(?:wp-includes/(?:images|certificates)|wp-admin/(?:images|css))/(?:.*/)?[^/]+\\.(?:php[0-9]?|phtml|phar|phps|pht)$",
+			"reason": "WordPress has no PHP files in this folder."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-407",
+			"on": "path",
+			"code": true,
+			"data": false,
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Language file with program code",
+			"pattern": "^wp-content/languages/(?:.*/)?[^/]+\\.(?:php[0-9]?|phtml|phar|phps|pht)$",
+			"reason": "PHP files in the languages folder hold only translated texts. This one does more."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-LOC-408",
+			"on": "path",
+			"code": true,
+			"severity": "low",
+			"confidence": "low",
+			"title": "Extra PHP file next to WordPress",
+			"pattern": "^(?!(?:index|wp-(?:activate|blog-header|comments-post|config|config-sample|cron|links-opml|load|login|mail|settings|signup|trackback)|xmlrpc)\\.php$)[^/]+\\.php$",
+			"reason": "This file in the main folder is not part of WordPress. Your host or a tool may have put it there."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-IMG-411",
+			"in": [
+				"image",
+				"binary"
+			],
+			"severity": "high",
+			"confidence": "high",
+			"title": "Picture or document that contains PHP",
+			"pattern": "<\\?php[\\s/](?=[\\s\\S]{0,3000}?(?:\\$\\w+\\s*=|\\$_(?:GET|POST|REQUEST|COOKIE|SERVER|FILES)|\\b(?:ech[o]|ev[a]l|inclu[d]e|requ[i]re|funct[i]on|syst[e]m|ass[e]rt|base64[_]decode|file_put[_]contents|error_rep[o]rting)\\b))",
+			"flags": "i",
+			"hint": [
+				"<?php"
+			],
+			"reason": "PHP code is hidden inside a file that should hold only a picture or document. Another file can load and run it."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-SRV-421",
+			"in": [
+				"htaccess",
+				"ini"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Makes the server run pictures as PHP",
+			"pattern": "^\\s*(?:Add(?:Handler|Type)\\s+\\S*(?:php|x-httpd)\\S*\\s+[^\\r\\n]*\\.(?:jpe?g|png|gif|ico|txt|css|js|svg|webp)|<Files(?:Match)?\\s+[^>]*\\.\\(?(?:jpe?g|png|gif|ico|svg)[^>]*>\\s*(?:SetHandler|ForceType)\\s+\\S*php)",
+			"flags": "im",
+			"reason": "With this line, harmless looking files run as programs."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-SRV-422",
+			"in": [
+				"htaccess",
+				"ini"
+			],
+			"severity": "medium",
+			"confidence": "low",
+			"title": "Runs a file before every page",
+			"pattern": "^\\s*(?:php_value\\s+)?auto_(?:prep[e]nd|app[e]nd)_file\\s*[=\\s]\\s*(?!none\\b)[\"']?[^\\s\"';]+",
+			"flags": "im",
+			"reason": "The server runs the named file with every PHP page.",
+			"limitation": "Some security plugins and hosts use this line on purpose. Check the file it names."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "redirect",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-SRV-423",
+			"in": [
+				"htaccess"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Forwards visitors from search engines",
+			"patterns": [
+				"RewriteCond\\s+%\\{HTTP_REF[E]RER\\}\\s+[^\\r\\n]*(?:google|bing|yahoo|yandex)",
+				"RewriteR[u]le\\s+\\S+\\s+[\"']?https?://(?!%\\{)"
+			],
+			"window": 1500,
+			"flags": "i",
+			"reason": "Visitors who come from a search engine are sent to another website. The owner, who types the address, does not see it."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "location",
+			"group": "location",
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-SRV-424",
+			"in": [
+				"htaccess"
+			],
+			"only": "uploads",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Switches PHP on in the uploads folder",
+			"pattern": "^\\s*(?:php_flag\\s+engine\\s+on|(?:SetHandler|AddHandler|AddType)\\s+\\S*php)",
+			"flags": "im",
+			"reason": "The uploads folder should never run programs. This file allows it."
+		}
+	]
+}

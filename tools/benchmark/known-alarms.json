@@ -1,0 +1,4 @@
+{
+	"about": "False alarms that a person has looked at and that are accepted for now. Each needs a reason and a date. Remove an entry when its rule is corrected.",
+	"entries": []
+}

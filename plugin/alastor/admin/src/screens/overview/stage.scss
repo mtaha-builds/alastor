@@ -1,0 +1,102 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+/* ---------- The mark and the four planes around it ---------- */
+/* The room decides, not the window: beside the menu of WordPress there is less of it. */
+.al-stage-room { container: stage / inline-size; }
+.al-stage { --beside: 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 37cqi, 452px) minmax(0, 1fr); gap: 0 clamp(28px, 4cqi, 52px); align-items: start; & > div { min-width: 0; } }
+.al-stage__mid { grid-area: 1 / 2; display: grid; justify-items: center; gap: var(--al-5); }
+.al-stage__mark { width: min(100%, 372px); padding-top: 14px; }
+.al-stage__side { grid-area: 1 / 1; display: grid; gap: var(--al-6); & + & { grid-column: 3; } }
+
+.al-stage__say {
+	width: 100%; text-align: center; overflow-wrap: anywhere;
+	& h1 { font-size: 30px; line-height: 1.14; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance; }
+	& > p { margin-top: 10px; text-wrap: balance; } & > h1 + div { margin-top: var(--al-4); }
+	& > .al-notice { margin-top: var(--al-4); text-align: start; }
+}
+.al-stage__do { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--al-3); margin-top: 20px; &:empty { display: none; } & > .al-btn:not(.al-btn--facet) { height: 44px; padding-inline: 18px; } }
+.al .al-stage__small { margin-top: 14px; font-size: var(--al-fs-13); color: var(--al-dim); }
+.al-stage__progress { height: 2px; margin: 18px auto 0; max-width: 300px; overflow: hidden; background: var(--al-line-strong); & > i { display: block; height: 100%; background: var(--al-text); transform: scaleX(var(--p)); transform-origin: 0 50%; transition: transform 300ms linear; } }
+/* The eye already says where the work is, so the small line in the top bar is not a second light. */
+.al-app:has(.al-overview.is-working) .al-scanstate__line > i { background: var(--al-text); }
+.al-stage__already { margin-top: var(--al-4); padding: 12px 0 2px; border-top: 1px solid var(--al-line); }
+
+.al-urgent { display: grid; gap: 8px; margin-top: 14px; & > li { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 10px; } & > li > a:not(.al-tag) { display: inline-block; padding-block: 2px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--al-line-strong); text-underline-offset: 3px; &:hover { text-decoration-color: currentColor; } } & .al-path { flex-basis: 100%; color: var(--al-dim); font-size: var(--al-fs-13); } }
+
+/* ---------- One plane ---------- */
+.al-stage__plane { min-width: 0; & > h2 { padding-bottom: 9px; border-bottom: 1px solid var(--al-line-strong); font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: -0.005em; } & li { border-bottom: 1px solid var(--al-line); } }
+.al .al-stage__row {
+	display: grid; grid-template-columns: 12px minmax(0, auto) minmax(0, 1fr); align-items: center; gap: 0 10px; width: 100%; min-height: 37px; padding: 7px 2px; text-align: start; cursor: pointer; color: var(--al-dim);
+	& > .al-mark { justify-self: center; }
+	&:focus-visible { outline: 2px solid var(--al-focus); outline-offset: 1px; border-radius: 3px; }
+}
+.is-ok > .al-stage__row > .al-mark { opacity: 0.8; }
+.is-look > .al-stage__row > .al-mark, .is-part > .al-stage__row > .al-mark { color: var(--al-medium); }
+.is-bad > .al-stage__row > .al-mark { color: var(--al-critical); }
+.is-quiet > .al-stage__row > .al-mark { color: var(--al-dim); }
+:is(.is-near, .is-open) > .al-stage__row > .al-stage__name { text-decoration: underline; text-decoration-color: var(--al-amber); text-underline-offset: 4px; }
+.al-stage__name { color: var(--al-text); font-weight: 500; overflow-wrap: anywhere; .is-blank & { color: var(--al-dim); font-weight: 400; } }
+.al-stage__short { justify-self: end; text-align: end; font-size: var(--al-fs-13); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; .is-reading & { color: var(--al-text); } }
+.al-stage__line { grid-column: 2 / -1; font-size: var(--al-fs-13); line-height: 1.45; .is-bad & { color: var(--al-text); } }
+.al-stage__detail {
+	display: grid; gap: 10px; padding: 2px 2px 16px 24px; font-size: var(--al-fs-14);
+	& ul { display: grid; gap: 4px; } & a { display: inline-block; padding-block: 2px; }
+	& dl > div { display: flex; justify-content: space-between; gap: var(--al-3); padding: 4px 0; border-top: 1px solid var(--al-line); } & dt { color: var(--al-dim); } & dd { font-variant-numeric: tabular-nums; text-align: end; }
+}
+.al .al-stage__more { display: none; align-items: center; gap: 8px; width: 100%; min-height: 44px; color: var(--al-dim); font-size: var(--al-fs-13); text-align: start; cursor: pointer; &:focus-visible { outline: 2px solid var(--al-focus); outline-offset: 1px; } & > .al-icon { margin-inline-start: auto; } }
+.al-stage__sight { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; & > path { fill: none; stroke: var(--al-amber); stroke-width: 1.25; stroke-linejoin: round; } }
+
+/* ---------- Three questions, one picture ---------- */
+.al-stage__views {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--al-5); margin-top: var(--al-6); font-size: var(--al-fs-13); color: var(--al-dim);
+	& > div { display: flex; gap: var(--al-4); }
+	& button { min-height: 32px; padding: 0 1px; color: var(--al-dim); border-bottom: 2px solid transparent; cursor: pointer; &:hover { color: var(--al-text); } &[aria-pressed="true"] { color: var(--al-text); font-weight: 600; border-color: var(--al-text); } }
+}
+
+/* ---------- A claim opens its own proof ---------- */
+.al-claims { margin-top: 18px; display: grid; justify-items: center; gap: 2px; & > p { color: var(--al-dim); } }
+.al-claim { width: 100%; & > button { min-height: 30px; padding: 3px 4px; font-size: 15px; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--al-control); text-underline-offset: 5px; &:hover, .is-open > & { text-decoration-style: solid; } } }
+.al-claim__proof { margin: 8px 0 14px; text-align: start; font-size: var(--al-fs-14); & > ul { margin-bottom: 8px; & > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1px 12px; padding: 7px 0; border-bottom: 1px solid var(--al-line); & > a { flex: 1 1 140px; } & > .al-dim { flex: 1 0 100%; } } } & a { display: inline-block; padding-block: 2px; } }
+.al-limits { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--al-line); text-align: start; font-size: var(--al-fs-13); color: var(--al-dim); & > h2 { margin-bottom: 4px; font-size: var(--al-fs-13); font-weight: 600; color: var(--al-text); } & li { padding-block: 3px; } }
+
+/* ---------- The setup as sentences ---------- */
+.al-ask {
+	margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--al-line); text-align: start; display: grid; gap: 12px;
+	& h2 { font-size: var(--al-fs-16); font-weight: 600; } & > p { line-height: 2.5; }
+	& :is(input, select) { height: 30px; min-width: 0; max-width: 100%; margin: 0; padding: 0 6px; border: 0; border-bottom: 1px solid var(--al-control); border-radius: 0; background-color: var(--al-active); color: var(--al-text); font: inherit; font-weight: 500; line-height: 28px; &:focus-visible { outline: 2px solid var(--al-focus); outline-offset: 1px; } }
+	& select { appearance: auto; background-image: none; } & input { width: 240px; } /* WordPress paints its own arrow; one is enough. */
+}
+
+/* ---------- Before the first check ---------- */
+.is-blank .al-stage__side, .is-blank .al-stage__sight { display: none; }
+.is-blank .al-stage { grid-template-columns: minmax(0, 1fr); & > .al-stage__mid { grid-area: 1 / 1; justify-self: center; width: min(100%, 560px); } }
+.is-blank .al-stage__say > h1 { font-size: 34px; }
+.al-planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--al-5) var(--al-6); margin-top: var(--al-7); & > section { padding-top: 12px; border-top: 1px solid var(--al-line-strong); } & h2 { font-size: 15px; font-weight: 600; } & p { margin-top: 3px; color: var(--al-dim); font-size: var(--al-fs-14); } }
+
+.al-overview-lately { margin-top: var(--al-7); padding-top: var(--al-5); border-top: 1px solid var(--al-line); & > h2 { font-size: var(--al-fs-20); font-weight: 500; letter-spacing: -0.012em; } }
+.al-overview > .al-notice { margin-bottom: var(--al-5); }
+.al-overview-suggest { margin-top: var(--al-5); }
+
+/* The line of days without the watcher: its light belongs to the mark above. */
+.al-watch.is-plain { & .al-watch__stage { --gap: 0px; height: 132px; } & .al-watch__days { top: 0; } & .al-watch__line > i { display: none; } & .al-watch__now { visibility: hidden; } & .al-watch__detail { min-height: 0; } }
+
+@container stage (max-width: 899px) {
+	.al-stage { --beside: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--al-6); }
+	.al-stage__mid { grid-area: 1 / 1 / auto / -1; justify-self: center; width: min(100%, 520px); }
+	.al-stage__mark { width: 300px; }
+	.al-stage__side { grid-area: 2 / 1; & + & { grid-column: 2; } }
+}
+@container stage (max-width: 619px) {
+	.al-stage { display: flex; flex-direction: column; align-items: stretch; gap: var(--al-6); }
+	.al-stage__mid { width: 100%; gap: var(--al-4); }
+	.al-stage__mark { width: 208px; padding-top: 8px; .is-blank & { width: 236px; } }
+	.al-stage__say > h1, .is-blank .al-stage__say > h1 { font-size: 27px; }
+	.al-stage__do > .al-btn { flex: 1 1 0; justify-content: center; }
+	.al-stage__do:has(.al-btn--facet) { flex-direction: column; align-items: stretch; & > .al-btn { width: 100%; flex: none; } & > .al-btn--facet { height: 50px; justify-content: space-between; padding-inline-start: 20px; } }
+	.al-stage__plane:not(.is-all) li:is(.is-ok, .is-blank):not(.is-open) { display: none; }
+	.al .al-stage__more { display: flex; }
+	.al .al-stage__row { min-height: 44px; }
+	.al-stage__views > div { width: 100%; & button { min-height: 44px; } }
+	.al-claim > button { min-height: 40px; }
+	.al-ask input { width: 100%; }
+}

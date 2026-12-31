@@ -1,0 +1,57 @@
+# Does the scanner report honest code? Checks 100 packages from wordpress.org, once a week and before a release.
+# How to read it: docs/releases/automatic-tests.md. Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later
+name: False alarms
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: false-alarms-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    name: part ${{ matrix.part }} of 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: tests
+          MARIADB_DATABASE: alastor_tests
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      PART: ${{ matrix.part }}/4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/test-site
+        with:
+          php: '8.5'
+          wordpress: latest
+      - name: Check the packages
+        run: |
+          php tools/benchmark/false-alarms.php 5400 "$PART"
+          php tools/benchmark/false-alarms.php report >> "$GITHUB_STEP_SUMMARY"
+          php tools/benchmark/false-alarms.php gate "$PART"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: false-alarms-${{ matrix.part }}
+          path: ${{ runner.temp }}/bench/false-alarms.json
+          if-no-files-found: warn
+          retention-days: 30

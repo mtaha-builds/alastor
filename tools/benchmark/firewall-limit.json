@@ -1,0 +1,7 @@
+{
+    "about": "Time of the firewall rules for the ordinary requests, divided by the time of a fixed piece of work. Written by: php firewall.php limit set",
+    "ratio": 9.7438,
+    "rules": 43,
+    "php": "8.2.12",
+    "date": "2026-12-29"
+}

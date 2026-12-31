@@ -1,0 +1,110 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-overview-severities { display: flex; flex-wrap: wrap; gap: 4px var(--al-5); & > a:hover { text-decoration-color: currentColor; } & .al-tag { font-size: var(--al-fs-14); } }
+
+/* ---------- The next step ---------- */
+.al-overview-next {
+	display: flex; align-items: center; justify-content: space-between; gap: var(--al-5); padding: var(--al-5) 0; border-block: 1px solid var(--al-line);
+	& h2 { font-size: var(--al-fs-20); line-height: 1.3; font-weight: 500; letter-spacing: -0.012em; } & p { margin-top: 4px; max-width: 74ch; } & > div { min-width: 0; overflow-wrap: anywhere; } & > .al-btn { flex: none; }
+}
+
+/* ---------- The watcher ---------- */
+.al-watcher {
+	display: block; width: 116px; height: 128px; overflow: visible;
+	& .al-watcher__lids { transform-origin: 256px 308px; transition: transform var(--al-sheet) var(--al-ease); }
+	&.is-closed .al-watcher__lids { transform: scaleY(0.07); }
+	&.is-rest .al-watcher__lids { transform: scaleY(0.62); }
+	&.is-wide .al-watcher__lids { transform: scaleY(1.42); }
+	& .al-watcher__pupil { transform: translateX(calc(var(--look, 0) * 58px)); transition: transform var(--pace, 260ms) var(--al-ease-move); }
+	&.is-wide .al-watcher__pupil { transition-timing-function: linear; }
+}
+.al-watcher__iris { fill: #e8a552; }
+.al-watcher__glint { fill: #ffe2b4; }
+.al-watcher__dark { fill: #0b0b0c; }
+.al-watcher__plain { display: none; fill: var(--al-text); }
+/* The light metal loses its edge on paper, so there the mark is drawn in one colour. */
+@mixin paper { .al-watcher__metal { display: none; } .al-watcher__plain { display: block; } .al-watcher__iris { fill: var(--al-amber); } .al-watcher__glint { fill: var(--al-amber-core); } .al-watcher__dark { fill: var(--al-text); } }
+:root[data-al-theme="light"] { @include paper; }
+@media (prefers-color-scheme: light) { :root:not([data-al-theme="dark"]) { @include paper; } }
+
+/* ---------- The line of days ---------- */
+.al-watch { min-width: 0; }
+.al-watch__stage { --gap: 156px; --base: 28px; position: relative; height: 196px; overflow-x: clip; & > .al-watcher { position: absolute; left: 50%; bottom: calc(var(--base) + 22px); margin-left: -58px; } }
+.al-watch__days {
+	position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr); transition: opacity var(--al-slow);
+	& > div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+	.is-working & { opacity: 0.16; }
+}
+.al-watch__now { align-self: end; height: var(--base); display: grid; place-items: center; font-size: var(--al-fs-12); color: var(--al-dim); .is-working & { opacity: 0; } }
+.al .al-overview-day {
+	position: relative; display: grid; grid-template-rows: minmax(0, 1fr) var(--base); min-width: 0; cursor: pointer;
+	&:focus-visible { outline: 2px solid var(--al-focus); outline-offset: -2px; border-radius: 4px; }
+	&[aria-pressed="true"] { background: linear-gradient(0deg, transparent var(--base), var(--al-active) var(--base), transparent 82%); }
+}
+@media (hover: hover) { .al .al-overview-day:not([aria-pressed="true"]):hover { background: linear-gradient(0deg, transparent var(--base), var(--al-hover) var(--base), transparent 82%); & > .al-overview-date { color: var(--al-text); } } }
+.al-overview-stack { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; padding-bottom: 13px; & > span { display: flex; } }
+.al-overview-date { align-self: center; justify-self: center; font-size: var(--al-fs-12); color: var(--al-dim); transition: color var(--al-fast); .is-working & { opacity: 0; } }
+.is-today > .al-overview-date, [aria-pressed="true"] > .al-overview-date { color: var(--al-text); font-weight: 600; }
+.al-overview-more { font-size: 11px; line-height: 1; color: var(--al-dim); }
+.al-overview-tick { position: absolute; left: 50%; bottom: calc(var(--base) + 4px); width: 1px; height: 5px; background: var(--al-control); }
+.al-overview-sign { width: 8px; height: 8px; margin: 1px 0; border-radius: 50%; border: 1.5px solid var(--al-control); }
+.al-overview-sign.is-job { height: 2px; width: 12px; margin: 2px 0; border: 0; border-radius: 1px; background: var(--al-control); }
+.al-overview-sign.is-event { background: var(--al-control); }
+.al-overview-sign.is-expiry { border-radius: 1px; transform: rotate(45deg) scale(0.85); }
+
+/* One light on one line. It starts under the eye and ends where the eye looks; during a scan it starts at
+   the edge and ends where the work is. Both ends are given as parts of the width. */
+.al-watch__line {
+	position: absolute; left: 0; right: 0; bottom: var(--base, 28px); height: 1px; background: linear-gradient(90deg, var(--al-line-strong) 50%, transparent 50%), repeating-linear-gradient(90deg, var(--al-line-strong) 0 4px, transparent 4px 8px); pointer-events: none;
+	.rtl & { background: linear-gradient(270deg, var(--al-line-strong) 50%, transparent 50%), repeating-linear-gradient(90deg, var(--al-line-strong) 0 4px, transparent 4px 8px); }
+	.is-working & { background: var(--al-line-strong); }
+	& > i { position: absolute; inset: 0; }
+}
+.al-watch__beam { background: linear-gradient(90deg, transparent, var(--al-amber) 45%, var(--al-amber) 86%, var(--al-amber-core)); transform-origin: 0 50%; transform: translateX(calc(var(--tail, 0.5) * 100%)) scaleX(calc(var(--head, 0.5) - var(--tail, 0.5))); transition: transform var(--ms) var(--how), opacity var(--al-slow); }
+.al-watch__head { transform: translateX(calc(var(--head, 0.5) * 100%)); transition: transform var(--ms) var(--how), opacity var(--al-slow); &::after { content: ""; position: absolute; left: -44px; top: -6px; width: 88px; height: 13px; background: radial-gradient(closest-side, var(--al-amber-core), color-mix(in srgb, var(--al-amber) 45%, transparent) 16%, transparent 70%); opacity: var(--al-glow); } }
+.al-watch__rest { opacity: 0; transform: scaleX(0.3); background: radial-gradient(closest-side, var(--al-amber-core), var(--al-amber) 16%, transparent 78%); transition: transform 420ms var(--al-ease), opacity var(--al-sheet); }
+/* Nothing needs you: the light lies still under the whole line. */
+.al-watch__line.is-calm { & > .al-watch__beam, & > .al-watch__head { opacity: 0; } & > .al-watch__rest { opacity: 1; transform: none; } }
+.al-watch__line.is-stopped > :is(.al-watch__beam, .al-watch__head), .al-watch__line.is-paused > .al-watch__head { opacity: 0; }
+.al-watch__line.is-seeking { overflow: clip; overflow-clip-margin: 8px; & > .al-watch__head { display: none; } & > .al-watch__beam { width: 40%; right: auto; transform: none; background: linear-gradient(90deg, transparent, var(--al-amber), transparent); animation: al-sweep 2.4s ease-in-out infinite alternate; } }
+.al-watch__at { position: absolute; left: 0; right: 0; bottom: 4px; pointer-events: none; font-size: var(--al-fs-12); transform: translateX(calc(var(--head) * 100%)); transition: transform var(--ms) linear; & > b { display: block; width: 44px; margin-left: -22px; text-align: center; font-weight: 500; } }
+.al-watch__routine { font-size: var(--al-fs-12); text-align: end; margin-top: 2px; margin-bottom: calc(-1 * var(--al-3)); }
+.al-watch__said { margin-top: var(--al-4); font-weight: 500; & + .al-watch__detail { margin-top: var(--al-3); } }
+.al-watch__detail { margin-top: var(--al-5); min-height: 116px; }
+.al-watch__text { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--al-3) var(--al-5); & > header { display: grid; gap: 4px; align-content: start; justify-items: start; } & h2 { font-size: var(--al-fs-16); line-height: 1.4; } & > div > .al-btn { margin-top: 10px; } }
+.al-overview-honest { max-width: 62ch; }
+.al-overview-entries > li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--al-3); padding: 7px 0; border-bottom: 1px solid var(--al-line); &:first-child { padding-top: 1px; } &:last-child { border-bottom: 0; } }
+.al-overview-entries:not(.is-most) > li { grid-template-columns: 124px minmax(0, 1fr) auto; }
+.al-overview-what { overflow-wrap: anywhere; }
+.is-most .al-overview-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--al-3); & > a { font-weight: 500; } & .al-path { color: var(--al-dim); } }
+
+.al-watch.is-small {
+	& .al-watch__stage { --gap: 0px; height: 224px; & > .al-watcher { width: 92px; height: 101px; margin-left: -46px; bottom: auto; top: 0; } }
+	& .al-watch__days { top: 104px; }
+}
+
+/* ---------- Two lists ---------- */
+.al-overview-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--al-7) var(--al-8); padding-top: var(--al-6); border-top: 1px solid var(--al-line); & > section { display: grid; gap: var(--al-5); align-content: start; justify-items: stretch; & > .al-btn { justify-self: start; } } & h2 { font-size: var(--al-fs-20); font-weight: 500; letter-spacing: -0.012em; } }
+.al-overview-group > h3 { margin-bottom: 2px; font-size: var(--al-fs-13); color: var(--al-dim); font-weight: 500; }
+.al-overview-numbers > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: baseline; gap: var(--al-3); padding: 9px 0; border-bottom: 1px solid var(--al-line); & > dd { grid-area: 1 / 1; } }
+.al-overview-numbers dt { grid-column: 2; min-width: 0; & > span { display: block; font-size: 12.5px; color: var(--al-dim); } }
+.al-overview-numbers dd { font-size: var(--al-fs-20); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; }
+.al-overview-numbers > .is-text > dd { font-size: var(--al-fs-14); letter-spacing: 0; }
+.al-overview-zero { font-size: var(--al-fs-13); & .al-btn { font-size: inherit; } .al-overview-group > & { padding-top: 10px; } }
+.al-overview-parts > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--al-3); padding: 8px 0; border-bottom: 1px solid var(--al-line); & .al-tag { white-space: normal; align-items: baseline; font-size: var(--al-fs-14); color: var(--al-text); } & .al-mark { transform: translateY(1px); } }
+@each $level, $tone in (problem: critical, attention: medium, ok: ok) { .al-overview-parts > .is-#{$level} .al-mark { color: var(--al-#{$tone}); } }
+
+/* ---------- Setup ---------- */
+.al-overview-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--al-3); }
+.al-overview-steps a { display: flex; flex-wrap: wrap; gap: 2px var(--al-2); padding: var(--al-3) 0; border-top: 2px solid var(--al-line); text-decoration: none; color: var(--al-dim); &:hover { color: var(--al-text); } &[aria-current] { color: var(--al-text); border-color: var(--al-text); font-weight: 500; } }
+
+@media (max-width: 1240px) { .al-overview-two { column-gap: var(--al-7); } }
+@media (max-width: 782px) {
+	.al-overview-next { flex-direction: column; align-items: stretch; padding: 20px 0; }
+	.al-overview-two, .al-watch__text { grid-template-columns: minmax(0, 1fr); }
+	.al-watch__text > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+	.al .al-overview-entries > li { row-gap: 1px; padding: 10px 0; grid-template-columns: minmax(0, 1fr) auto; & > .al-overview-what { grid-column: 1 / -1; grid-row: 2; } }
+	.al-overview-parts > li { row-gap: 1px; grid-template-columns: minmax(0, 1fr); & > .al-dim { padding-inline-start: 18px; } }
+	.al-overview-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.al .al-overview-steer > .al-btn--quiet { margin-inline-start: -13px; }

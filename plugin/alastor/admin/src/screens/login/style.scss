@@ -1,0 +1,5 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-login-wrap { overflow-wrap: anywhere; }
+.al-login-note { max-width: 68ch; .al-table + & { margin-top: var(--al-4); } }
+.al-login-pair { display: grid; gap: 2px; justify-items: start; }

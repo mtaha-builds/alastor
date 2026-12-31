@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "set": "scanner/php",
+  "status": "draft",
+  "source": "https://developer.wordpress.org/plugins/security/",
+  "note": "A harmless pattern to copy from. Drafts are checked but never published.",
+  "rules": [
+    {
+      "id": "AL-SIG-EXAMPLE",
+      "version": "1",
+      "method": "signature",
+      "type": "malware.php",
+      "in": ["php"],
+      "group": "known",
+      "severity": "low",
+      "confidence": "low",
+      "title": "Example rule",
+      "pattern": "alastor_example_marker_[0-9]{4}",
+      "hint": ["alastor_example_marker_"],
+      "reason": "Shows how a rule is written. It finds nothing real.",
+      "recommendation": "Nothing to do."
+    }
+  ],
+  "tests": {
+    "AL-SIG-EXAMPLE": {
+      "match": ["$x = 'alastor_example_marker_1234';"],
+      "clean": ["$x = 'alastor_example_marker';", "function example_marker_1234() {}"]
+    }
+  }
+}

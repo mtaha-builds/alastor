@@ -1,0 +1,7 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-activity-quick { display: flex; flex-wrap: wrap; gap: var(--al-1); margin: 0 0 var(--al-3) calc(-1 * var(--al-2)); & > [aria-pressed="true"] { font-weight: 600; } }
+.al-activity-object { overflow-wrap: anywhere; }
+.al-activity-value { overflow-wrap: anywhere; white-space: pre-wrap; }
+.al-activity-note { margin: calc(-1 * var(--al-2)) 0 var(--al-3); font-size: var(--al-fs-13); }
+.al-activity-text { max-width: var(--al-measure); }

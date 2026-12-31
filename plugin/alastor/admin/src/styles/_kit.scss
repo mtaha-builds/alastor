@@ -1,0 +1,212 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+/* ---------- Tones ---------- */
+@each $t in critical, high, medium, low, info, ok { .al-tone--#{$t} { color: var(--al-#{$t}); --al-tone-bg: var(--al-#{$t}-bg); } }
+.al-tone--neutral { color: var(--al-dim); --al-tone-bg: var(--al-info-bg); }
+.al-tone--metal { color: var(--al-metal); }
+
+/* ---------- Buttons ---------- */
+.al .al-btn {
+	position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: var(--al-h); padding: 0 13px; border: 1px solid transparent; border-radius: var(--al-r); font-size: var(--al-fs-13); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; color: var(--al-text); user-select: none;
+	transition: background-color var(--al-fast), border-color var(--al-fast), color var(--al-fast);
+	&:disabled { opacity: 0.45; cursor: default; }
+	&:focus-visible { border-radius: var(--al-r); }
+	/* The answer to a press comes at once and lets go softly. Metal does not squash. */
+	&:active:not(:disabled) { transition-duration: 0ms; }
+}
+.al .al-btn--sm { height: var(--al-h-sm); padding: 0 10px; gap: 6px; }
+.al .al-btn--icon { width: var(--al-h); padding: 0; &.al-btn--sm { width: var(--al-h-sm); } }
+.al .al-btn--full { width: 100%; }
+.al .al-btn--default { background: var(--al-surface); border-color: var(--al-line-strong); &:hover:not(:disabled), &[aria-expanded="true"] { background: var(--al-raised); border-color: var(--al-control); } &:active:not(:disabled) { background: var(--al-sunken); border-color: var(--al-dim); } }
+.al .al-btn--primary { background: var(--al-text); color: var(--al-bg); &:focus, &:hover { color: var(--al-bg); } &:hover:not(:disabled) { background: var(--al-metal); } &:active:not(:disabled) { background: color-mix(in srgb, var(--al-metal) 82%, var(--al-bg)); } }
+.al .al-btn--danger { background: var(--al-danger); color: var(--al-danger-text); &:focus, &:hover { color: var(--al-danger-text); } &:hover:not(:disabled) { background: var(--al-danger-hover); } &:active:not(:disabled) { background: color-mix(in srgb, var(--al-danger-hover) 82%, #000); } }
+.al .al-btn--quiet { color: var(--al-dim); &:focus { color: var(--al-dim); } &:hover:not(:disabled), &[aria-expanded="true"], &[aria-pressed="true"] { color: var(--al-text); background: var(--al-hover); } &:active:not(:disabled) { background: var(--al-active); } }
+.al .al-btn--link { height: auto; padding: 0; font-weight: 400; color: var(--al-dim); text-decoration: underline; text-decoration-color: var(--al-line-strong); text-underline-offset: 3px; line-height: 1.5; &:hover { color: var(--al-text); text-decoration-color: currentColor; } }
+.al .al-btn--menu { display: flex; width: 100%; justify-content: flex-start; gap: 10px; height: auto; min-height: 32px; padding: 6px 10px; font-weight: 400; border-radius: 5px; & > .al-icon { color: var(--al-dim); } & .al-btn__text { flex: 1; line-height: 1.4; } &:hover:not(:disabled), &:focus { background: var(--al-active); outline: none; } &.is-danger { color: var(--al-critical); & > .al-icon { color: inherit; } } }
+.al .al-btn.is-busy { cursor: progress; & > :not(.al-btn__busy) { opacity: 0; transition: opacity 0ms 150ms; } } /* A fast answer shows no spinner. */
+.al-btn__busy { position: absolute; width: 14px; height: 14px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: al-spin 0.7s linear infinite, al-fade 60ms 150ms backwards; }
+@keyframes al-spin { to { transform: rotate(1turn); } }
+
+/* ---------- Small text pieces ---------- */
+.al-link--quiet { text-decoration-color: transparent; }
+.al-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; background: var(--al-tone-bg); font-size: 12.5px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.al-tag--plain { padding: 0; background: none; font-size: var(--al-fs-13); &.al-tone--neutral { color: var(--al-text); & .al-mark { color: var(--al-dim); } } }
+.al-tag__count { margin-left: 6px; }
+:is(p:not(.al-row), dd, .al-exposure-notes > li) > .al-tag--plain { margin-inline-end: 4px; } /* A word of state, then its sentence. */
+time + .al-tag--plain { margin-inline-start: 6px; }
+/* Text buttons and switches look small; the finger gets more room than the eye. */
+.al .al-btn--link::after, .al .al-switch__track::after { content: ""; position: absolute; inset: -3px -5px; }
+.al-mark { flex: none; }
+.al-confidence { display: inline-flex; align-items: center; gap: 8px; font-size: var(--al-fs-13); white-space: nowrap; & > svg { color: var(--al-metal); } }
+.al-inline { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; min-width: 0; }
+.al .al-inline .al-copy { width: 24px; height: 22px; flex: none; }
+.al-path { unicode-bidi: plaintext; font-family: var(--al-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.al-path__dir { color: var(--al-dim); }
+.al-hash { font-size: 12.5px; overflow-wrap: anywhere; }
+.al-nowrap { white-space: nowrap; }
+.al-cell { display: grid; gap: 1px; min-width: 0; }
+.al-cell__title { font-weight: 500; }
+.al-cell__detail { color: var(--al-dim); font-size: 12.5px; }
+.al .al-code { padding: 1px 5px; border-radius: 4px; background: var(--al-active); overflow-wrap: anywhere; }
+
+.al-figures { display: flex; flex-wrap: wrap; gap: var(--al-5) var(--al-7); }
+.al-figure { display: grid; align-content: start; gap: 2px; min-width: 88px; text-decoration: none; }
+.al-figure__value { font-size: var(--al-fs-28); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.al-figure__label { font-size: var(--al-fs-13); }
+.al-figure__detail { font-size: var(--al-fs-12); color: var(--al-dim); }
+.al-figure--link:hover .al-figure__label { text-decoration: underline; text-underline-offset: 3px; }
+
+.al-kv { font-size: var(--al-fs-13); }
+.al-kv__row { display: grid; grid-template-columns: minmax(112px, 176px) minmax(0, 1fr); gap: 2px var(--al-4); padding: 8px 0; border-bottom: 1px solid var(--al-line); &:last-child { border-bottom: 0; } & dt { color: var(--al-dim); } & dd { overflow-wrap: anywhere; } }
+.al-kv--columns { display: grid; grid-template-columns: repeat(var(--al-kv-cols), minmax(0, 1fr)); gap: 0 var(--al-6); & .al-kv__row:last-child { border-bottom: 1px solid var(--al-line); } }
+.al-kv__help { display: block; color: var(--al-dim); }
+.al-bullets > li { position: relative; padding-left: 14px; overflow-wrap: anywhere; &::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 4px; height: 1px; background: currentColor; } }
+
+/* ---------- Notices and states ---------- */
+.al-notice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: start; gap: 2px var(--al-3); padding: 11px 14px; border-radius: var(--al-r); background: var(--al-info-bg); font-size: var(--al-fs-13); & > .al-icon { margin-top: 2px; } }
+@each $t in critical, medium, ok { .al-notice--#{$t} { background: var(--al-#{$t}-bg); } }
+.al-notice__title { font-weight: 600; }
+.al-notice__actions { align-self: center; display: flex; flex-wrap: wrap; gap: var(--al-2); }
+
+/* The horizon: a line of light with its brightest point in the middle. */
+.al-horizon { display: block; height: 1px; width: min(420px, 100%); background: radial-gradient(closest-side, var(--al-amber-core), var(--al-amber) 22%, transparent); }
+.al-empty { display: grid; justify-items: center; gap: var(--al-2); padding: var(--al-7) var(--al-4) var(--al-7); text-align: center; & > .al-horizon { margin-bottom: var(--al-5); } & > :is(h2, h3, h4) { font-size: var(--al-fs-16); font-weight: 600; } & > .al-row { margin-top: var(--al-3); justify-content: center; } }
+.al-empty__text { max-width: 52ch; color: var(--al-dim); }
+/* A small empty place says so in a line. The light is kept for a page that is empty as a whole. */
+.al-empty--compact { justify-items: start; gap: 2px; padding: var(--al-4) 0; text-align: start; & > :is(h2, h3, h4) { font-size: var(--al-fs-14); } & > .al-row { justify-content: flex-start; } }
+
+.al-error { display: flex; gap: var(--al-3); padding: var(--al-5); border: 1px solid var(--al-line); border-radius: var(--al-r-panel); background: var(--al-surface); & > .al-icon { margin-top: 1px; } & > div { display: grid; gap: 3px; justify-items: start; align-content: start; max-width: var(--al-measure); min-width: 0; overflow-wrap: anywhere; } & .al-btn { margin-top: var(--al-3); } }
+.al-error__title { font-weight: 600; }
+.al-error--compact { padding: 11px 14px; border: 0; background: var(--al-critical-bg); border-radius: var(--al-r); font-size: var(--al-fs-13); & .al-btn { margin-top: var(--al-2); } }
+
+.al-skel { display: inline-block; vertical-align: middle; border-radius: 4px; background: var(--al-active); animation: al-breathe 1.4s 270ms ease-in-out infinite alternate, al-fade var(--al-fast) 150ms backwards; }
+@keyframes al-breathe { to { opacity: 0.45; } }
+
+/* ---------- Progress ---------- */
+.al-progress__row { display: flex; justify-content: space-between; gap: var(--al-4); margin-bottom: 7px; font-size: var(--al-fs-13); }
+.al-progress__line {
+	position: relative; height: 1px; margin: 6px 0; background: var(--al-line-strong);
+	/* The light is as long as the line and slides into it. Its clip leaves room for the glow above and below. */
+	& > .al-progress__clip { position: absolute; inset: 0; clip-path: inset(-8px 0); }
+	& .al-progress__light {
+		position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--al-amber) 30%, var(--al-amber) calc(100% - 60px), var(--al-amber-core)); transform: translateX(calc((var(--p, 0) - 1) * 100% * var(--al-dir, 1))); transition: transform var(--pace, 0ms) linear, opacity var(--al-slow);
+		&::after { content: ""; position: absolute; right: -36px; top: -5px; width: 72px; height: 11px; background: radial-gradient(closest-side, var(--al-amber-core), color-mix(in srgb, var(--al-amber) 45%, transparent) 18%, transparent 70%); opacity: 0; transition: opacity var(--al-slow); }
+	}
+	&.is-active .al-progress__light::after { opacity: var(--al-glow); }
+	/* The end: the light arrives, then goes out. */
+	&.is-done .al-progress__light { opacity: 0; transition: transform var(--pace) linear, opacity var(--al-sheet) 260ms; }
+	&.is-stopped .al-progress__light { opacity: 0; }
+	&.is-unknown .al-progress__light { width: 40%; background: linear-gradient(90deg, transparent, var(--al-amber), transparent); animation: al-sweep 2.4s ease-in-out infinite alternate; &::after { display: none; } }
+}
+@keyframes al-sweep { from { transform: translateX(calc(-25% * var(--al-dir, 1))); } to { transform: translateX(calc(175% * var(--al-dir, 1))); } }
+.al-meter__track { height: 4px; border-radius: 2px; background: var(--al-active); overflow: hidden; & > span { display: block; height: 100%; background: currentColor; border-radius: 2px; } }
+
+.al-job { display: grid; gap: var(--al-3); }
+.al-job__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--al-3); }
+.al-job__phase { font-size: var(--al-fs-16); font-weight: 500; overflow-wrap: anywhere; }
+.al-job__facts { display: flex; flex-wrap: wrap; gap: 2px var(--al-4); margin-top: 3px; font-size: var(--al-fs-13); color: var(--al-dim); }
+
+/* ---------- Layers ---------- */
+/* The head keeps its place while the answer of the server makes the dialog taller. Only a tall dialog uses the room above. */
+.al-scrim--dialog { flex-direction: column; align-items: center; padding: 16px; overflow-y: auto; &::before { content: ""; flex: 0 1 min(15vh, 150px); } & > .al-dialog { flex: none; } }
+.al-dialog, .al-drawer { display: flex; flex-direction: column; background: var(--al-surface); box-shadow: var(--al-shadow); outline: none; }
+.al-dialog { width: 560px; max-width: 100%; max-height: calc(100vh - 32px); border-radius: var(--al-r-panel); animation: al-rise var(--al-slow) var(--al-ease); }
+.al-dialog--sm { width: 420px; }
+.al-dialog--lg { width: 820px; }
+.al-dialog--xl { width: 980px; }
+.al-scrim--drawer { justify-content: flex-end; }
+.al-drawer { width: 480px; max-width: 100%; height: 100%; animation: al-slide var(--al-slow) var(--al-ease); }
+.al-drawer--lg { width: 720px; }
+.al-modal__form { display: contents; }
+.al-modal__head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--al-4); padding: 18px 14px 0 var(--al-5); & > div { min-width: 0; padding-top: 4px; } & h2 { font-size: 17px; line-height: 1.35; overflow-wrap: anywhere; outline: none; } }
+.al-modal__body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--al-3) var(--al-5) var(--al-5); }
+.al-modal__foot { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--al-2); padding: 14px var(--al-5); border-top: 1px solid var(--al-line); }
+
+.al-preview { border: 1px solid var(--al-line); border-radius: var(--al-r); padding: var(--al-3) 14px; background: var(--al-raised); font-size: var(--al-fs-13); & > h3 { margin-bottom: 4px; font-size: var(--al-fs-13); } & li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 5px 0; & + li { border-top: 1px solid var(--al-line); } } }
+.al-change { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; overflow-wrap: anywhere; & > .al-icon { color: var(--al-dim); } }
+.al-undo { display: flex; align-items: center; gap: 8px; font-size: var(--al-fs-13); }
+
+/* Small layers grow out of the button that opened them. */
+.al-popover { animation: al-drop var(--al-fast) var(--al-ease); &[data-side="top"] { animation-name: al-lift; } position: fixed; z-index: 100200; left: 0; top: 0; max-width: calc(100vw - 16px); background: var(--al-surface); border-radius: 8px; box-shadow: var(--al-shadow); }
+.al-menu { min-width: 200px; max-width: min(340px, calc(100vw - 16px)); max-height: min(420px, 70vh); overflow-y: auto; padding: 5px; & hr { height: 1px; margin: 5px 0; border: 0; background: var(--al-line); } }
+.al-menu__detail { display: block; color: var(--al-dim); font-size: var(--al-fs-12); white-space: normal; }
+.al-menu__note { padding: 6px 10px; }
+@media (prefers-reduced-motion: reduce) { .al .al-popover, .al-popover { animation-name: al-fade; } }
+.al-popover.al-tooltip { animation: al-fade 80ms ease-out; &.is-quick { animation: none; } padding: 5px 9px; max-width: 280px; background: var(--al-text); color: var(--al-bg); border-radius: 5px; box-shadow: none; font-size: 12.5px; line-height: 1.4; pointer-events: none; overflow-wrap: anywhere; }
+
+.al-toasts { position: fixed; z-index: 100300; right: 20px; bottom: 20px; width: 380px; max-width: calc(100vw - 32px); display: grid; gap: var(--al-2); pointer-events: none; }
+.al-toast { pointer-events: auto; display: flex; align-items: center; gap: var(--al-3); padding: 9px 8px 9px 14px; background: var(--al-raised); border-radius: 8px; box-shadow: var(--al-shadow); font-size: var(--al-fs-13); }
+.al-toast__text { flex: 1; min-width: 0; overflow-wrap: anywhere; & > p:first-child { font-weight: 500; } }
+@media (max-width: 600px) {
+	.al-toasts { right: 16px; bottom: 16px; }
+	.al-notice { grid-template-columns: auto minmax(0, 1fr) auto; & > .al-notice__actions { grid-column: 2 / -1; grid-row: 2; margin-top: 6px; } }
+	.al-kv--columns { grid-template-columns: minmax(0, 1fr); }
+	.al-kv__row { grid-template-columns: minmax(0, 1fr); }
+	.al-scrim--dialog { justify-content: flex-end; padding: 0; &::before { content: none; } }
+	.al-dialog { width: 100%; max-height: 92vh; border-radius: var(--al-r-panel) var(--al-r-panel) 0 0; animation: al-sheet var(--al-sheet) var(--al-ease); }
+	@media (prefers-reduced-motion: reduce) { .al-dialog { animation: al-fade var(--al-fast) ease-out; } }
+	.al-modal__foot > .al-btn { flex: 1; }
+	.al-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--al-4); }
+}
+
+/* ---------- Forms ---------- */
+.al .al-input {
+	display: block; width: 100%; height: var(--al-h); min-height: 0; padding: 0 11px; margin: 0; border: 1px solid var(--al-control); border-radius: var(--al-r); background: var(--al-surface); color: var(--al-text); box-shadow: none; font-size: var(--al-fs-14); line-height: 1.4; max-width: 100%; transition: border-color var(--al-fast);
+	&::placeholder { color: var(--al-dim); opacity: 1; }
+	&:hover:not(:disabled) { border-color: var(--al-dim); color: var(--al-text); }
+	&:focus, &:focus-within { border-color: var(--al-focus); box-shadow: 0 0 0 1px var(--al-focus); outline: 2px solid transparent; color: var(--al-text); }
+	&:disabled { opacity: 0.55; background: var(--al-sunken); border-color: var(--al-line); color: var(--al-text); }
+	&[aria-invalid="true"] { border-color: var(--al-critical); &:focus, &:focus-within { box-shadow: 0 0 0 1px var(--al-critical); } }
+}
+.al .al-textarea { height: auto; padding: 8px 11px; resize: vertical; line-height: 1.5; }
+.al .al-input--mono { font-family: var(--al-mono); font-size: 13px; }
+.al-select { position: relative; display: inline-block; max-width: 100%; width: 100%; & > .al-icon { position: absolute; right: 10px; top: 50%; margin-top: -7px; pointer-events: none; color: var(--al-dim); } }
+.al .al-select select.al-input { appearance: none; background-image: none; padding-right: 32px; cursor: pointer; text-overflow: ellipsis; & option { background: var(--al-surface); color: var(--al-text); } }
+.al-select--sm { width: auto; }
+.al .al-select--sm select.al-input { height: var(--al-h-sm); font-size: var(--al-fs-13); padding-left: 9px; padding-right: 28px; border-color: var(--al-line-strong); }
+.al-input-wrap { position: relative; display: block; max-width: 100%; & > .al-btn { position: absolute; right: 3px; top: 3px; } & > input { padding-right: 38px !important; } }
+.al-input-wrap--unit > input { padding-right: 64px !important; }
+.al-input__unit { position: absolute; right: 11px; top: 0; line-height: var(--al-h); color: var(--al-dim); font-size: var(--al-fs-13); pointer-events: none; }
+.al .al-input-wrap--unit input[type="number"] { appearance: textfield; &::-webkit-inner-spin-button { display: none; } }
+
+.al-field { display: grid; gap: 6px; min-width: 0; }
+fieldset.al-field > legend { margin-bottom: 6px; }
+fieldset.al-field:has(> .al-stack) { & > legend { margin-bottom: var(--al-3); } & > .al-field__help { margin-top: var(--al-2); } }
+.al-field__label { font-size: var(--al-fs-13); font-weight: 500; }
+.al-field__help { font-size: var(--al-fs-13); color: var(--al-dim); max-width: 62ch; }
+.al-field__error { display: flex; align-items: flex-start; gap: 6px; font-size: var(--al-fs-13); color: var(--al-critical); & > .al-icon { margin-top: 3px; } }
+
+.al .al-switch { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; align-items: center; & > .al-field__help { grid-column: 2; } &.is-disabled > :not(.al-field__help) { opacity: 0.55; } }
+.al-switch__label { font-weight: 500; font-size: var(--al-fs-14); cursor: pointer; }
+.al .al-switch__track { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--al-control); cursor: pointer; transition: background-color var(--al-fast); &:focus-visible { border-radius: 10px; }
+	& > span { position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--al-bg); transition: transform var(--al-fast) var(--al-ease); }
+	&[aria-checked="true"] { background: var(--al-text); & > span { transform: translateX(14px); } }
+	&[aria-busy="true"] > span { animation: al-breathe 0.6s ease-in-out infinite alternate; } }
+
+.al .al-check { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 1px 10px; align-items: start; & > label { cursor: pointer; } & > .al-field__help { grid-column: 2; } &.is-disabled > :not(.al-field__help) { opacity: 0.55; } }
+.al .al-check input, .al .al-radio input, .al .al-filter__option input {
+	appearance: none; flex: none; position: relative; width: 16px; height: 16px; min-width: 16px; margin: 2.5px 0 0; padding: 0; border: 1px solid var(--al-control); border-radius: 4px; background: var(--al-surface); box-shadow: none; cursor: pointer; transition: background-color var(--al-fast), border-color var(--al-fast);
+	&::before { display: none; }
+	&:hover { border-color: var(--al-text); }
+	&:focus { outline: none; box-shadow: none; }
+	&:focus-visible { outline: 2px solid var(--al-focus); outline-offset: 2px; }
+	// A group of radio buttons without a choice is "indeterminate" too, and must not look chosen.
+	&:checked, &[type="checkbox"]:indeterminate { background: var(--al-text); border-color: var(--al-text); }
+	&[type="checkbox"]:checked::after { content: ""; position: absolute; left: 4.5px; top: 1px; width: 5px; height: 9px; border: solid var(--al-bg); border-width: 0 1.75px 1.75px 0; transform: rotate(42deg); }
+	&[type="checkbox"]:indeterminate::after { content: ""; position: absolute; left: 3px; right: 3px; top: 6px; height: 2px; background: var(--al-bg); }
+	&[type="radio"] { border-radius: 50%; }
+	&[type="radio"]:checked { background: var(--al-surface); box-shadow: inset 0 0 0 4px var(--al-text); }
+}
+.al-radios { display: grid; gap: 1px; border: 1px solid var(--al-line); border-radius: var(--al-r); overflow: hidden; background: var(--al-line); max-width: 640px; }
+.al-radio { display: flex; gap: 11px; padding: 11px 14px; background: var(--al-surface); cursor: pointer; & .al-field__help { display: block; } &.is-checked { background: var(--al-raised); } &.is-disabled { opacity: 0.55; cursor: default; } }
+.al-radio__label { font-weight: 500; }
+
+.al-list-input { display: grid; gap: var(--al-2); max-width: 640px; & > ul { border: 1px solid var(--al-line); border-radius: var(--al-r); max-height: 260px; overflow-y: auto; & > li { display: flex; align-items: center; justify-content: space-between; gap: var(--al-2); padding: 3px 4px 3px 11px; & > span { min-width: 0; overflow-wrap: anywhere; } & + li { border-top: 1px solid var(--al-line); } } } }
+.al-list-input__add { display: flex; gap: var(--al-2); & > .al-input { flex: 1; min-width: 0; } }
+
+.al-settings { display: grid; gap: var(--al-7); max-width: 760px; }
+.al-settings__fields { display: grid; gap: var(--al-5); }
+.al-settings :is(input, select, textarea, button) { scroll-margin: 90px 0 120px; }
+.al-setting { display: grid; gap: var(--al-3); min-width: 0; }
+.al-row--fill > .al-input-wrap { flex: 1; }
+.al-savebar { position: sticky; bottom: 16px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: var(--al-2); padding: 9px 10px 9px 16px; border-radius: var(--al-r-panel); background: var(--al-raised); box-shadow: var(--al-shadow); animation: al-rise var(--al-slow) var(--al-ease); & > span { flex: 1; min-width: 160px; } }

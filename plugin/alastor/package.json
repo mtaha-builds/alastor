@@ -1,0 +1,18 @@
+{
+  "name": "alastor",
+  "version": "1.0.1",
+  "private": true,
+  "description": "ALASTOR admin interface build",
+  "author": "Muhammad Taha",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build admin/src/index.js --output-path=admin/build",
+    "start": "wp-scripts start admin/src/index.js --output-path=admin/build",
+    "lint:js": "wp-scripts lint-js admin/src"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@wordpress/scripts": "^38.0.1"
+  }
+}

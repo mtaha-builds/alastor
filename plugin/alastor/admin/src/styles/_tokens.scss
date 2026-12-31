@@ -1,0 +1,147 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+@mixin dark {
+	--al-bg: #0b0b0c;
+	--al-surface: #131315;
+	--al-raised: #1b1b1e;
+	--al-sunken: #080809;
+	--al-line: #2a2a2e;
+	--al-line-strong: #46464c;
+	--al-control: #77757a;
+	--al-text: #ece9e4;
+	--al-dim: #a19d96;
+	--al-metal: #d3cec6;
+	--al-amber: #e8a552;
+	--al-amber-core: #ffe2b4;
+	--al-glow: 0.8;
+	--al-void: #000;
+	--al-hover: rgba(236, 233, 228, 0.055);
+	--al-active: rgba(236, 233, 228, 0.1);
+	--al-focus: #ece9e4;
+	--al-scrim: rgba(0, 0, 0, 0.66);
+	--al-shadow: 0 0 0 1px #34343a, 0 18px 48px rgba(0, 0, 0, 0.6);
+
+	--al-critical: #ff857b;
+	--al-critical-bg: #2c1513;
+	--al-high: #f39a62;
+	--al-high-bg: #29190f;
+	--al-medium: #dcc266;
+	--al-medium-bg: #232010;
+	--al-low: #93b4cf;
+	--al-low-bg: #141d25;
+	--al-info: #a9a59e;
+	--al-info-bg: #1e1e20;
+	--al-ok: #86c49a;
+	--al-ok-bg: #12211a;
+
+	--al-danger: #c9372c;
+	--al-danger-hover: #b32e24;
+	--al-danger-text: #fff;
+	--al-add-bg: #10231a;
+	--al-del-bg: #2b1614;
+
+	--al-series-0: #96918a;
+	--al-series-1: #3f9e7d;
+	--al-series-2: #4d8fcf;
+	--al-series-3: #cf6a55;
+	color-scheme: dark;
+}
+
+@mixin light {
+	--al-bg: #f3f2f0;
+	--al-surface: #fff;
+	--al-raised: #faf9f8;
+	--al-sunken: #eceae7;
+	--al-line: #dcdad6;
+	--al-line-strong: #bdbab4;
+	--al-control: #87837c;
+	--al-text: #17171a;
+	--al-dim: #63605b;
+	--al-metal: #4a4843;
+	--al-amber: #a86413;
+	--al-amber-core: #d98a26;
+	--al-glow: 0.4;
+	--al-void: #fff;
+	--al-hover: rgba(23, 23, 26, 0.045);
+	--al-active: rgba(23, 23, 26, 0.085);
+	--al-focus: #17171a;
+	--al-scrim: rgba(23, 23, 26, 0.42);
+	--al-shadow: 0 0 0 1px rgba(23, 23, 26, 0.12), 0 18px 44px rgba(23, 23, 26, 0.16);
+
+	--al-critical: #b01f18;
+	--al-critical-bg: #fbe9e7;
+	--al-high: #9c420c;
+	--al-high-bg: #fbece1;
+	--al-medium: #6f5800;
+	--al-medium-bg: #f7f0d6;
+	--al-low: #315d80;
+	--al-low-bg: #e6eef5;
+	--al-info: #5d5a55;
+	--al-info-bg: #eceae7;
+	--al-ok: #246442;
+	--al-ok-bg: #e4f1e9;
+
+	--al-danger: #b3261e;
+	--al-danger-hover: #951c15;
+	--al-danger-text: #fff;
+	--al-add-bg: #e4f3ea;
+	--al-del-bg: #fce9e7;
+
+	--al-series-0: #77726a;
+	--al-series-1: #0f7d5a;
+	--al-series-2: #2a69a8;
+	--al-series-3: #b8493c;
+	color-scheme: light;
+}
+
+.al {
+	--al-sans: "Alastor Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--al-mono: "Alastor Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+	--al-1: 4px;
+	--al-2: 8px;
+	--al-3: 12px;
+	--al-4: 16px;
+	--al-5: 24px;
+	--al-6: 32px;
+	--al-7: 48px;
+	--al-8: 72px;
+
+	--al-fs-12: 12px;
+	--al-fs-13: 13px;
+	--al-fs-14: 14px;
+	--al-fs-16: 16px;
+	--al-fs-20: 20px;
+	--al-fs-28: 28px;
+	--al-fs-36: 36px;
+
+	--al-r: 6px;
+	--al-r-panel: 10px;
+	--al-h: 34px;
+	--al-h-sm: 28px;
+	/* Movement. Things that enter use fast or slow, things that leave use out, panels as tall as the window use sheet. */
+	--al-out: 100ms;
+	--al-fast: 120ms;
+	--al-slow: 200ms;
+	--al-sheet: 240ms;
+	--al-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+	--al-ease-move: cubic-bezier(0.5, 0, 0.15, 1);
+	--al-rise: 6px;
+	--al-side: 24px;
+	--al-gutter: 40px;
+	--al-measure: 68ch;
+
+	@include light;
+}
+
+/* The attribute is set on <html> by the app, and may be printed on the mount node by PHP. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-al-theme]) .al:not([data-al-theme]),
+	:root:not([data-al-theme]) .al[data-al-theme="system"],
+	:root[data-al-theme="system"] .al { @include dark; }
+}
+:root:not([data-al-theme]) .al[data-al-theme="dark"],
+:root[data-al-theme="dark"] .al { @include dark; }
+
+@media (max-width: 960px) { .al { --al-gutter: 24px; } }
+@media (max-width: 600px) { .al { --al-gutter: 16px; } }

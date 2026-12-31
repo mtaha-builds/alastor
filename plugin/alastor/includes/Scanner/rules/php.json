@@ -1,0 +1,293 @@
+{
+	"schema": 1,
+	"version": "1.0.1",
+	"updated": "2026-12-28",
+	"copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+	"rules": [
+		{
+			"version": "1",
+			"method": "signature",
+			"type": "malware.test",
+			"in": [
+				"any"
+			],
+			"recommendation": "Delete the file when your test is done.",
+			"id": "AL-SIG-001",
+			"group": "known",
+			"severity": "high",
+			"confidence": "confirmed",
+			"title": "Antivirus test file",
+			"pattern": "EICAR[-]STANDARD[-]ANTIVIRUS[-]TEST[-]FILE",
+			"hint": [
+				"EICAR"
+			],
+			"reason": "This is the harmless text that every scanner is tested with. It is not malware."
+		},
+		{
+			"version": "1",
+			"method": "signature",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-SIG-010",
+			"group": "known",
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Carries the name of a known web shell",
+			"pattern": "\\b(?:File[s]Man|c99[s]h(?:ell)?|r57[s]hell|b37[4]k|w[s]o_version|Alfa[_ -]?T[e]am|IndoX[p]loit|Mini S[h]ell|Leaf ?PHPMa[i]ler|weev[e]ly|p0wn[y]@?sh|Mar[i]jUana S[h]ell)\\b",
+			"flags": "i",
+			"reason": "The file contains a name that known remote control pages print about themselves.",
+			"limitation": "A security tool that lists these names contains them too."
+		},
+		{
+			"version": "1",
+			"method": "signature",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-SIG-011",
+			"group": "known",
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Password door in front of hidden code",
+			"patterns": [
+				"(?:md5|sha1)\\s*\\(\\s*(?:md5\\s*\\(\\s*)?(?:@?\\$_(?:POST|GET|REQUEST|COOKIE))",
+				"['\"][a-f0-9]{32,40}['\"]",
+				"\\b(?:ev[a]l|ass[e]rt|syst[e]m|shell[_]exec|passth[r]u|move_uploaded[_]file|file_put[_]contents|gzinfl[a]te)\\s*\\("
+			],
+			"window": 1500,
+			"flags": "i",
+			"reason": "A password from the request is compared with a fixed hash, and right after it code runs or a file is written. WordPress itself never signs people in like this."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "spam.cloaking",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-201",
+			"group": "cloaking",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Shows search engines a different page",
+			"patterns": [
+				"HTTP_USER[_]AGENT",
+				"(?:google[b]ot|bing[b]ot|yandex|baidu|slurp)",
+				"(?:file_get_contents|curl_exec|wp_remote_get|fsockopen)\\s*\\(",
+				"\\b(?:echo|print|exit|die)\\b"
+			],
+			"window": 1200,
+			"flags": "i",
+			"reason": "The code recognises search engines, loads text from elsewhere and prints it. This puts spam pages into search results that visitors never see."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "redirect",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-202",
+			"group": "redirect",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Sends visitors from search engines somewhere else",
+			"patterns": [
+				"HTTP_REF[E]RER",
+				"(?:google|bing|yahoo|yandex)\\\\?\\.",
+				"header\\s*\\(\\s*['\"]\\s*Loc[a]tion:\\s*['\"]?\\s*(?:\\.\\s*\\$|https?:)"
+			],
+			"window": 900,
+			"flags": "i",
+			"reason": "The code looks where a visitor comes from and forwards those from search engines to another address. The owner, who types the address, does not see it."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "backdoor.account",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-203",
+			"group": "account",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Creates an administrator with a fixed password",
+			"patterns": [
+				"wp_(?:create|insert)_user\\s*\\(",
+				"^(?![^\\r\\n]*(?:get_users|WP_User_Query))[^\\r\\n]*(?:['\"]role['\"]\\s*=>\\s*|[sa][ed][td]_role\\s*\\(\\s*)['\"]administrator['\"]",
+				"(?:\\$(?:pass(?:word)?|pwd|user_pass)\\s*=\\s*['\"][^'\"$]{4,}['\"]|user_pass['\"]\\s*=>\\s*['\"][^'\"$]{4,}['\"]|wp_create_user\\s*\\(\\s*['\"][^'\"]+['\"]\\s*,\\s*['\"][^'\"]{4,}['\"])"
+			],
+			"window": 500,
+			"flags": "im",
+			"reason": "The code makes a WordPress account with the role administrator, and the password is written in the file."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "backdoor.account",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-204",
+			"group": "account",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Signs a visitor in without a password",
+			"patterns": [
+				"\\$_(?:GET|REQUEST|COOKIE)\\s*\\[",
+				"['\"]role(?:__in)?['\"]\\s*=>\\s*\\[?\\s*['\"]adm[i]nistrator['\"]",
+				"wp_set[_]auth_cookie\\s*\\("
+			],
+			"window": 1200,
+			"flags": "i",
+			"reason": "A value in the address picks an administrator and signs the visitor in as that account."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "backdoor.account",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-205",
+			"group": "account",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Hides an account from the user list",
+			"patterns": [
+				"pre_user[_]query",
+				"user_log[i]n\\s*(?:!=|<>|NOT\\s+(?:IN|LIKE))"
+			],
+			"window": 2000,
+			"flags": "i",
+			"reason": "The code takes one account out of the list of users, so the owner cannot see it."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-206",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Adds code to PHP files of the site",
+			"patterns": [
+				"(?:glob|scandir|opendir|RecursiveDirectoryIterator)\\s*\\(",
+				"file_put_contents\\s*\\([^;]{0,200}(?:<\\?php|base64[_]decode|\\$(?:inject|payload|shell|code))[^;]{0,200}(?:FILE_APPEND|file_get_contents|\\.\\s*\\$\\w+)",
+				"(?:functions|index|wp-config|header)\\.php"
+			],
+			"window": 1200,
+			"flags": "i",
+			"reason": "The code looks for PHP files of the site and writes more code into them. This is how an infection spreads and comes back."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "spam.mail",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-207",
+			"group": "mail",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Sends mail to addresses from the request",
+			"patterns": [
+				"\\bmail\\s*\\(\\s*(?:base64[_]decode\\s*\\(\\s*)?(?:stripslashes\\s*\\(\\s*)?\\$_(?:POST|GET|REQUEST)"
+			],
+			"flags": "i",
+			"reason": "The recipient of a mail comes straight from the request, so strangers can send spam through this server."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-208",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Upload page without any check",
+			"patterns": [
+				"(?:move_uploaded[_]file|\\bcopy)\\s*\\(\\s*\\$_FILES\\s*\\[[^\\]]+\\]\\s*\\[\\s*['\"]tmp_name['\"]\\s*\\]\\s*,\\s*(?:[^;]{0,80})\\$_FILES\\s*\\[[^\\]]+\\]\\s*\\[\\s*['\"]name['\"]"
+			],
+			"not": [
+				"current_user_can|wp_verify_nonce|check_admin_referer|check_ajax_referer|wp_check_filetype|pathinfo|in_array|session_start"
+			],
+			"max": 400000,
+			"flags": "i",
+			"reason": "The file stores an upload under the name the visitor chose, and nothing in it checks who sends it or what it is. PHP files can be planted this way."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "injection.skimmer",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-209",
+			"group": "skimmer",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Sends the complete checkout form to another server",
+			"patterns": [
+				"\\b(?:wp_remote_p[o]st|wp_remote_request|curl_[a-z]+|file_get_contents|fsockopen)\\s*\\(\\s*['\"]https?://",
+				"\\b(?:json_enc[o]de|serial[i]ze|http_build_query|base64_enc[o]de|print_r|implode)\\s*\\([^;]{0,60}\\$_(?:POST|REQUEST)\\s*[,)]",
+				"(?:woocommerce_(?:checkout|after_checkout|payment)|billing_|card[_-]?n[u]mber|\\bcc_n[u]m|\\bcvv?\\b)"
+			],
+			"window": 1000,
+			"flags": "i",
+			"hint": [
+				"http://",
+				"https://"
+			],
+			"reason": "Everything a customer types at the checkout is packed and sent to a fixed address of another server. That is how card data and addresses are stolen in a shop.",
+			"limitation": "A payment plugin sends single fields to its own service. Check whose address this is."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "backdoor.hidden",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-210",
+			"group": "hiding",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Hides a plugin from the plugin list",
+			"patterns": [
+				"add_filter\\s*\\(\\s*['\"]all_plug[i]ns['\"]",
+				"\\bunset\\s*\\(\\s*\\$\\w+\\s*\\[\\s*(?:plugin_basename\\s*\\(\\s*__FILE__|['\"][\\w-]+/[\\w-]+\\.php['\"])"
+			],
+			"window": 1000,
+			"flags": "i",
+			"hint": [
+				"all_plugins"
+			],
+			"reason": "The code takes a plugin out of the list under Plugins, so the owner cannot see that it is active.",
+			"limitation": "Some agencies hide their own plugin from customers this way."
+		}
+	]
+}

@@ -1,0 +1,72 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-firewall-mode {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--al-4) var(--al-6);
+	padding: var(--al-4) 0;
+	border-block: 1px solid var(--al-line);
+
+	p {
+		max-width: 62ch;
+		margin: var(--al-1) 0 0;
+		color: var(--al-dim);
+	}
+}
+
+.al-firewall-sections {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--al-7);
+}
+
+.al-firewall-break {
+	overflow-wrap: anywhere;
+}
+
+.al-firewall-match {
+	padding-top: var(--al-3);
+	border-top: 1px solid var(--al-line);
+
+	p {
+		margin: var(--al-1) 0 var(--al-2);
+	}
+}
+
+.al-firewall-condition {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	align-items: center;
+	gap: var(--al-2);
+}
+
+.al-firewall-result {
+	min-height: 24px;
+	margin: var(--al-2) 0 0;
+}
+
+.al-firewall-form {
+	max-width: 760px;
+}
+
+.al-firewall-line {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr);
+	align-items: start;
+	gap: var(--al-3);
+}
+
+.al-firewall-answer {
+	max-width: 760px;
+	margin-top: var(--al-5);
+}
+
+.al-firewall-details {
+	margin-top: var(--al-3);
+
+	summary {
+		cursor: pointer;
+	}
+}

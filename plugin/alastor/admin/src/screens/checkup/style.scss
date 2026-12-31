@@ -1,0 +1,72 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-checkup-rows,
+.al-checkup-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	> li {
+		border-top: 1px solid var(--al-line);
+		margin: 0;
+		padding: var(--al-3) 0;
+	}
+
+	h3 {
+		font-size: var(--al-fs-14);
+		margin: 0;
+	}
+
+	p {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+}
+
+.al-checkup-rows > li {
+	display: grid;
+	gap: var(--al-1) var(--al-4);
+	grid-template-columns: minmax(180px, 1fr) 130px minmax(0, 2fr);
+}
+
+.al-checkup-steps > .al-checkup-step {
+	display: grid;
+	gap: var(--al-3);
+	grid-template-columns: 24px minmax(0, 1fr) auto;
+}
+
+.al-checkup-steps > .al-checkup-test {
+	align-items: center;
+	display: grid;
+	gap: var(--al-4);
+	grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+@media (max-width: 782px) {
+
+	.al-checkup-rows > li,
+	.al-checkup-steps > .al-checkup-test {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+	}
+
+	.al-checkup-steps > .al-checkup-step {
+		grid-template-columns: 24px minmax(0, 1fr);
+
+		> :last-child {
+			grid-column: 2;
+		}
+	}
+}
+
+@media print {
+
+	#adminmenumain,
+	#wpadminbar,
+	#wpfooter,
+	.al-nav,
+	.al-top,
+	.al-checkup-noprint {
+		display: none;
+	}
+}

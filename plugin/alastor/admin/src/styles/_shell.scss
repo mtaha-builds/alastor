@@ -1,0 +1,170 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+/* Make room inside wp-admin. Only pages that hold the app are touched. */
+body:has(#alastor-root) {
+	#wpcontent { padding-inline-start: 0; }
+	#wpbody-content { padding-bottom: 0; float: none; }
+	#wpfooter, #screen-meta, #screen-meta-links { display: none; }
+	#alastor-other-notices { margin: 0; padding: 24px 40px 40px; }
+}
+/* A dialog hides the scrollbar. This keeps the page behind from moving into its place. */
+/* On the body: on <html> it would make the body of WordPress a scroll box of its own on phones, and the page would jump to the top. */
+html.al-locked body { overflow: hidden; }
+
+.al:where(#alastor-root) {
+	--al-bar: var(--wp-admin--admin-bar--height, 32px);
+	min-height: calc(100vh - var(--al-bar));
+	background: var(--al-bg);
+}
+
+.al-app { display: grid; grid-template-columns: 228px minmax(0, 1fr); min-height: inherit; background: var(--al-bg); }
+.al-app__side { border-inline-end: 1px solid var(--al-line); position: sticky; top: var(--al-bar); align-self: start; height: calc(100vh - var(--al-bar)); }
+.al-app__body { min-width: 0; display: flex; flex-direction: column; }
+
+
+.al-skip { position: absolute; left: 12px; top: -60px; z-index: 40; background: var(--al-text); color: var(--al-bg); padding: 8px 14px; border-radius: var(--al-r); &:focus { top: 10px; color: var(--al-bg) !important; } }
+
+/* ---------- Navigation ---------- */
+.al-nav { height: 100%; display: flex; flex-direction: column; }
+.al-nav__brand { flex: none; display: flex; align-items: center; height: 56px; padding: 0 var(--al-5); text-decoration: none; }
+.al-logo { display: inline-flex; align-items: center; gap: 11px; color: var(--al-text); }
+.al-nav__groups { flex: 1; overflow-y: auto; padding: var(--al-2) var(--al-3) var(--al-5); scrollbar-width: thin; scrollbar-color: var(--al-line) transparent; }
+.al-nav__group + .al-nav__group { margin-top: 14px; }
+.al .al-nav__head {
+	display: flex; align-items: center; justify-content: space-between; width: 100%; height: 28px; padding: 0 var(--al-3); border-radius: var(--al-r); font-size: var(--al-fs-12); color: var(--al-dim); transition: color var(--al-fast);
+	& > .al-icon { opacity: 0; transition: opacity var(--al-fast), transform var(--al-fast) var(--al-ease-move); }
+	&[aria-expanded="false"] > .al-icon { opacity: 0.8; transform: rotate(-90deg); }
+	&:hover { color: var(--al-text); & > .al-icon { opacity: 1; } }
+	&:focus-visible > .al-icon { opacity: 1; }
+}
+.al-nav__item {
+	position: relative; display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 var(--al-3); border-radius: var(--al-r);
+	color: var(--al-dim); text-decoration: none; font-size: 13.5px; transition: color var(--al-fast), background-color var(--al-fast);
+	& > span:nth-of-type(1) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	& .al-icon { opacity: 0.85; }
+	&:hover { color: var(--al-text); background: var(--al-hover); }
+	&.is-active { color: var(--al-text); font-weight: 500; & .al-icon { opacity: 1; } }
+	/* The horizon marks where you are. */
+	&.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--al-amber) 18%, var(--al-amber-core) 34%, var(--al-amber) 52%, transparent); animation: al-open var(--al-slow) var(--al-ease); }
+}
+.al-nav__badge { font-size: var(--al-fs-12); color: var(--al-text); }
+.al-nav__foot { flex: none; padding: var(--al-3) var(--al-5) var(--al-4); font-size: var(--al-fs-12); color: var(--al-dim); }
+
+/* ---------- Top bar ---------- */
+.al-top {
+	position: sticky; top: var(--al-bar); z-index: 20; display: flex; align-items: center; gap: var(--al-3); height: 56px; padding: 0 calc(var(--al-gutter) - 8px) 0 var(--al-gutter);
+	background: var(--al-bg); border-bottom: 1px solid var(--al-line);
+}
+.al .al-top .al-top__menu { display: none; }
+.al-top__site { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-weight: 500; text-decoration: none; & > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } & .al-icon { color: var(--al-dim); } &:hover > span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--al-line-strong); } }
+.al-scanstate {
+	position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0 0 0 var(--al-3); height: 20px; border-left: 1px solid var(--al-line); font-size: var(--al-fs-13); text-decoration: none; white-space: nowrap;
+	& > .al-icon { color: var(--al-dim); }
+	&.is-running { gap: 8px; }
+}
+.al-scanstate__line { width: 44px; height: 1px; background: var(--al-line-strong); position: relative; overflow: hidden; & > i { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--al-amber) 60%, var(--al-amber-core)); transform: translateX(calc((var(--p) - 1) * 100% * var(--al-dir, 1))); transition: transform var(--pace, 0ms) linear, opacity var(--al-slow) 200ms; } }
+.al-scanstate:is(.is-done, .is-stopped) .al-scanstate__line > i { opacity: 0; }
+.al-top__search {
+	margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 32px; width: 232px; padding: 0 8px 0 10px; border: 1px solid var(--al-line); border-radius: var(--al-r); color: var(--al-dim); font-size: var(--al-fs-13); transition: border-color var(--al-fast), color var(--al-fast);
+	& > span { flex: 1; min-width: 0; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+	&:hover { border-color: var(--al-line-strong); color: var(--al-text); }
+	& kbd { font-family: var(--al-sans); font-size: 11.5px; }
+}
+
+.al-top__theme { display: inline-flex; align-items: center; flex: none; gap: 2px; }
+.al .al-top .al-top__mode { height: 32px; white-space: nowrap; font-size: var(--al-fs-13); }
+
+/* Movement along a line starts at the other side in right-to-left languages. */
+.rtl .al, [dir="rtl"] .al { --al-dir: -1; }
+
+/* ---------- Page ---------- */
+.al-main { flex: 1; outline: none; padding: 40px var(--al-gutter) var(--al-8); }
+.al-page { max-width: 1240px; margin: 0 auto; }
+.al-page--narrow { max-width: 760px; margin: 0; }
+.al-page--lead .al-page__title h1 { font-size: var(--al-fs-36); line-height: 1.12; letter-spacing: -0.028em; }
+.al-page__head { margin-bottom: var(--al-6); }
+.al-page__back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--al-3); color: var(--al-dim); font-size: var(--al-fs-13); }
+.al-page__title { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--al-3) var(--al-5); & h1 { font-size: var(--al-fs-28); line-height: 1.2; font-weight: 500; letter-spacing: -0.021em; overflow-wrap: anywhere; min-width: 0; } }
+.al-page__actions { display: flex; flex-wrap: wrap; gap: var(--al-2); }
+.al-page__intro { margin-top: var(--al-2); max-width: var(--al-measure); color: var(--al-dim); font-size: 15px; }
+.al-page__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--al-5); margin-top: var(--al-4); font-size: var(--al-fs-13); }
+.al-page__body { display: grid; gap: var(--al-7); & > * { min-width: 0; } }
+.al-page > .al-tabs { margin: calc(var(--al-2) * -1) 0 var(--al-6); }
+
+.al-section { min-width: 0; }
+/* A sentence or a button after a list needs the same air as after a paragraph. */
+.al-section > :where(ul, ol, dl) + :where(p, div) { margin-top: var(--al-4); }
+.al-section__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--al-2) var(--al-5); margin-bottom: var(--al-4); & h2 { font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -0.008em; } & h3 { font-size: var(--al-fs-14); } & p { max-width: var(--al-measure); margin-top: 2px; } }
+
+.al-panel { background: var(--al-surface); border: 1px solid var(--al-line); border-radius: var(--al-r-panel); min-width: 0; }
+.al-panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--al-2); min-height: 48px; padding: var(--al-2) var(--al-5); border-bottom: 1px solid var(--al-line); & :is(h2, h3, h4) { font-size: var(--al-fs-14); } }
+.al-panel__body { padding: 20px var(--al-5); }
+.al-panel--flush > .al-panel__body { padding: 0; & .al-table th:first-child, & .al-table td:first-child { padding-left: var(--al-5); } & .al-pager { padding: var(--al-3) var(--al-5); } & tbody tr:last-child td { border-bottom: 0; } }
+.al-panel__foot { padding: var(--al-3) var(--al-5); border-top: 1px solid var(--al-line); }
+
+.al-diptych { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: 0 var(--al-7); & > div { min-width: 0; } }
+.al-diptych__line { background: var(--al-line); }
+
+/* ---------- Palette ---------- */
+@keyframes al-dim { from { background-color: transparent; } }
+.al-scrim { position: fixed; inset: 0; z-index: 100100; display: flex; background: var(--al-scrim); animation: al-dim var(--al-fast) ease-out; }
+@keyframes al-fade { from { opacity: 0; } }
+@keyframes al-rise { from { opacity: 0; transform: translateY(var(--al-rise)); } }
+@keyframes al-sheet { from { transform: translateY(100%); } }
+@keyframes al-slide { from { transform: translateX(calc(var(--al-side) * var(--al-dir, 1))); opacity: 0; } }
+@keyframes al-slide-in { from { transform: translateX(calc(var(--al-side) * -1 * var(--al-dir, 1))); opacity: 0; } }
+@keyframes al-drop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes al-lift { from { opacity: 0; transform: translateY(4px); } }
+@keyframes al-open { from { opacity: 0; transform: scaleX(var(--al-open, 0.35)); } }
+
+/* Opened from the keyboard many times a day, so it is simply there. Its size stays the same while typing. */
+.al-scrim--palette { animation: none; align-items: flex-start; justify-content: center; padding: min(16vh, 140px) 16px 16px; }
+.al-palette { width: 620px; max-width: 100%; height: min(520px, 76vh); display: flex; flex-direction: column; background: var(--al-surface); border-radius: var(--al-r-panel); box-shadow: var(--al-shadow); overflow: hidden; }
+.al .al-palette__input {
+	flex: none; display: flex; align-items: center; gap: var(--al-3); height: 54px; padding: 0 var(--al-4); border-bottom: 1px solid var(--al-line); color: var(--al-dim);
+	& input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; box-shadow: none; outline: none; padding: 0; color: var(--al-text); font-size: 16px; line-height: 1.4; &::placeholder { color: var(--al-dim); } }
+	& kbd { font-family: var(--al-sans); font-size: 11.5px; }
+}
+.al-palette__list { flex: 1; min-height: 0; overflow-y: auto; padding: var(--al-2); scrollbar-width: thin; scrollbar-color: var(--al-line-strong) transparent; & [role="group"] > p { padding: var(--al-2) var(--al-2) 4px; font-size: var(--al-fs-12); color: var(--al-dim); } & [role="group"] + [role="group"] { margin-top: var(--al-2); } }
+.al-palette__item { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px var(--al-2); border-radius: var(--al-r); cursor: pointer; & > .al-icon { color: var(--al-dim); } &[aria-selected="true"] { background: var(--al-active); & > .al-icon { color: var(--al-text); } } }
+.al-palette__label { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.al-palette__hint { margin-left: auto; flex: 0 1 auto; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--al-dim); font-size: var(--al-fs-12); }
+.al-palette .al-palette__none { padding: var(--al-4) var(--al-2); color: var(--al-dim); }
+
+.al-palette__keys { flex: none; display: flex; gap: var(--al-4); padding: 9px var(--al-4); border-top: 1px solid var(--al-line); color: var(--al-dim); font-size: var(--al-fs-12); & > span { display: inline-flex; align-items: center; gap: 5px; } & kbd { font-family: var(--al-sans); min-width: 18px; padding: 0 4px; border-radius: 4px; background: var(--al-active); text-align: center; line-height: 18px; } }
+@media (hover: none) { .al-palette__keys { display: none; } }
+
+.al-scrim--nav { justify-content: flex-start; }
+.al-mobilenav { position: relative; width: 268px; max-width: 86vw; height: 100%; background: var(--al-bg); border-right: 1px solid var(--al-line); outline: none; animation: al-slide-in var(--al-slow) var(--al-ease); & .al-nav__item { height: 42px; font-size: 15px; } & .al-nav__head { height: 40px; font-size: var(--al-fs-13); } }
+.al .al-mobilenav .al-mobilenav__close { position: absolute; right: 10px; top: 11px; z-index: 1; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 1100px) {
+	.al-app { grid-template-columns: minmax(0, 1fr); }
+	.al-app__side { display: none; }
+	.al .al-top .al-top__menu { display: inline-flex; margin-left: -8px; }
+}
+@media (max-width: 782px) {
+	.al:where(#alastor-root) { --al-bar: 46px; }
+	.al-skip:focus { top: 56px; } /* Below the admin bar, which lies over the page here. */
+	.al .al-top__search { width: 34px; height: 34px; padding: 0; justify-content: center; border-color: transparent; & > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } & > kbd { display: none; } & .al-icon { width: 16px; height: 16px; } }
+	/* Only the moon or the sun. The name stays for screen readers. */
+	.al .al-top .al-top__mode { width: 34px; height: 34px; padding: 0; justify-content: center; & > .al-btn__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+	.al-main { padding-top: var(--al-5); }
+	.al-page__body { gap: var(--al-6); }
+	.al-page__title h1 { font-size: 24px; }
+	.al-page--lead .al-page__title h1 { font-size: 30px; }
+	.al-diptych { grid-template-columns: minmax(0, 1fr); gap: var(--al-6); & > .al-diptych__line { height: 1px; } }
+}
+/* WordPress lets the admin bar scroll away at this width. */
+@media (max-width: 600px) {
+	.al-top { top: 0; gap: var(--al-2); padding-right: 8px; }
+	/* The page says which site this is; the scan time needs the room. */
+	.al .al-top__site { display: none; }
+	.al-scanstate { flex: 0 1 auto; min-width: 0; overflow: hidden; padding-left: 0; border-left: 0; & > span:last-child { overflow: hidden; text-overflow: ellipsis; } }
+	.al-scanstate.is-running > span:nth-child(2) { display: none; }
+	.al-page__head { display: flex; flex-direction: column; align-items: flex-start; }
+	.al-page__title { display: contents; }
+	.al-page__actions { order: 1; margin-top: var(--al-4); }
+	.al-page__meta { order: 2; }
+}

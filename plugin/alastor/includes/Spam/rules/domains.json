@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "updated": "2026-12-29",
+ "copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+ "about": "Plain facts, put together for this project from general knowledge of well-known services, not taken from a published list. Each entry is the own address of a service that offers email addresses for a short time. Services that forward to a lasting address are left out.",
+ "data": {
+  "disposable": [
+   "10minutemail.com", "20minutemail.com", "byom.de", "discard.email", "dispostable.com", "dropmail.me", "emailondeck.com", "fakeinbox.com",
+   "getnada.com", "grr.la", "guerrillamail.biz", "guerrillamail.com", "guerrillamail.de", "guerrillamail.info", "guerrillamail.net",
+   "guerrillamail.org", "guerrillamailblock.com", "harakirimail.com", "inboxkitten.com", "mailcatch.com", "maildrop.cc", "mailinator.com",
+   "mailnesia.com", "minuteinbox.com", "moakt.com", "mohmal.com", "sharklasers.com", "spam4.me", "temp-mail.io", "temp-mail.org",
+   "tempail.com", "tempr.email", "throwawaymail.com", "trashmail.com", "wegwerfmail.de", "yopmail.com", "yopmail.fr", "yopmail.net"
+  ]
+ }
+}

@@ -1,0 +1,400 @@
+{
+	"schema": 1,
+	"version": "1.0.3",
+	"updated": "2026-12-30",
+	"copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+	"rules": [
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-JS-301",
+			"group": "injection",
+			"in": [
+				"js",
+				"html",
+				"php",
+				"db",
+				"svg"
+			],
+			"severity": "high",
+			"confidence": "high",
+			"title": "Script that builds itself from character codes",
+			"pattern": "(?:ev[a]l|document\\.wr[i]te|Function)\\s*\\(\\s*(?:unesc[a]pe\\s*\\(\\s*['\"](?:%[0-9a-f]{2}|%u[0-9a-f]{4}|\\w){60,}|String\\s*\\.\\s*fromCh[a]rCode\\s*\\(\\s*(?:\\d{1,3}\\s*,\\s*){25,}|at[o]b\\s*\\(\\s*['\"][A-Za-z0-9+/=]{80,})",
+			"flags": "i",
+			"hint": [
+				"unescape",
+				"fromcharcode",
+				"atob"
+			],
+			"reason": "The script is stored as numbers or codes and turned into code in the browser. This hides where it sends visitors.",
+			"type": "injection.script"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-JS-302",
+			"group": "injection",
+			"in": [
+				"js",
+				"html",
+				"php",
+				"db"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Hidden script that loads another script",
+			"patterns": [
+				"(?:at[o]b\\s*\\(\\s*['\"][A-Za-z0-9+/=]{16,}|String\\s*\\.\\s*fromCh[a]rCode\\s*\\(\\s*(?:\\d{2,3}\\s*,\\s*){8,})",
+				"createEl[e]ment\\s*\\(\\s*(?:['\"]scr[i]pt['\"]|at[o]b|String)",
+				"\\.(?:src|appendCh[i]ld|insertBef[o]re)\\b"
+			],
+			"window": 700,
+			"flags": "i",
+			"hint": [
+				"atob",
+				"fromcharcode"
+			],
+			"reason": "The address of a script is encoded, and the page adds that script by itself.",
+			"type": "injection.script"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-JS-303",
+			"group": "redirect",
+			"in": [
+				"js",
+				"html",
+				"php",
+				"db"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Script that forwards visitors from search engines or phones",
+			"patterns": [
+				"document\\.ref[e]rrer|navigator\\.userAg[e]nt",
+				"(?:google|bing|yahoo|android\\|iphone|iphone\\|android)",
+				"(?:window|document|top|self)\\.loc[a]tion(?:\\.href)?\\s*=\\s*(?:['\"]https?://|at[o]b|String)"
+			],
+			"window": 800,
+			"flags": "i",
+			"hint": [
+				"document.referrer",
+				"navigator.useragent"
+			],
+			"reason": "The script checks where a visitor comes from or which device it is, and then opens another website.",
+			"type": "redirect"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Stop taking card payments until you know what this is. Compare the file with the original and look at the address it sends to.",
+			"id": "AL-JS-304",
+			"group": "skimmer",
+			"in": [
+				"js",
+				"html",
+				"php",
+				"db"
+			],
+			"severity": "critical",
+			"confidence": "medium",
+			"title": "May copy payment card details",
+			"patterns": [
+				"(?:card[_-]?numb[e]r|cc[_-]?numb[e]r|cardcvc|cc[_-]?c[v]v|security[_-]?c[o]de|cvc|cvv)",
+				"(?:sendBeac[o]n\\s*\\(|new\\s+Im[a]ge\\b|new\\s+WebS[o]cket\\s*\\(|\\.open\\s*\\(\\s*['\"]P[O]ST['\"])",
+				"(?:at[o]b\\s*\\(|fromCh[a]rCode|bt[o]a\\s*\\()",
+				"(?:querySelector|getElementsByName|getElementById|FormData|serialize\\s*\\()"
+			],
+			"window": 2500,
+			"flags": "i",
+			"hint": [
+				"sendbeacon",
+				"new image",
+				"new websocket",
+				".open("
+			],
+			"reason": "The script reads card fields, encodes the values and sends them away. That is how card data is stolen in a shop.",
+			"limitation": "A payment plugin can look similar. Check who sends the data where.",
+			"type": "injection.skimmer"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-JS-305",
+			"group": "injection",
+			"in": [
+				"js",
+				"html",
+				"php",
+				"db"
+			],
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Asks visitors to run a command on their computer",
+			"patterns": [
+				"clipb[o]ard\\s*\\.\\s*writeT[e]xt|execComm[a]nd\\s*\\(\\s*['\"]c[o]py",
+				"\\b(?:powersh[e]ll|msh[t]a|cmd(?:\\.exe)?\\s*/c|curl\\s+-\\w*s\\w*\\s+\\S+\\s*\\|\\s*(?:ba)?sh)\\b"
+			],
+			"window": 3000,
+			"flags": "i",
+			"hint": [
+				"clipboard",
+				"execcommand"
+			],
+			"reason": "The page puts a system command on the clipboard of the visitor. Fake \"I am not a robot\" pages do this to infect computers.",
+			"type": "injection.script"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-JS-306",
+			"group": "injection",
+			"in": [
+				"html",
+				"db",
+				"php"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Script from a bare IP address",
+			"pattern": "<scr[i]pt[^>]{0,200}\\ssrc\\s*=\\s*[\"']?(?:https?:)?//(?!127\\.|10\\.|192\\.168\\.|172\\.(?:1[6-9]|2\\d|3[01])\\.)\\d{1,3}(?:\\.\\d{1,3}){3}[:/\"']",
+			"flags": "i",
+			"hint": [
+				"<script"
+			],
+			"reason": "The page loads a script from a server that has no name. Honest services do not do that.",
+			"type": "injection.script"
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-HTML-311",
+			"group": "injection",
+			"in": [
+				"html",
+				"db"
+			],
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Invisible frame from another website",
+			"pattern": "<ifr[a]me\\b(?:(?=[^>]{0,600}(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden|left\\s*:\\s*-\\d{3,}))|(?!(?:\\s+(?!src[\\s=])[^\\s=>\"']+(?:\\s*=\\s*(?:\"[^\">]*\"|'[^'>]*'|[^\\s\"'>]+))?)*\\s+src\\s*=\\s*[\"']?(?:https?:)?//player\\.vimeo\\.com/video/\\d+[\"'?\\s>]))(?=[^>]{0,600}\\ssrc\\s*=\\s*[\"']?(?:https?:)?//)(?=[^>]{0,600}(?:\\s(?:width|height)\\s*=\\s*[\"']?[01](?:px)?[\"'\\s>]|display\\s*:\\s*none|visibility\\s*:\\s*hidden|left\\s*:\\s*-\\d{3,}))(?!(?:\\s+(?!src[\\s=])[^\\s=>\"']+(?:\\s*=\\s*(?:\"[^\">]*\"|'[^'>]*'|[^\\s\"'>]+))?)*\\s+src\\s*=\\s*[\"']?(?:https?:)?//www\\.googletagmanager\\.com/ns\\.html(?:[?\"'\\s>]))[^>]{0,900}>",
+			"flags": "i",
+			"hint": [
+				"<iframe"
+			],
+			"reason": "The page opens another website in a frame that nobody can see.",
+			"limitation": "Some measuring services work like this. The usual frame of Google Tag Manager and a Vimeo video of one pixel are not reported.",
+			"type": "injection.frame"
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-HTML-312",
+			"group": "seo",
+			"in": [
+				"html",
+				"db",
+				"php"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Hidden links to other websites",
+			"pattern": "<(?:div|span|p|ul|section|marquee)\\b[^>]{0,200}(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden|(?:left|top|text-indent)\\s*:\\s*-\\d{3,}|(?:font-size|height|width)\\s*:\\s*[01](?:px)?\\s*\\\\?[;\"'])[^>]{0,200}>",
+			"follow": {
+				"pattern": "<a\\s[^>]{0,300}href\\s*=\\s*\\\\*[\"']?https?://[^>]{4,300}>",
+				"min": 3,
+				"within": 1500,
+				"until": "</(?:div|ul|section|marquee)>"
+			},
+			"flags": "i",
+			"hint": [
+				"<a "
+			],
+			"reason": "Three or more links to other websites are placed where visitors cannot see them. They are there for search engines.",
+			"limitation": "A pop-up or menu that is closed at first can look the same.",
+			"type": "spam.links"
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-HTML-313",
+			"group": "seo",
+			"in": [
+				"html",
+				"db",
+				"php"
+			],
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Links with typical spam words",
+			"patterns": [
+				"<a\\s[^>]{0,300}href\\s*=\\s*\\\\*[\"']?https?://[^>]{4,300}>[^<]{0,80}(?:viagr[a]|cial[i]s\\b|levitr[a]|payday l[o]an|online cas[i]no|cas[i]no bonus|slot g[a]cor|jud[i] (?:online|bola)|togel|replica w[a]tch|essay writing serv[i]ce|p[o]rn\\b|xxx v[i]deo|cheap (?:jordans|uggs|louis vuitton)|buy (?:tramad[o]l|xan[a]x))[\\s\\S]{0,3000}<a\\s[^>]{0,300}href\\s*=\\s*\\\\*[\"']?https?://[^>]{4,300}>[^<]{0,80}(?:viagr[a]|cial[i]s\\b|levitr[a]|payday l[o]an|online cas[i]no|cas[i]no bonus|slot g[a]cor|jud[i] (?:online|bola)|togel|replica w[a]tch|essay writing serv[i]ce|p[o]rn\\b|xxx v[i]deo|cheap (?:jordans|uggs|louis vuitton)|buy (?:tramad[o]l|xan[a]x))"
+			],
+			"flags": "i",
+			"hint": [
+				"<a "
+			],
+			"reason": "Several links to other websites use words that are common in spam.",
+			"limitation": "The site may write about these subjects itself.",
+			"type": "spam.links"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-DB-321",
+			"group": "injection",
+			"in": [
+				"db"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Program code stored in the database",
+			"patterns": [
+				"<\\?(?:php|=)?\\s",
+				"\\b(?:ev[a]l|ass[e]rt|gzinfl[a]te|base64[_]decode|shell[_]exec|passth[r]u)\\s*\\("
+			],
+			"window": 4000,
+			"flags": "i",
+			"reason": "An entry in the database contains PHP that decodes or runs other code. A plugin that runs stored snippets would execute it.",
+			"limitation": "If you use a plugin for code snippets, check whether you wrote this.",
+			"type": "malware.database"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-SVG-331",
+			"group": "injection",
+			"in": [
+				"svg"
+			],
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Picture (SVG) that contains a script",
+			"pattern": "<scr[i]pt\\b|\\son(?:load|error|click|mouseover)\\s*=|javascr[i]pt\\s*:",
+			"flags": "i",
+			"reason": "An SVG picture is a small web page. This one runs a script for everyone who opens it.",
+			"type": "injection.script",
+			"only": "uploads"
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-JS-307",
+			"type": "injection.script",
+			"group": "injection",
+			"in": [
+				"js",
+				"html",
+				"php",
+				"db"
+			],
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Script with all its words in a shuffled, coded list",
+			"patterns": [
+				"\\b_0x[0-9a-f]{3,8}\\s*=\\s*\\[\\s*['\"](?:\\\\x[0-9a-f]{2}){3}",
+				"\\.push\\s*\\(\\s*\\w+\\s*(?:\\.\\s*shift|\\[\\s*['\"](?:shift|\\\\x73))",
+				"\\b_0x[0-9a-f]{2,8}\\s*\\(\\s*['\"]?(?:0|\\\\x30)(?:x|\\\\x78)"
+			],
+			"flags": "i",
+			"hint": [
+				"_0x"
+			],
+			"reason": "The words of the script are written as codes and mixed up, and put in order only in the browser. Injected scripts hide this way.",
+			"limitation": "A few companies protect their own scripts like this. Compare the file with the original."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"recommendation": "Open the entry in WordPress and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-HTML-314",
+			"type": "spam.links",
+			"group": "seo",
+			"in": [
+				"html",
+				"db",
+				"php"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Links hidden by a style sheet",
+			"pattern": "<style\\b[^>]{0,200}>[^<]{0,3000}?\\.([\\w-]{1,60})\\s*\\{[^}<]{0,300}?(?:clip\\s*:\\s*rect\\(\\s*[01](?:px)?[\\s,]+[01](?:px)?[\\s,]|(?:left|top|text-indent)\\s*:\\s*-\\d{4,}|font-size\\s*:\\s*0)[^}<]{0,300}\\}[\\s\\S]{0,3000}?<(?:div|span|p|ul|section)\\b[^>]{0,200}\\bclass\\s*=\\s*\\\\*[\"']?(?:[^\"'>]{0,100}\\s)?\\1(?=[\"'\\s>\\\\])[^>]{0,200}>",
+			"follow": {
+				"pattern": "<a\\s[^>]{0,300}href\\s*=\\s*\\\\*[\"']?https?://[^>]{4,300}>",
+				"min": 3,
+				"within": 1500,
+				"until": "</(?:div|ul|section)>"
+			},
+			"flags": "i",
+			"hint": [
+				"<style"
+			],
+			"reason": "A style rule moves a block out of sight, and that block holds three or more links to other websites. They are there for search engines.",
+			"limitation": "A menu for screen readers can look similar, but it rarely links to other websites."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Open the file or entry named here and look at its source. Remove the part shown here, then change the passwords of the accounts that can edit it.",
+			"id": "AL-HTML-315",
+			"type": "spam.links",
+			"group": "seo",
+			"in": [
+				"html",
+				"db",
+				"php"
+			],
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Hidden links with typical spam words",
+			"pattern": "<(?:div|span|p|ul|li|section|marquee|footer|nav|aside|table|td|center|font|h[1-6]|b|i|strong|small)\\b[^>]{0,200}(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden|(?:left|top|text-indent)\\s*:\\s*-\\d{3,}|clip\\s*:\\s*rect\\(\\s*[01]|(?:font-size|height|width|opacity)\\s*:\\s*[01](?:px)?\\s*\\\\?[;\"'])[^>]{0,200}>",
+			"follow": {
+				"pattern": "^(?=[\\s\\S]{0,1400}?<a\\s[^<>]{0,300}href\\s*=\\s*\\\\*[\"']?(?:https?:)?//[\\s\\S]{1,1400}?<a\\s[^<>]{0,300}href\\s*=\\s*\\\\*[\"']?(?:https?:)?//)[\\s\\S]{0,1400}?<a\\s[^<>]{0,300}href\\s*=\\s*\\\\*[\"']?(?:https?:)?//(?:(?!</a)[\\s\\S]){0,400}?(?:viagr[a]|cial[i]s\\b|levitr[a]|kamagr[a]|sildenaf[i]l|tadalaf[i]l|tramad[o]l|xan[a]x|(?<!nav-)\\bpills\\b|online[\\s_-]?pharmac|canadian[\\s_-]?pharmac|payday[\\s_-]?l[o]an|cas[i]no|kaz[i]no|казино|Казино|p[o]ker|gambl[i]ng|\\bbett[i]ng\\b|roul[e]tte|blackj[a]ck|baccar[a]t|sportsb[o]ok|bookm[a]ker|online[\\s_-]?slots?\\b|slots?[\\s_-]?gacor|(?<=[>/.])\\s*slots?[\\s_-]?online|jud[i][\\s_-]?(?:online|bola|slot)|t[o]gel|p[o]rn(?!ic)|xxx[\\s_-]?v[i]deo|\\bs[e]x[\\s_-]?(?:cam|chat|video|shop)|escort[\\s_-]?(?:girl|service)|replica[\\s_-]?(?:watch|bag|handbag)|rolex[\\s_-]?replica|essay[\\s_-]?writ[i]ng|cheap[\\s_-]?(?:jordans|uggs|louis))",
+				"min": 1,
+				"within": 1500,
+				"until": "</(?:div|ul|section|marquee|footer|nav|aside|table)>"
+			},
+			"flags": "i",
+			"hint": [
+				"<a "
+			],
+			"reason": "Links to other websites are placed where visitors cannot see them, and at least one uses a word that is common in spam. They are there for search engines.",
+			"limitation": "A site about games or medicine can have such links in a menu that is closed at first."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"recommendation": "Find out which plugin this setting belongs to. If nobody knows it, make a backup and remove the setting. Then look for the code that runs it.",
+			"id": "AL-DB-322",
+			"type": "malware.database",
+			"group": "injection",
+			"in": [
+				"db"
+			],
+			"only": "options",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Encoded program code in a setting",
+			"pattern": "(?<![\\w>:$])(?:ev[a]l|ass[e]rt)\\s*+\\(\\s*+(?:\\\\?['\"]\\s*+\\?>\\s*+\\\\?['\"]\\s*+\\.\\s*+)?+(?:(?:[(@\\\\]|/\\*[^*]{0,200}+\\*/|(?:[lr]?trim|strip(?:c?slashes)|strval)\\s*+\\()\\s*+){0,8}+(?:gzinfl[a]te|gzuncompr[e]ss|gzdec[o]de|base64[_]decode|str_rot[1]3|convert_uudec[o]de|hex2b[i]n|strr[e]v|(?:raw)?urldec[o]de)\\s*+\\(\\s*+(?:(?:[(@\\\\]|/\\*[^*]{0,200}+\\*/|[a-z_]\\w{2,30}+\\s*+\\()\\s*+){0,12}+(?:\\\\?['\"][A-Za-z0-9+/=%_\\\\-]{12}|\\$\\w|\\\\?['\"]\\w[\\w./-]{0,60}\\\\?['\"]\\s*+[),])",
+			"flags": "i",
+			"hint": [
+				"eval",
+				"assert"
+			],
+			"reason": "A setting of the site holds PHP code that decodes a text and runs it. Code is hidden in the database this way, and a short piece in a file or a snippet plugin then starts it.",
+			"limitation": "A security plugin can keep such text as an example of what it looks for."
+		}
+	]
+}

@@ -1,0 +1,35 @@
+# PHP and a WordPress test site with this copy of ALASTOR. Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later
+# The job needs a database at 127.0.0.1:3306 named alastor_tests, with the password "tests" for root.
+name: Test site
+description: Installs PHP, WP-CLI and a WordPress test site, and activates ALASTOR there
+
+inputs:
+  php:
+    description: PHP version
+    required: true
+  wordpress:
+    description: WordPress version, or "latest"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+      with:
+        php-version: ${{ inputs.php }}
+        extensions: curl, dom, gd, intl, mbstring, mysqli, sodium, zip
+        ini-values: memory_limit=1024M
+        tools: composer:v2, wp-cli:3.0.1
+        coverage: none
+    - name: WordPress with ALASTOR
+      shell: bash
+      env:
+        VERSION: ${{ inputs.wordpress }}
+        DB_NAME: alastor_tests
+        DB_USER: root
+        DB_PASS: tests
+      run: |
+        bash tools/ci/test-site.sh "$RUNNER_TEMP/site" "$VERSION" http://localhost:8080
+        echo "ALASTOR_TEST_WP=$RUNNER_TEMP/site" >> "$GITHUB_ENV"
+        echo "ALASTOR_TEST_HOST=localhost:8080" >> "$GITHUB_ENV"
+        echo "ALASTOR_BENCH_DIR=$RUNNER_TEMP/bench" >> "$GITHUB_ENV"

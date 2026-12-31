@@ -1,0 +1,1474 @@
+{
+ "schema": 1,
+ "version": "1.1.0",
+ "updated": "2026-12-29",
+ "copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+ "rules": [
+  {
+   "id": "AL-VP-001",
+   "version": "1",
+   "category": "patch",
+   "title": "Really Simple Security: sign-in without a password",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-10924",
+   "component": "plugin:really-simple-ssl",
+   "name": "Really Simple Security",
+   "affected": [
+    [
+     "9.0.0",
+     "9.1.2"
+    ]
+   ],
+   "fixed": "9.1.2",
+   "when": {
+    "route": "^/reallysimplessl/v1/two_fa/skip_onboarding",
+    "visitor": true
+   },
+   "effect": "The \"skip\" button in its two-factor setup does not work until you update."
+  },
+  {
+   "id": "AL-VP-002",
+   "version": "1",
+   "category": "patch",
+   "title": "LiteSpeed Cache: guessing the key of its crawler",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-28000",
+   "component": "plugin:litespeed-cache",
+   "name": "LiteSpeed Cache",
+   "affected": [
+    [
+     "1.9",
+     "6.4"
+    ]
+   ],
+   "fixed": "6.4",
+   "when": {
+    "cookies": [
+     "litespeed_hash",
+     "litespeed_role"
+    ]
+   },
+   "effect": "Its crawler cannot visit pages as a signed-in user until you update."
+  },
+  {
+   "id": "AL-VP-003",
+   "version": "1",
+   "category": "patch",
+   "title": "WooPayments: acting as an administrator",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-28121",
+   "component": "plugin:woocommerce-payments",
+   "name": "WooPayments",
+   "affected": [
+    [
+     "4.8.0",
+     "4.8.2"
+    ],
+    [
+     "4.9.0",
+     "4.9.1"
+    ],
+    [
+     "5.0.0",
+     "5.0.4"
+    ],
+    [
+     "5.1.0",
+     "5.1.3"
+    ],
+    [
+     "5.2.0",
+     "5.2.2"
+    ],
+    [
+     "5.3.0",
+     "5.3.1"
+    ],
+    [
+     "5.4.0",
+     "5.4.1"
+    ],
+    [
+     "5.5.0",
+     "5.5.2"
+    ],
+    [
+     "5.6.0",
+     "5.6.2"
+    ]
+   ],
+   "fixed": "5.6.2",
+   "when": {
+    "header": "x-wcpay-platform-checkout-user"
+   },
+   "effect": "The shared WooPay checkout does not work until you update. The normal checkout does."
+  },
+  {
+   "id": "AL-VP-004",
+   "version": "1",
+   "category": "patch",
+   "title": "Essential Addons for Elementor: new password for any account",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-32243",
+   "component": "plugin:essential-addons-for-elementor-lite",
+   "name": "Essential Addons for Elementor",
+   "affected": [
+    [
+     "5.4.0",
+     "5.7.2"
+    ]
+   ],
+   "fixed": "5.7.2",
+   "when": {
+    "field": "^eael-resetpassword-submit$"
+   },
+   "effect": "The password reset form of this plugin does not work until you update. The one of WordPress does."
+  },
+  {
+   "id": "AL-VP-005",
+   "version": "1",
+   "category": "patch",
+   "title": "Ultimate Member: registering as an administrator",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-3460",
+   "component": "plugin:ultimate-member",
+   "name": "Ultimate Member",
+   "affected": [
+    [
+     "0",
+     "2.6.7"
+    ]
+   ],
+   "fixed": "2.6.7",
+   "when": {
+    "field": "^wp_.{0,4}c.{1,6}p.{1,6}b.{1,6}l",
+    "visitor": true
+   },
+   "effect": "None that is known."
+  },
+  {
+   "id": "AL-VP-006",
+   "version": "1",
+   "category": "patch",
+   "title": "Bricks: running code without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-25600",
+   "component": "theme:bricks",
+   "name": "Bricks",
+   "affected": [
+    [
+     "0",
+     "1.9.6.1"
+    ]
+   ],
+   "fixed": "1.9.6.1",
+   "when": {
+    "route": "^/bricks/v1/render_element",
+    "visitor": true
+   },
+   "effect": "None for people who are signed in and edit pages."
+  },
+  {
+   "id": "AL-VP-007",
+   "version": "1",
+   "category": "patch",
+   "title": "GiveWP: object in the donation form",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-5932",
+   "component": "plugin:give",
+   "name": "GiveWP",
+   "affected": [
+    [
+     "0",
+     "3.14.2"
+    ]
+   ],
+   "fixed": "3.14.2",
+   "when": {
+    "field": "^give_",
+    "value": "[oc]:\\+?\\d+:\""
+   },
+   "effect": "None that is known."
+  },
+  {
+   "id": "AL-VP-008",
+   "version": "1",
+   "category": "patch",
+   "title": "Hunk Companion: installing plugins without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-11972",
+   "component": "plugin:hunk-companion",
+   "name": "Hunk Companion",
+   "affected": [
+    [
+     "0",
+     "1.9.0"
+    ]
+   ],
+   "fixed": "1.9.0",
+   "when": {
+    "route": "^/hc/v1/themehunk-import",
+    "visitor": true
+   },
+   "effect": "None for administrators."
+  },
+  {
+   "id": "AL-VP-009",
+   "version": "1",
+   "category": "patch",
+   "title": "Post SMTP: new key for its app without the code",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-6875",
+   "component": "plugin:post-smtp",
+   "name": "Post SMTP",
+   "affected": [
+    [
+     "0",
+     "2.8.8"
+    ]
+   ],
+   "fixed": "2.8.8",
+   "when": {
+    "route": "^/post-smtp/v1/connect-app",
+    "headers": [
+     {
+      "name": "auth-key",
+      "value": "^0?$"
+     }
+    ]
+   },
+   "effect": "None that is known. The app still connects with the code it scans.",
+   "source": "https://plugins.svn.wordpress.org/post-smtp/tags/2.8.8/"
+  },
+  {
+   "id": "AL-VP-010",
+   "version": "1",
+   "category": "patch",
+   "title": "Post SMTP: e-mail log open to every account",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-24000",
+   "component": "plugin:post-smtp",
+   "name": "Post SMTP",
+   "affected": [
+    [
+     "0",
+     "3.3.0"
+    ]
+   ],
+   "fixed": "3.3.0",
+   "when": {
+    "route": "^/psd/v1/"
+   },
+   "effect": "Its dashboard works only for administrators until you update.",
+   "source": "https://plugins.svn.wordpress.org/post-smtp/tags/3.3.0/"
+  },
+  {
+   "id": "AL-VP-011",
+   "version": "1",
+   "category": "patch",
+   "title": "Post SMTP: reading sent e-mails without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-11833",
+   "component": "plugin:post-smtp",
+   "name": "Post SMTP",
+   "affected": [
+    [
+     "0",
+     "3.6.1"
+    ]
+   ],
+   "fixed": "3.6.1",
+   "early": true,
+   "when": {
+    "fields": [
+     {
+      "name": "^page$",
+      "value": "^postman_email_log$"
+     },
+     {
+      "name": "^view$",
+      "value": "^log$"
+     }
+    ]
+   },
+   "effect": "Only administrators can open a sent e-mail from its log until you update.",
+   "source": "https://plugins.svn.wordpress.org/post-smtp/tags/3.6.1/"
+  },
+  {
+   "id": "AL-VP-012",
+   "version": "1",
+   "category": "patch",
+   "title": "LiteSpeed Cache: script in a message from its CDN set-up",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-40000",
+   "component": "plugin:litespeed-cache",
+   "name": "LiteSpeed Cache",
+   "affected": [
+    [
+     "0",
+     "5.7.0.1"
+    ]
+   ],
+   "fixed": "5.7.0.1",
+   "when": {
+    "route": "^/litespeed/v1/cdn_status",
+    "fields": [
+     {
+      "name": "^result",
+      "value": "<"
+     }
+    ]
+   },
+   "effect": "A message with HTML from its CDN set-up is not taken over until you update.",
+   "source": "https://plugins.svn.wordpress.org/litespeed-cache/tags/5.7.0.1/"
+  },
+  {
+   "id": "AL-VP-013",
+   "version": "1",
+   "category": "patch",
+   "title": "LiteSpeed Cache: guessing the key of its crawler, second hole",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-50550",
+   "component": "plugin:litespeed-cache",
+   "name": "LiteSpeed Cache",
+   "affected": [
+    [
+     "6.4",
+     "6.5.2"
+    ]
+   ],
+   "fixed": "6.5.2",
+   "when": {
+    "cookies": [
+     "litespeed_hash"
+    ]
+   },
+   "effect": "Its crawler cannot visit pages as a signed-in user. The fixed version switched that off too.",
+   "source": "https://wordpress.org/plugins/litespeed-cache/#developers"
+  },
+  {
+   "id": "AL-VP-014",
+   "version": "1",
+   "category": "patch",
+   "title": "Icegram Express: reading the database without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-2876",
+   "component": "plugin:email-subscribers",
+   "name": "Icegram Express",
+   "affected": [
+    [
+     "0",
+     "5.7.15"
+    ]
+   ],
+   "fixed": "5.7.15",
+   "when": {
+    "visitor": true,
+    "field": "^advanced_filter\\[conditions\\]"
+   },
+   "effect": "None for people who may write posts.",
+   "source": "https://plugins.svn.wordpress.org/email-subscribers/tags/5.7.15/"
+  },
+  {
+   "id": "AL-VP-015",
+   "version": "1",
+   "category": "patch",
+   "title": "Ultimate Member: reading the database through the member list",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-1071",
+   "component": "plugin:ultimate-member",
+   "name": "Ultimate Member",
+   "affected": [
+    [
+     "2.1.3",
+     "2.8.3"
+    ]
+   ],
+   "fixed": "2.8.3",
+   "when": {
+    "fields": [
+     {
+      "name": "^action$",
+      "value": "^um_get_members$"
+     },
+     {
+      "name": "^sorting$",
+      "value": "['\"()\\\\;=]"
+     }
+    ]
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/ultimate-member/tags/2.8.3/"
+  },
+  {
+   "id": "AL-VP-016",
+   "version": "1",
+   "category": "patch",
+   "title": "WP Statistics: reading the database through its page counter",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2022-0651",
+   "also": [
+    "CVE-2022-25148",
+    "CVE-2022-25149"
+   ],
+   "component": "plugin:wp-statistics",
+   "name": "WP Statistics",
+   "affected": [
+    [
+     "0",
+     "13.1.6"
+    ]
+   ],
+   "fixed": "13.1.6",
+   "when": [
+    {
+     "route": "^/wp-statistics/v2/hit",
+     "field": "^current_page_type$",
+     "value": "[^\\w-]"
+    },
+    {
+     "route": "^/wp-statistics/v2/hit",
+     "field": "^current_page_id$",
+     "value": "[^\\d-]"
+    },
+    {
+     "route": "^/wp-statistics/v2/hit",
+     "field": "^(?:browser|platform|version|ip)$",
+     "value": "['\"\\\\]"
+    }
+   ],
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/wp-statistics/tags/13.1.6/"
+  },
+  {
+   "id": "AL-VP-017",
+   "version": "1",
+   "category": "patch",
+   "title": "Royal Elementor Addons: uploading programs without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-5360",
+   "component": "plugin:royal-elementor-addons",
+   "name": "Royal Elementor Addons",
+   "affected": [
+    [
+     "0",
+     "1.3.79"
+    ]
+   ],
+   "fixed": "1.3.79",
+   "when": {
+    "fields": [
+     {
+      "name": "^action$",
+      "value": "^wpr_addons_upload_file$"
+     },
+     {
+      "name": "^allowed_file_types$",
+      "value": "[^\\w\\s.,*-]|(?:^|,)\\W*ph(?:p|t|a)"
+     }
+    ]
+   },
+   "effect": "None for forms with normal file types.",
+   "source": "https://plugins.svn.wordpress.org/royal-elementor-addons/tags/1.3.79/"
+  },
+  {
+   "id": "AL-VP-018",
+   "version": "1",
+   "category": "patch",
+   "title": "Elementor: any account can install a plugin",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2022-1329",
+   "component": "plugin:elementor",
+   "name": "Elementor",
+   "affected": [
+    [
+     "3.6.0",
+     "3.6.3"
+    ]
+   ],
+   "fixed": "3.6.3",
+   "when": {
+    "field": "^action$",
+    "value": "^elementor_(?:upload_and_install_pro|activate_hello_theme|update_site_name|update_site_logo|upload_site_logo|update_data_sharing|update_onboarding_option)$"
+   },
+   "effect": "Only administrators can use its set-up assistant until you update.",
+   "source": "https://plugins.svn.wordpress.org/elementor/tags/3.6.3/"
+  },
+  {
+   "id": "AL-VP-019",
+   "version": "1",
+   "category": "patch",
+   "title": "Elementor: uploading programs as a template",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-48777",
+   "component": "plugin:elementor",
+   "name": "Elementor",
+   "affected": [
+    [
+     "3.3.0",
+     "3.18.2"
+    ]
+   ],
+   "fixed": "3.18.2",
+   "when": {
+    "fields": [
+     {
+      "name": "^actions$",
+      "value": "import_template|(?<!\\\\)(?:\\\\\\\\)*\\\\u00[2-7]"
+     },
+     {
+      "name": "^actions$",
+      "value": "\"filename\"\\s*:\\s*\"(?![^\"\\\\/]*\\.(?:json|zip)\")|(?<!\\\\)(?:\\\\\\\\)*\\\\u00[2-7]"
+     }
+    ]
+   },
+   "effect": "Templates are taken only as .json or .zip, as in the fixed version.",
+   "source": "https://plugins.svn.wordpress.org/elementor/tags/3.18.2/"
+  },
+  {
+   "id": "AL-VP-020",
+   "version": "1",
+   "category": "patch",
+   "title": "Anti-Spam by CleanTalk: installing plugins without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-10781",
+   "also": [
+    "CVE-2024-10542"
+   ],
+   "component": "plugin:cleantalk-spam-protect",
+   "name": "Anti-Spam by CleanTalk",
+   "affected": [
+    [
+     "0",
+     "6.45"
+    ]
+   ],
+   "fixed": "6.45",
+   "when": [
+    {
+     "fields": [
+      {
+       "name": "^spbc_remote_call_action$",
+       "value": "^(?:install_plugin|activate_plugin|deactivate_plugin|uninstall_plugin|update_settings)$",
+       "clean": true
+      }
+     ]
+    },
+    {
+     "fields": [
+      {
+       "name": "^spbc_remote_call_action$"
+      },
+      {
+       "name": "^spbc_remote_call_token$",
+       "value": "^(?:d41d8cd98f00b204e9800998ecf8427e|e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)$",
+       "clean": true
+      }
+     ]
+    }
+   ],
+   "effect": "The CleanTalk dashboard cannot install plugins on this site or change settings until you update. The spam check works.",
+   "source": "https://plugins.svn.wordpress.org/cleantalk-spam-protect/tags/6.45/"
+  },
+  {
+   "id": "AL-VP-021",
+   "version": "1",
+   "category": "patch",
+   "title": "W3 Total Cache: running code through a comment",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-9501",
+   "component": "plugin:w3-total-cache",
+   "name": "W3 Total Cache",
+   "affected": [
+    [
+     "0",
+     "2.8.13"
+    ]
+   ],
+   "fixed": "2.8.13",
+   "when": [
+    {
+     "visitor": true,
+     "field": "^(?:comment|author|url|content|author_name)(?:\\[raw\\])?$",
+     "value": "<!--(?:\\s*+/?\\s*+m(?:func|clude)|[^<>]*+<)"
+    },
+    {
+     "visitor": true,
+     "route": "^/wp/v2/comments",
+     "field": "^(?:comment|author|url|content|author_name)(?:\\[raw\\])?$",
+     "value": "<!--(?:\\s*+/?\\s*+m(?:func|clude)|[^<>]*+<)"
+    }
+   ],
+   "effect": "A comment of a visitor is refused when it holds a hidden HTML comment with another tag inside.",
+   "source": "https://plugins.svn.wordpress.org/w3-total-cache/tags/2.8.13/"
+  },
+  {
+   "id": "AL-VP-022",
+   "version": "1",
+   "category": "patch",
+   "title": "W3 Total Cache: any account can use its settings",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-12365",
+   "component": "plugin:w3-total-cache",
+   "name": "W3 Total Cache",
+   "affected": [
+    [
+     "0",
+     "2.8.2"
+    ]
+   ],
+   "fixed": "2.8.2",
+   "when": {
+    "path": "/wp-admin/",
+    "field": "^(?:page|action)$",
+    "value": "^w3tc_"
+   },
+   "effect": "None for administrators.",
+   "source": "https://plugins.svn.wordpress.org/w3-total-cache/tags/2.8.2/"
+  },
+  {
+   "id": "AL-VP-023",
+   "version": "1",
+   "category": "patch",
+   "title": "WPForms: any account can refund payments",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-11205",
+   "component": "plugin:wpforms-lite",
+   "name": "WPForms",
+   "affected": [
+    [
+     "1.8.4",
+     "1.9.2.2"
+    ]
+   ],
+   "fixed": "1.9.2.2",
+   "when": {
+    "field": "^action$",
+    "value": "^wpforms_stripe_payments_(?:refund|cancel)$"
+   },
+   "effect": "Only administrators can refund or cancel Stripe payments until you update.",
+   "source": "https://plugins.svn.wordpress.org/wpforms-lite/tags/1.9.2.2/"
+  },
+  {
+   "id": "AL-VP-024",
+   "version": "1",
+   "category": "patch",
+   "title": "Popup Builder: changing popups without signing in",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-6000",
+   "component": "plugin:popup-builder",
+   "name": "Popup Builder",
+   "affected": [
+    [
+     "0",
+     "4.2.3"
+    ]
+   ],
+   "fixed": "4.2.3",
+   "when": {
+    "visitor": true,
+    "field": "^sgpb-is-preview$"
+   },
+   "effect": "None for people who may write posts.",
+   "source": "https://plugins.svn.wordpress.org/popup-builder/tags/4.2.3/"
+  },
+  {
+   "id": "AL-VP-025",
+   "version": "1",
+   "category": "patch",
+   "title": "Forminator: deleting files through a form",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-6463",
+   "component": "plugin:forminator",
+   "name": "Forminator",
+   "affected": [
+    [
+     "0",
+     "1.44.3"
+    ]
+   ],
+   "fixed": "1.44.3",
+   "when": {
+    "field": "\\[file\\]\\[file_path\\]"
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/forminator/tags/1.44.3/"
+  },
+  {
+   "id": "AL-VP-026",
+   "version": "1",
+   "category": "patch",
+   "title": "GiveWP: object in the donation form, later holes",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-0912",
+   "also": [
+    "CVE-2024-8353"
+   ],
+   "component": "plugin:give",
+   "name": "GiveWP",
+   "affected": [
+    [
+     "0",
+     "3.20.0"
+    ]
+   ],
+   "fixed": "3.20.0",
+   "when": {
+    "fields": [
+     {
+      "name": "^(?:give[-_]form[-_]id|give_action|givewp-route)$"
+     },
+     {
+      "name": ".",
+      "value": "[oc]:\\+?\\d+:\"",
+      "clean": true
+     }
+    ]
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/give/tags/3.20.0/"
+  },
+  {
+   "id": "AL-VP-027",
+   "version": "1",
+   "category": "patch",
+   "title": "LearnPress: reading the database through the course list",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2024-8522",
+   "also": [
+    "CVE-2024-8529"
+   ],
+   "component": "plugin:learnpress",
+   "name": "LearnPress",
+   "affected": [
+    [
+     "0",
+     "4.2.7.1"
+    ]
+   ],
+   "fixed": "4.2.7.1",
+   "when": {
+    "field": "^c_(?:only_)?fields$",
+    "value": "[^\\w.,*\\s]|[\\w*]\\s+\\w"
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/learnpress/tags/4.2.7.1/"
+  },
+  {
+   "id": "AL-VP-028",
+   "version": "1",
+   "category": "patch",
+   "title": "LearnPress: reading the database through the order of courses",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-6567",
+   "component": "plugin:learnpress",
+   "name": "LearnPress",
+   "affected": [
+    [
+     "0",
+     "4.2.5.8"
+    ]
+   ],
+   "fixed": "4.2.5.8",
+   "when": {
+    "field": "^order_by$",
+    "value": "['\"()\\\\;=<>]|\\b0x|\\blike\\b"
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/learnpress/tags/4.2.5.8/"
+  },
+  {
+   "id": "AL-VP-029",
+   "version": "1",
+   "category": "patch",
+   "title": "LearnPress: running functions without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-6634",
+   "component": "plugin:learnpress",
+   "name": "LearnPress",
+   "affected": [
+    [
+     "0",
+     "4.2.5.8"
+    ]
+   ],
+   "fixed": "4.2.5.8",
+   "when": [
+    {
+     "route": "^/lp/v1/load_content_via_ajax",
+     "field": "^callback\\[method\\]$",
+     "value": "^(?!\\s*render_courses\\s*$)"
+    },
+    {
+     "route": "^/lp/v1/load_content_via_ajax",
+     "field": "^callback\\[class\\]$",
+     "value": "^(?!\\\\*learnpress\\\\)"
+    },
+    {
+     "route": "^/lp/v1/load_content_via_ajax",
+     "field": "^callback$",
+     "value": "^(?!\\s*\\{\\s*\"class\"\\s*:\\s*\"learnpress[\\\\\\w]+\"\\s*,\\s*\"method\"\\s*:\\s*\"render_courses\"\\s*\\}\\s*$)"
+    }
+   ],
+   "effect": "Course lists that another plugin or theme adds to its loader do not load until you update.",
+   "source": "https://plugins.svn.wordpress.org/learnpress/tags/4.2.5.8/"
+  },
+  {
+   "id": "AL-VP-030",
+   "version": "1",
+   "category": "patch",
+   "title": "AI Engine: any account can control the site through its MCP server",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-5071",
+   "component": "plugin:ai-engine",
+   "name": "AI Engine",
+   "affected": [
+    [
+     "2.8.0",
+     "2.8.4"
+    ]
+   ],
+   "fixed": "2.8.4",
+   "when": [
+    {
+     "route": "^/mcp/v1/(?:sse|messages)",
+     "cookie": {
+      "name": "^wordpress_logged_in_"
+     }
+    },
+    {
+     "route": "^/mcp/v1/(?:sse|messages)",
+     "headers": [
+      {
+       "name": "authorization",
+       "value": "^(?i:basic)"
+      }
+     ]
+    }
+   ],
+   "effect": "None for administrators and for tools that use the key of the plugin.",
+   "source": "https://plugins.svn.wordpress.org/ai-engine/tags/2.8.4/"
+  },
+  {
+   "id": "AL-VP-031",
+   "version": "1",
+   "category": "patch",
+   "title": "OttoKit (SureTriggers): creating an administrator while it is not connected",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-3102",
+   "component": "plugin:suretriggers",
+   "name": "OttoKit (SureTriggers)",
+   "affected": [
+    [
+     "0",
+     "1.0.79"
+    ]
+   ],
+   "fixed": "1.0.79",
+   "when": {
+    "route": "^/sure-triggers/v1/(?:automation/|connection/(?:revoke|child-integration-verify|update|disconnect))",
+    "headers": [
+     {
+      "name": "st-authorization",
+      "not": "^Bearer\\s*[!-~]"
+     }
+    ]
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/suretriggers/tags/1.0.79/"
+  },
+  {
+   "id": "AL-VP-032",
+   "version": "1",
+   "category": "patch",
+   "title": "OttoKit (SureTriggers): taking over its connection",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-27007",
+   "component": "plugin:suretriggers",
+   "name": "OttoKit (SureTriggers)",
+   "affected": [
+    [
+     "0",
+     "1.0.83"
+    ]
+   ],
+   "fixed": "1.0.83",
+   "when": {
+    "route": "^/sure-triggers/v1/connection/create-wp-connection"
+   },
+   "effect": "OttoKit cannot be connected with a user name and password until you update. An existing connection works.",
+   "source": "https://plugins.svn.wordpress.org/suretriggers/tags/1.0.83/"
+  },
+  {
+   "id": "AL-VP-033",
+   "version": "1",
+   "category": "patch",
+   "title": "WP Fastest Cache: reading the database through a cookie",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2023-6063",
+   "component": "plugin:wp-fastest-cache",
+   "name": "WP Fastest Cache",
+   "affected": [
+    [
+     "0",
+     "1.2.2"
+    ]
+   ],
+   "fixed": "1.2.2",
+   "early": true,
+   "when": {
+    "cookie": {
+     "name": "wordpress_logged_in",
+     "value": "\""
+    }
+   },
+   "effect": "None that is known.",
+   "source": "https://plugins.svn.wordpress.org/wp-fastest-cache/tags/1.2.2/"
+  },
+  {
+   "id": "AL-VP-034",
+   "version": "1",
+   "category": "patch",
+   "title": "UpdraftPlus: any account can download the backups",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2022-0633",
+   "component": "plugin:updraftplus",
+   "name": "UpdraftPlus",
+   "affected": [
+    [
+     "1.16.7",
+     "1.22.3"
+    ]
+   ],
+   "fixed": "1.22.3",
+   "when": [
+    {
+     "field": "^data\\[updraftplus\\]"
+    },
+    {
+     "fields": [
+      {
+       "name": "^page$",
+       "value": "^updraftplus$"
+      },
+      {
+       "name": "^action$",
+       "value": "^updraft_download_backup$"
+      }
+     ]
+    }
+   ],
+   "effect": "None for administrators.",
+   "source": "https://plugins.svn.wordpress.org/updraftplus/tags/1.22.3/"
+  },
+  {
+   "id": "AL-VP-035",
+   "version": "1",
+   "category": "patch",
+   "title": "WooCommerce: reading the database through the product filter",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2021-32789",
+   "component": "plugin:woocommerce",
+   "name": "WooCommerce",
+   "affected": [
+    [
+     "3.9.0",
+     "3.9.4"
+    ],
+    [
+     "4.0.0",
+     "4.0.2"
+    ],
+    [
+     "4.1.0",
+     "4.1.2"
+    ],
+    [
+     "4.2.0",
+     "4.2.3"
+    ],
+    [
+     "4.3.0",
+     "4.3.4"
+    ],
+    [
+     "4.4.0",
+     "4.4.2"
+    ],
+    [
+     "4.5.0",
+     "4.5.3"
+    ],
+    [
+     "4.6.0",
+     "4.6.3"
+    ],
+    [
+     "4.7.0",
+     "4.7.2"
+    ],
+    [
+     "4.8.0",
+     "4.8.1"
+    ],
+    [
+     "4.9.0",
+     "4.9.3"
+    ],
+    [
+     "5.0.0",
+     "5.0.1"
+    ],
+    [
+     "5.1.0",
+     "5.1.1"
+    ],
+    [
+     "5.2.0",
+     "5.2.3"
+    ],
+    [
+     "5.3.0",
+     "5.3.1"
+    ],
+    [
+     "5.4.0",
+     "5.4.2"
+    ],
+    [
+     "5.5.0",
+     "5.5.1"
+    ]
+   ],
+   "fixed": "5.5.1",
+   "when": {
+    "field": "^calculate_attribute_counts\\[[^\\]]*\\]\\[taxonomy\\]$",
+    "value": "['\"()\\\\;=]"
+   },
+   "effect": "None that is known.",
+   "source": "https://developer.woocommerce.com/2021/07/15/developer-advisory-critical-vulnerability-in-multiple-versions-of-woocommerce/"
+  },
+  {
+   "id": "AL-VP-036",
+   "version": "1",
+   "category": "patch",
+   "title": "Advanced Custom Fields: Extended: running code without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-13486",
+   "component": "plugin:acf-extended",
+   "name": "Advanced Custom Fields: Extended",
+   "affected": [
+    [
+     "0.9.0.5",
+     "0.9.2"
+    ]
+   ],
+   "fixed": "0.9.2",
+   "when": {
+    "field": "^action$",
+    "value": "^acfe/form/render_form_ajax$"
+   },
+   "effect": "A form that a theme loads later with acfe.renderFormAjax does not appear. The fixed version removed that way too.",
+   "source": "https://plugins.svn.wordpress.org/acf-extended/tags/0.9.2/"
+  },
+  {
+   "id": "AL-VP-037",
+   "version": "1",
+   "category": "patch",
+   "title": "Advanced Custom Fields: Extended: registering as an administrator",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-14533",
+   "component": "plugin:acf-extended",
+   "name": "Advanced Custom Fields: Extended",
+   "affected": [
+    [
+     "0",
+     "0.9.2.2"
+    ]
+   ],
+   "fixed": "0.9.2.2",
+   "when": {
+    "fields": [
+     {
+      "name": "^_acf_screen$",
+      "value": "^acfe_form$"
+     },
+     {
+      "name": "^acf\\[",
+      "value": "^\\s*administrator\\s*$",
+      "clean": true
+     }
+    ]
+   },
+   "effect": "A form field that holds only the word \"administrator\" is refused. Other roles with many rights are not covered.",
+   "source": "https://plugins.svn.wordpress.org/acf-extended/tags/0.9.2.2/"
+  },
+  {
+   "id": "AL-VP-038",
+   "version": "1",
+   "category": "patch",
+   "title": "Anti-Malware Security: any account can read files of the server",
+   "severity": "medium",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-11705",
+   "component": "plugin:gotmls",
+   "name": "Anti-Malware Security",
+   "affected": [
+    [
+     "0",
+     "4.23.83"
+    ]
+   ],
+   "fixed": "4.23.83",
+   "when": {
+    "field": "^action$",
+    "value": "^gotmls_(?!log)"
+   },
+   "effect": "None for administrators.",
+   "source": "https://plugins.svn.wordpress.org/gotmls/tags/4.23.83/"
+  },
+  {
+   "id": "AL-VP-039",
+   "version": "1",
+   "category": "patch",
+   "title": "Depicter: reading the database without signing in",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-2011",
+   "component": "plugin:depicter",
+   "name": "Depicter",
+   "affected": [
+    [
+     "0",
+     "3.6.2"
+    ]
+   ],
+   "fixed": "3.6.2",
+   "when": {
+    "visitor": true,
+    "field": "^action$",
+    "value": "^depicter-lead-(?:index|list|export)$"
+   },
+   "effect": "None for people who may write posts. Its forms work.",
+   "source": "https://plugins.svn.wordpress.org/depicter/tags/3.6.2/"
+  },
+  {
+   "id": "AL-VP-040",
+   "version": "1",
+   "category": "patch",
+   "title": "User Registration & Membership: registering as an administrator",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2026-1492",
+   "also": [
+    "CVE-2025-2563"
+   ],
+   "component": "plugin:user-registration",
+   "name": "User Registration & Membership",
+   "affected": [
+    [
+     "0",
+     "5.1.3"
+    ]
+   ],
+   "fixed": "5.1.3",
+   "when": {
+    "fields": [
+     {
+      "name": "^action$",
+      "value": "^user_registration_membership_register_member$"
+     },
+     {
+      "name": "^members_data$",
+      "value": "\"role\"\\s*:|\\\\u00[2-7]"
+     }
+    ]
+   },
+   "effect": "None that is known. New members get the role of their membership.",
+   "source": "https://plugins.svn.wordpress.org/user-registration/tags/5.1.3/"
+  },
+  {
+   "id": "AL-VP-041",
+   "version": "1",
+   "category": "patch",
+   "title": "SureForms: deleting files through a form",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2025-6691",
+   "component": "plugin:sureforms",
+   "name": "SureForms",
+   "affected": [
+    [
+     "0",
+     "0.0.14"
+    ],
+    [
+     "1.0.0",
+     "1.0.7"
+    ],
+    [
+     "1.1.0",
+     "1.1.2"
+    ],
+    [
+     "1.2.0",
+     "1.2.5"
+    ],
+    [
+     "1.3.0",
+     "1.3.2"
+    ],
+    [
+     "1.4.0",
+     "1.4.5"
+    ],
+    [
+     "1.5.0",
+     "1.5.1"
+    ],
+    [
+     "1.6.0",
+     "1.6.5"
+    ],
+    [
+     "1.7.0",
+     "1.7.4"
+    ]
+   ],
+   "fixed": "1.7.4",
+   "when": [
+    {
+     "route": "^/sureforms/v1/submit-form",
+     "field": "srfm-upload",
+     "value": "^(?!\\s*https?(?::|%3a)(?:/|%2f){2})\\s*\\S"
+    },
+    {
+     "route": "^/sureforms/v1/submit-form",
+     "field": "\\]$|srfm-upload",
+     "value": "^\\s*(?:/|[a-z]:[\\\\/]|file:|\\\\\\\\)|\\.\\.[\\\\/]"
+    }
+   ],
+   "effect": "An answer to a question with several choices may not start with a slash.",
+   "source": "https://plugins.svn.wordpress.org/sureforms/tags/1.7.4/"
+  },
+  {
+   "id": "AL-VP-042",
+   "version": "1",
+   "category": "patch",
+   "title": "WPvivid Backup & Migration: uploading programs without signing in",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2026-1357",
+   "component": "plugin:wpvivid-backuprestore",
+   "name": "WPvivid Backup & Migration",
+   "affected": [
+    [
+     "0",
+     "0.9.124"
+    ]
+   ],
+   "fixed": "0.9.124",
+   "when": {
+    "field": "^wpvivid_action$",
+    "value": "^send_to_site(?:_file_status)?$"
+   },
+   "effect": "This site cannot receive a backup from another site until you update. Backups of this site work.",
+   "source": "https://plugins.svn.wordpress.org/wpvivid-backuprestore/tags/0.9.124/"
+  },
+  {
+   "id": "AL-VP-043",
+   "version": "1",
+   "category": "patch",
+   "title": "Modular DS: signing in as an administrator",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2026-23550",
+   "component": "plugin:modular-connector",
+   "name": "Modular DS",
+   "affected": [
+    [
+     "0",
+     "2.5.2"
+    ]
+   ],
+   "fixed": "2.5.2",
+   "when": {
+    "path": "/api/modular-connector/(?!oauth|schedule/run)"
+   },
+   "effect": "None that is known. The connection and the scheduled tasks of the plugin work.",
+   "source": "https://plugins.svn.wordpress.org/modular-connector/tags/2.5.2/"
+  },
+  {
+   "id": "AL-VP-044",
+   "version": "1",
+   "category": "patch",
+   "title": "Smart Slider 3: any account can read files of the server",
+   "severity": "medium",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2026-3098",
+   "component": "plugin:smart-slider-3",
+   "name": "Smart Slider 3",
+   "affected": [
+    [
+     "0",
+     "3.5.1.34"
+    ]
+   ],
+   "fixed": "3.5.1.34",
+   "when": {
+    "visitor": true,
+    "fields": [
+     {
+      "name": "^action$",
+      "value": "^smart-slider3$"
+     },
+     {
+      "name": "^nextendaction$",
+      "value": "^\\W*e\\W*x\\W*p\\W*o\\W*r\\W*t\\W*a\\W*l\\W*l\\W*$",
+      "clean": true
+     }
+    ]
+   },
+   "effect": "None for people who may write posts. An account that may write posts is not stopped.",
+   "source": "https://plugins.svn.wordpress.org/smart-slider-3/tags/3.5.1.34/"
+  },
+  {
+   "id": "AL-VP-045",
+   "version": "1",
+   "category": "patch",
+   "title": "Ally: reading the database through the address",
+   "severity": "high",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2026-2413",
+   "component": "plugin:pojo-accessibility",
+   "name": "Ally",
+   "affected": [
+    [
+     "0",
+     "4.1.0"
+    ]
+   ],
+   "fixed": "4.1.0",
+   "when": {
+    "uri": "^[^?#]*'[^?#]*(?:[(=*;|']|--)"
+   },
+   "effect": "An address with two apostrophes, or with an apostrophe and a bracket, is refused.",
+   "source": "https://plugins.svn.wordpress.org/pojo-accessibility/tags/4.1.0/"
+  },
+  {
+   "id": "AL-VP-046",
+   "version": "1",
+   "category": "patch",
+   "title": "Burst Statistics: acting as an administrator with any password",
+   "severity": "critical",
+   "confidence": "high",
+   "score": 10,
+   "cve": "CVE-2026-8181",
+   "component": "plugin:burst-statistics",
+   "name": "Burst Statistics",
+   "affected": [
+    [
+     "3.4.0",
+     "3.4.2"
+    ]
+   ],
+   "fixed": "3.4.2",
+   "when": {
+    "headers": [
+     {
+      "name": "x-burstmainwp",
+      "value": "^1$"
+     },
+     {
+      "name": "authorization",
+      "value": "^\\s*(?i:basic)"
+     }
+    ]
+   },
+   "effect": "Its connection to MainWP works only with a valid application password in the REST API.",
+   "source": "https://wordpress.org/plugins/burst-statistics/#developers"
+  }
+ ]
+}

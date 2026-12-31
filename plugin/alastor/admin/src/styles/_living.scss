@@ -1,0 +1,66 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+/* ---------- The living mark ---------- */
+/* Planes: a hood left, b hood right, c lower left, d lower right, e and f the shade under the hood. Three steps each. */
+.al {
+	--al-ma0: #aaa296; --al-ma1: #978f83; --al-ma2: #81796d; --al-mb0: #857d72; --al-mb1: #746c61; --al-mb2: #625b51;
+	--al-mc0: #928a7e; --al-mc1: #857d71; --al-mc2: #787065; --al-md0: #6f685d; --al-md1: #645d53; --al-md2: #585249;
+	--al-me0: #cbc5bb; --al-me1: #d6d1c8; --al-me2: #e0dcd5; --al-mf0: #b9b2a7; --al-mf1: #c7c1b7; --al-mf2: #d4cfc7;
+	--al-inside: #e6e3dd; --al-hollow: #8b877f; --al-iris: #d08a2e; --al-glint: #f6d9ac; --al-pupil: #1b1a19;
+}
+@mixin living-dark {
+	--al-ma0: #f8f6f2; --al-ma1: #ece9e4; --al-ma2: #c9c3b9; --al-mb0: #cfc9c0; --al-mb1: #b0a99e; --al-mb2: #8d857a;
+	--al-mc0: #b6afa5; --al-mc1: #a79f94; --al-mc2: #989085; --al-md0: #857d71; --al-md1: #786f64; --al-md2: #6b6459;
+	--al-me0: #48423b; --al-me1: #34302b; --al-me2: #1f1c19; --al-mf0: #312d29; --al-mf1: #24201d; --al-mf2: #161412;
+	--al-inside: #0b0b0c; --al-hollow: #66646b; --al-iris: #e8a552; --al-glint: #ffe2b4; --al-pupil: #0b0b0c;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-al-theme]) .al:not([data-al-theme]),
+	:root:not([data-al-theme]) .al[data-al-theme="system"],
+	:root[data-al-theme="system"] .al { @include living-dark; }
+}
+:root:not([data-al-theme]) .al[data-al-theme="dark"],
+:root[data-al-theme="dark"] .al { @include living-dark; }
+
+.al-living { display: block; width: 100%; height: auto; overflow: visible; }
+.al-living__void { fill: var(--al-inside); }
+.al-living__inside { transition: opacity 320ms; .is-closed > & { opacity: 0; } }
+.al-living__home { fill: none; stroke: var(--al-hollow); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+.al-blade { transform: translate(var(--x), var(--y)); transition: transform var(--al-slow) var(--al-ease); .is-open-to-touch > & { cursor: pointer; } }
+.al-blade__hit { fill: transparent; .is-raised:is(.is-blank, .is-off, .is-unseen, .is-reading) > & { stroke: var(--al-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; } }
+.al-blade__metal { transform: scale(var(--s)); transform-origin: 256px 306px; transition: transform 300ms linear, opacity var(--al-slow); .is-reading & { opacity: 0.72; } .is-blank &, .is-off &, .is-unseen & { opacity: 0; } }
+.al-blade__rim { opacity: 0; transition: opacity var(--al-slow); .is-look > & { opacity: 1; fill: var(--al-medium); } .is-bad > & { opacity: 1; fill: var(--al-critical); } }
+
+/* Before the first look the eye is a closed line of light. It opens when the work begins. */
+.al-living__eye { transform-origin: 256px 306px; transition: transform 420ms var(--al-ease), opacity var(--al-slow); .is-closed > & { transform: scaleY(0.02); opacity: 0; } .is-half > & { transform: scaleY(0.42); } }
+.al-living__horizon { opacity: 0; transform: scaleX(0.27); transform-origin: 256px 304px; transition: transform 420ms var(--al-ease), opacity var(--al-slow) 160ms; .is-closed > & { opacity: 1; transform: none; } }
+.al-living__iris { fill: var(--al-iris); }
+.al-living__glint { fill: var(--al-glint); }
+.al-living__dark { fill: var(--al-pupil); }
+.al-living__pupil { transform: translate(calc(var(--gx) * 27px), calc(var(--gy) * 7px)); transition: transform var(--al-sheet) var(--al-ease-move); }
+
+/* The end of a check: every blade sets once, from the top to the wings. */
+@media (prefers-reduced-motion: no-preference) {
+	.is-setting .al-blade.is-ok { animation: al-set 360ms calc(var(--i) * 28ms) cubic-bezier(0.3, 0, 0.2, 1); }
+}
+@keyframes al-set { 35% { transform: scale(1.03); } }
+.al-blade { transform-origin: 256px 306px; }
+@media (prefers-reduced-motion: reduce) { .al-blade, .al-blade__metal, .al-living__eye, .al-living__horizon, .al-living__pupil { transition: opacity var(--al-slow); } }
+
+/* ---------- The one main button of a page ---------- */
+/* A cut facet at its end, like the metal of the mark. Only on the button that a page is about. */
+.al .al-btn--facet {
+	height: 44px; padding-inline: 20px 0; gap: 18px; font-size: 15px; overflow: hidden;
+	& > .al-icon { position: relative; width: 46px; height: 100%; padding: 14px 14px 14px 18px; background: color-mix(in srgb, var(--al-bg) 26%, transparent); clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+.al-chart__facet { fill: var(--al-bg); opacity: 0.2; }
+/* An answer is a sentence, so it may take two lines. */
+.al .al-palette__item.is-answer { height: auto; min-height: 40px; padding-block: 8px; & > .al-palette__label { white-space: normal; overflow: visible; } & > .al-palette__hint { flex: none; } }
+
+/* Links that stand alone are at least 24 px high, also with a mouse. */
+.al :is(.al-overview-what > a, .al-watch__text > header a, .al-case .al-cell__title > a) { display: inline-block; padding-block: 3px; margin-block: -3px; }
+.al .al-page__back { min-height: 24px; }
+.al .al-fold__head button { min-height: 24px; }
+.al .al-page__intro .al-btn { min-width: 24px; min-height: 24px; }

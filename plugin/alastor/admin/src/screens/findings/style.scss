@@ -1,0 +1,21 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+.al-findings-page { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--al-7); align-items: start; }
+.al-findings-side { display: grid; gap: var(--al-5); padding-left: var(--al-5); border-left: 1px solid var(--al-line); & .al-kv__row { display: block; } & dt { margin-bottom: 2px; } }
+.al-findings-read { max-width: var(--al-measure); }
+.al-findings-sub { font-size: var(--al-fs-13); font-weight: 600; }
+.al-findings-list { display: grid; gap: var(--al-1); overflow-wrap: anywhere; font-size: var(--al-fs-13); }
+.al-findings-item { padding-left: var(--al-3); border-left: 1px solid var(--al-line-strong); }
+.al-findings-why { display: block; }
+.al-findings-kept { display: grid; gap: var(--al-3); font-size: var(--al-fs-13); & li { display: grid; gap: 2px; justify-items: start; } }
+/* Grows once the comparison is there. On a phone it stays a sheet. */
+@media (min-width: 601px) { .al-dialog:has(.al-findings-diffs) { width: min(980px, calc(100vw - 32px)); max-width: none; } }
+@media (max-width: 1240px) {
+	.al-findings-page { grid-template-columns: minmax(0, 1fr); gap: var(--al-6); }
+	.al-findings-side { order: -1; padding: 0 0 var(--al-5); border-left: 0; border-bottom: 1px solid var(--al-line); & > .al-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--al-3) var(--al-5); } }
+}
+/* Seven choices: on a phone they stand in two columns instead of a line that has to be pushed. */
+@media (max-width: 600px) {
+	.al-findings-all .al-toolbar__main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); & > .al-search { grid-column: 1 / -1; } }
+	.al-findings-all .al-toolbar__filters { display: contents; }
+	.al .al-findings-all .al-toolbar__filters .al-btn { width: 100%; justify-content: space-between; }
+}

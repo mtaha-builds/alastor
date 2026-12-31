@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ALASTOR">
+<!-- Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later -->
+  <title>ALASTOR</title>
+  <defs>
+    <linearGradient id="ali-hl" gradientUnits="userSpaceOnUse" x1="200" y1="40" x2="104" y2="336"><stop offset="0" stop-color="#f8f6f2"/><stop offset="0.45" stop-color="#ece9e4"/><stop offset="1" stop-color="#c9c3b9"/></linearGradient>
+    <linearGradient id="ali-hr" gradientUnits="userSpaceOnUse" x1="268" y1="40" x2="436" y2="336"><stop offset="0" stop-color="#cfc9c0"/><stop offset="0.5" stop-color="#b0a99e"/><stop offset="1" stop-color="#8d857a"/></linearGradient>
+    <linearGradient id="ali-ll" gradientUnits="userSpaceOnUse" x1="74" y1="346" x2="246" y2="470"><stop offset="0" stop-color="#b6afa5"/><stop offset="1" stop-color="#989085"/></linearGradient>
+    <linearGradient id="ali-lr" gradientUnits="userSpaceOnUse" x1="438" y1="346" x2="266" y2="470"><stop offset="0" stop-color="#857d71"/><stop offset="1" stop-color="#6b6459"/></linearGradient>
+    <linearGradient id="ali-nl" gradientUnits="userSpaceOnUse" x1="250" y1="212" x2="170" y2="300"><stop offset="0" stop-color="#48423b"/><stop offset="1" stop-color="#1f1c19"/></linearGradient>
+    <linearGradient id="ali-nr" gradientUnits="userSpaceOnUse" x1="262" y1="212" x2="342" y2="300"><stop offset="0" stop-color="#312d29"/><stop offset="1" stop-color="#161412"/></linearGradient>
+    <radialGradient id="ali-bg" gradientUnits="userSpaceOnUse" cx="200" cy="130" r="420"><stop offset="0" stop-color="#1b1b1d"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#ali-bg)"/>
+  <g transform="translate(46.08 51) scale(0.82)">
+    <!-- inside of the hood -->
+    <path fill="#0b0b0c" d="M256 206A330 330 0 0 1 380 306L472 344L452 351.74L380 322A560 560 0 0 1 256 422A560 560 0 0 1 132 322L60 351.74L40 344L132 306A330 330 0 0 1 256 206Z"/>
+    <path fill="url(#ali-nl)" d="M256.5 205A330 330 0 0 0 132 306A173 173 0 0 1 256.5 253Z"/>
+    <path fill="url(#ali-nr)" d="M256 205A330 330 0 0 1 380 306A173 173 0 0 0 256 253Z"/>
+    <!-- lower plane -->
+    <path fill="url(#ali-ll)" d="M60 351.74A560 560 0 0 0 256 488L256.6 487.6V422.4L256 422A560 560 0 0 1 132 322Z"/>
+    <path fill="url(#ali-lr)" d="M452 351.74A560 560 0 0 1 256 488V422A560 560 0 0 0 380 322Z"/>
+    <!-- hood -->
+    <path fill="url(#ali-hl)" d="M256 12A942 942 0 0 0 40 344L132 306A330 330 0 0 1 256 206L256.6 205.6V12.6Z"/>
+    <path fill="url(#ali-hr)" d="M256 12A942 942 0 0 1 472 344L380 306A330 330 0 0 0 256 206Z"/>
+    <!-- thickness of the metal at the opening -->
+    <path fill="#8d857a" d="M256 206A330 330 0 0 0 132 306L138.6 303.3A325 325 0 0 1 256 212Z"/>
+    <path fill="#5b544b" d="M256 206A330 330 0 0 1 380 306L373.4 303.3A325 325 0 0 0 256 212Z"/>
+    <!-- eye -->
+    <path fill="#e8a552" d="M160 306A465.8 465.8 0 0 1 238 296.35A18 18 0 0 0 274 296.35A465.8 465.8 0 0 1 352 306A156.1 156.1 0 0 1 160 306Z"/>
+    <path fill="#ffe2b4" d="M238 296.35A18 18 0 0 0 259 314.1A21.4 21.4 0 0 1 233.4 296.6Z"/>
+  </g>
+</svg>

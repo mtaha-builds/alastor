@@ -1,0 +1,35 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+.al-spam-form {
+	max-width: 420px;
+}
+
+.al-spam-detail {
+	padding-top: var(--al-3);
+}
+
+.al-spam-text {
+	margin: 0;
+	padding-inline-start: var(--al-3);
+	border-inline-start: 2px solid var(--al-line-strong);
+	overflow-wrap: anywhere;
+}
+
+.al-spam-reasons {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.al-spam-reasons li {
+	display: flex;
+	gap: var(--al-3);
+	padding-block: var(--al-1);
+}
+
+.al-spam-points {
+	flex: none;
+	min-width: 4ch;
+	color: var(--al-dim);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}

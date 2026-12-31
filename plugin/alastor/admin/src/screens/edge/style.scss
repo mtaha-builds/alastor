@@ -1,0 +1,20 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+.al-edge-form {
+	max-width: 480px;
+}
+
+.al-edge-steps {
+	max-width: 760px;
+	margin: 0;
+	padding-inline-start: var(--al-5);
+	list-style: decimal;
+
+	> li {
+		margin: 0 0 var(--al-4);
+		padding-inline-start: var(--al-1);
+	}
+
+	ul {
+		margin: var(--al-2) 0;
+	}
+}

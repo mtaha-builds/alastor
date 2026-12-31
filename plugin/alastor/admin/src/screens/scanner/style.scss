@@ -1,0 +1,32 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-scanner-choice {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+	gap: var(--al-5);
+}
+.al-scanner-checks {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+	gap: var(--al-2) var(--al-4);
+}
+.al-scanner-text { max-width: 68ch; }
+.al-scanner-hit {
+	padding-block: var(--al-4);
+	border-top: 1px solid var(--al-line);
+}
+.al-scanner-hit h3 { margin: 0; font-size: var(--al-fs-14); }
+.al-scanner-signs {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--al-fs-13);
+}
+.al-scanner-signs li {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--al-4);
+	padding-block: var(--al-1);
+	border-bottom: 1px solid var(--al-line);
+}
+.al-scanner-pattern { overflow-wrap: anywhere; }

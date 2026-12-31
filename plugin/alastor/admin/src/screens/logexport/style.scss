@@ -1,0 +1,38 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-logexport-choices { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--al-line); }
+
+.al-logexport-choices li {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) auto;
+	gap: var(--al-3);
+	align-items: start;
+	margin: 0;
+	padding: var(--al-4) 0;
+	border-bottom: 1px solid var(--al-line);
+}
+
+.al-logexport-choices svg { margin-top: 2px; color: var(--al-dim); }
+.al-logexport-choices p { max-width: var(--al-measure); margin: var(--al-1) 0 0; }
+.al-logexport-steps { margin: 0; padding-inline-start: var(--al-5); }
+.al-logexport-steps li { margin: 0 0 var(--al-1); }
+.al-logexport-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--al-2) var(--al-4); }
+.al-logexport-text { max-width: var(--al-measure); margin: 0; }
+.al-logexport-wrap { overflow-wrap: anywhere; }
+.al-logexport-sides { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--al-fs-13); }
+
+.al-logexport-sides th,
+.al-logexport-sides td {
+	padding: var(--al-2) var(--al-3) var(--al-2) 0;
+	border-bottom: 1px solid var(--al-line);
+	font-weight: 400;
+	text-align: start;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.al-logexport-sides thead th,
+.al-logexport-sides th[scope="row"] { color: var(--al-dim); }
+.al-logexport-sides th:first-child { width: 22%; }
+.al-logexport-sides td { font-family: var(--al-mono); }

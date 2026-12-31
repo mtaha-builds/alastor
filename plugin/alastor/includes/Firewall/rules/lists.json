@@ -1,0 +1,87 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "updated": "2026-12-28",
+ "copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+ "data": {
+  "crawlers": [
+   {
+    "name": "Googlebot",
+    "agent": "googlebot|adsbot-google|google-inspectiontool|storebot-google",
+    "domains": [
+     "googlebot.com",
+     "google.com",
+     "googleusercontent.com"
+    ]
+   },
+   {
+    "name": "Bingbot",
+    "agent": "bingbot|adidxbot|bingpreview",
+    "domains": [
+     "search.msn.com"
+    ]
+   },
+   {
+    "name": "Applebot",
+    "agent": "applebot",
+    "domains": [
+     "applebot.apple.com"
+    ]
+   },
+   {
+    "name": "YandexBot",
+    "agent": "yandex(?:bot|images|mobilebot|webmaster|metrika)",
+    "domains": [
+     "yandex.ru",
+     "yandex.net",
+     "yandex.com"
+    ]
+   },
+   {
+    "name": "Baiduspider",
+    "agent": "baiduspider",
+    "domains": [
+     "baidu.com",
+     "baidu.jp"
+    ]
+   },
+   {
+    "name": "Yahoo Slurp",
+    "agent": "yahoo! slurp",
+    "domains": [
+     "crawl.yahoo.net"
+    ]
+   }
+  ],
+  "decoys": [
+   "/.aws/credentials",
+   "/.ssh/id_rsa",
+   "/.svn/entries",
+   "/.vscode/sftp.json",
+   "/.htpasswd",
+   "/.DS_Store",
+   "/wp-config.php.bak",
+   "/wp-config.php.old",
+   "/wp-config.php.save",
+   "/wp-config.php~",
+   "/wp-config.txt",
+   "/wp-config.bak",
+   "/backup.sql",
+   "/dump.sql",
+   "/database.sql",
+   "/db.sql",
+   "/backup.zip",
+   "/site.zip",
+   "/www.zip",
+   "/phpinfo.php",
+   "/info.php",
+   "/adminer.php",
+   "/phpmyadmin/index.php",
+   "/pma/index.php",
+   "/administrator/index.php",
+   "/xmrlpc.php",
+   "/wp-content/debug.log.bak",
+   "/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php"
+  ]
+ }
+}

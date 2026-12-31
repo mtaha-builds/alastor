@@ -1,0 +1,34 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-tripwires-more { margin-top: var(--al-3); text-align: start; }
+
+.al-tripwires-note {
+	margin-top: var(--al-3);
+}
+
+.al-tripwires-text {
+	font-family: var(--al-sans);
+}
+
+.al-tripwires-steps {
+	display: grid;
+	gap: var(--al-3);
+	margin: var(--al-4) 0 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: var(--al-3);
+		margin: 0;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.al-tripwires-steps li {
+		grid-template-columns: 1fr;
+		gap: var(--al-1);
+	}
+}

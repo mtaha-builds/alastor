@@ -1,0 +1,120 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+/* ---------- Toolbar ---------- */
+.al-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--al-2) var(--al-4); margin-bottom: var(--al-3); }
+.al-toolbar__main, .al-toolbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--al-2); min-width: 0; }
+.al-toolbar__main { flex: 1; }
+.al-toolbar__filters { display: contents; }
+.al .al-search { position: relative; flex: 0 1 280px; min-width: 180px; & > .al-icon { position: absolute; left: 11px; top: 9px; color: var(--al-dim); } & > input.al-input { padding: 0 34px; &::-webkit-search-cancel-button { display: none; } } & > .al-btn { position: absolute; right: 3px; top: 3px; } }
+.al-filter__value { margin-left: 6px; }
+.al .al-filter.is-on .al-btn { border-color: var(--al-dim); }
+.al-filter__option { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 5px 10px; border-radius: 5px; font-size: var(--al-fs-13); cursor: pointer; &:hover { background: var(--al-hover); } & > span:nth-of-type(1) { flex: 1; } & > input { margin-top: 0 !important; } }
+
+/* ---------- Tabs ---------- */
+.al-tabs { display: flex; gap: var(--al-5); overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--al-line); &::-webkit-scrollbar { display: none; } }
+.al .al-tabs__tab { position: relative; flex: none; padding: 9px 0 10px; color: var(--al-dim); font-size: var(--al-fs-14); text-decoration: none; white-space: nowrap; transition: color var(--al-fast); &:hover { color: var(--al-text); } &:focus-visible { outline-offset: -2px; } &.is-active { color: var(--al-text); font-weight: 500; &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--al-text); } } }
+.al-tabs__count { margin-left: 6px; color: var(--al-dim); font-size: var(--al-fs-13); font-weight: 400; }
+.al-tabpanel { padding-top: var(--al-5); }
+
+/* ---------- Table ---------- */
+.al-table { min-width: 0; & > .al-notice { margin-bottom: var(--al-3); } }
+.al-table__scroll { overflow-x: auto; overflow-y: hidden; margin: 0 -2px; padding: 0 2px; }
+.al-table table { width: 100%; font-size: var(--al-fs-13); }
+.al-table th { height: 36px; padding: 0 var(--al-3); border-bottom: 1px solid var(--al-line-strong); color: var(--al-dim); white-space: nowrap; vertical-align: middle; }
+.al-table td { padding: 10px var(--al-3); border-bottom: 1px solid var(--al-line); vertical-align: middle; overflow-wrap: anywhere; line-height: 1.45; }
+.al-table--dense td { padding-top: 6px; padding-bottom: 6px; }
+.al-table :is(th, td):first-child { padding-left: 4px; }
+.al-table :is(th, td):last-child { padding-right: 4px; }
+.al-table .al-num { text-align: right; }
+@media (hover: hover) { .al .al-table tr[data-row]:not(.is-picked):hover { background: var(--al-hover); } }
+.al .al-table tr[data-row] { transition: background-color var(--al-fast); &.is-link:active { background: var(--al-active); transition-duration: 0ms; } &.is-open { background: var(--al-hover); } &.is-link { cursor: pointer; } &.is-picked { background: var(--al-active); } &:focus-visible { outline: 2px solid var(--al-focus); outline-offset: -2px; border-radius: 4px; } }
+.al-table tr.is-open > td { border-bottom-color: transparent; }
+/* Ruled lines where the rows will be. The clipped bars keep the height of the text they stand for. */
+.al-table__loading .al-table__check .al-skel { clip-path: none; }
+.al-table__loading .al-skel { clip-path: inset(4px 0 round 3px); }
+.al-table.is-refreshing tbody { opacity: 0.55; transition: opacity var(--al-slow) 150ms; }
+.al .al-table__sort { display: inline-flex; align-items: center; gap: 4px; height: 24px; font-weight: 500; color: inherit; & > .al-icon { opacity: 0; transition: opacity var(--al-fast); } &:hover { color: var(--al-text); & > .al-icon { opacity: 0.6; } } &:focus-visible > .al-icon { opacity: 0.6; } &.is-on { color: var(--al-text); & > .al-icon { opacity: 1; } } }
+.al-num .al-table__sort { flex-direction: row-reverse; }
+.al-table__check { width: 32px; & .al-check { width: 16px; gap: 0; } & .al-check input { margin: 0 !important; } }
+.al-table__more { width: 36px; text-align: right; & .al-icon { transition: transform 160ms var(--al-ease-move); } & [aria-expanded="true"] .al-icon { transform: rotate(180deg); } }
+.al-table__inner { animation: al-drop 160ms var(--al-ease); }
+.al-table__detail > td { padding: 2px var(--al-3) var(--al-4) !important; background: var(--al-hover); & dl { display: grid; gap: 8px; } & dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--al-3); } & dt { color: var(--al-dim); } }
+.al-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--al-2); min-height: 44px; margin-bottom: var(--al-2); padding: 6px 8px 6px 14px; border-radius: var(--al-r); background: var(--al-active); font-size: var(--al-fs-13); & > span:first-child { margin-right: var(--al-2); font-weight: 500; } & > .al-btn:last-child { margin-left: auto; } }
+.al-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--al-2); padding-top: var(--al-3); font-size: var(--al-fs-13); }
+.al-pager__controls { display: flex; align-items: center; gap: var(--al-2); }
+.al-pager__at { min-width: 44px; text-align: center; }
+
+/* ---------- Timeline ---------- */
+.al-timeline { display: grid; gap: var(--al-5); & :is(h2, h3, h4) { margin-bottom: var(--al-2); font-size: var(--al-fs-13); } & li { position: relative; display: grid; grid-template-columns: 60px 12px minmax(0, 1fr); gap: 0 var(--al-3); padding-bottom: var(--al-4); font-size: var(--al-fs-13); overflow-wrap: anywhere; & > time { color: var(--al-dim); white-space: nowrap; } } & li:not(:last-child)::before { content: ""; position: absolute; left: 77.5px; top: 20px; bottom: 0; width: 1px; background: var(--al-line); } & li:last-child { padding-bottom: 0; } }
+.al-timeline__mark { display: grid; place-items: center; width: 12px; height: 20px; }
+
+/* ---------- Code and diff ---------- */
+.al-codeblock { border: 1px solid var(--al-line); border-radius: var(--al-r); background: var(--al-surface); overflow: hidden; min-width: 0; }
+.al-codeblock__bar { display: flex; align-items: center; gap: 2px; min-height: 38px; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--al-line); font-size: var(--al-fs-13); }
+.al-codeblock__label { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--al-4); overflow-wrap: anywhere; & .al-dim { display: inline-flex; align-items: center; gap: 6px; } }
+.al-codeblock__scroll { overflow: auto; padding: 8px 0; scrollbar-width: thin; scrollbar-color: var(--al-line-strong) transparent; &:focus-visible { outline-offset: -2px !important; } }
+.al-codeblock__lines { display: inline-block; min-width: 100%; vertical-align: top; }
+.al-codeblock__foot { padding: 9px 14px; border-top: 1px solid var(--al-line); font-size: var(--al-fs-13); }
+.al .al-line { display: flex; font-family: var(--al-mono); font-size: 12.5px; line-height: 20px; & > code { flex: 1; font-size: inherit; padding-right: 14px; white-space: pre; tab-size: 4; } &.is-marked { background: var(--al-medium-bg); box-shadow: inset 2px 0 var(--al-medium); } }
+.is-wrapped .al-line > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.is-wrapped .al-codeblock__lines { display: block; }
+/* Drawn by CSS so that copying the text leaves the numbers out. */
+.al-line__no { flex: none; width: 48px; padding-right: 14px; text-align: right; color: var(--al-dim); user-select: none; &::before { content: attr(data-no); } }
+.al-diff .al-line__no { width: 42px; padding-right: 10px; }
+.al-line__sign { flex: none; width: 18px; user-select: none; }
+.al-line--add { background: var(--al-add-bg); & > .al-line__sign { color: var(--al-ok); } }
+.al-line--del { background: var(--al-del-bg); & > .al-line__sign { color: var(--al-critical); } }
+.al-diff__hunk { display: flex; gap: var(--al-3); padding: 5px 14px; margin: 8px 0; border-block: 1px solid var(--al-line); color: var(--al-dim); font-size: var(--al-fs-12); &:first-child { margin-top: -8px; border-top: 0; } }
+.al-diff__count { display: inline-flex; gap: 10px; margin-right: 6px; font-weight: 500; }
+
+/* ---------- Charts ---------- */
+.al-chart { min-width: 0; }
+.al-chart__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--al-4); margin-bottom: var(--al-3); & > .al-btn { margin-left: auto; font-size: var(--al-fs-12); } }
+.al-chart__title { font-weight: 600; }
+.al-chart__legend { order: 1; flex: 1 0 100%; display: inline-flex; flex-wrap: wrap; gap: 4px var(--al-4); font-size: var(--al-fs-13); & > span { display: inline-flex; align-items: center; gap: 6px; } }
+.al-chart i { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+.al-chart__plot { position: relative; & svg { display: block; overflow: visible; outline-offset: 4px; &:focus-visible { outline: 2px solid var(--al-focus); border-radius: 4px; } } & text { fill: var(--al-dim); font-size: 11.5px; font-family: var(--al-sans); } & path, & g { transition: opacity var(--al-fast); } }
+.al-chart__grid { stroke: var(--al-line); &.is-base { stroke: var(--al-line-strong); } }
+.al-chart__cross { stroke: var(--al-dim); }
+.al-chart__tip { position: absolute; top: 0; display: grid; gap: 1px; padding: 7px 11px; background: var(--al-raised); border-radius: var(--al-r); box-shadow: 0 0 0 1px var(--al-line-strong); font-size: 12.5px; white-space: nowrap; pointer-events: none; z-index: 5; & > span { display: flex; align-items: center; gap: 6px; } & b { font-weight: 600; } }
+.al-chart__table { overflow: auto; & table { width: 100%; font-size: var(--al-fs-13); } & :is(th, td) { padding: 6px 4px; border-bottom: 1px solid var(--al-line); } & tbody th { font-weight: 400; } }
+
+/* A chart is drawn once, when it first appears. */
+.is-fresh .al-chart__bar { transform-box: fill-box; transform-origin: 50% 100%; animation: al-grow var(--al-sheet) var(--al-ease); }
+.is-fresh .al-chart__reveal { transform-box: fill-box; transform-origin: 0 50%; animation: al-reveal 320ms var(--al-ease-move); }
+@keyframes al-grow { from { transform: scaleY(0); } }
+@keyframes al-reveal { from { transform: scaleX(0); } }
+
+/* A narrow table: each row is a short block. The table keeps its roles, so it is read out as before. */
+.al-table__order { display: flex; justify-content: flex-end; margin-bottom: var(--al-1); }
+.al-table.is-stacked {
+	& .al-table__scroll { overflow: visible; } /* Rows wrap here, so nothing has to be pushed sideways. */
+	& table, & tbody { display: block; }
+	& thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	& tr { display: flex; flex-wrap: wrap; align-items: center; gap: 3px var(--al-4); position: relative; padding: 12px 4px; border-bottom: 1px solid var(--al-line); }
+	& tr:first-child { border-top: 1px solid var(--al-line-strong); }
+	& tr.is-open { border-bottom-color: transparent; }
+	& tr > td { display: block; width: auto; padding: 0; border: 0; text-align: start; color: var(--al-dim); & .al-cell__title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
+	& tr > td.is-main { flex: 1 0 100%; color: var(--al-text); font-size: var(--al-fs-14); }
+	& tr > td:not(.is-main) .al-cell { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; } /* Two short facts share the one line of small print. */
+	& tr:has(> .al-table__more) > td.is-main { padding-inline-end: 44px; }
+	& tr:has(> .al-table__check) { padding-inline-start: 36px; }
+	& tr > td.al-table__check { position: absolute; top: 14px; inset-inline-start: 4px; }
+	& tr > td.al-table__more { position: absolute; top: 2px; inset-inline-end: -8px; & .al-btn { width: 44px; height: 44px; } }
+	& td[data-label]::before { content: attr(data-label) " "; margin-inline-end: 4px; }
+	& td[data-label] { color: var(--al-text); &::before { color: var(--al-dim); } }
+	& tr.al-table__detail { padding: 0 4px 14px; background: var(--al-hover); & > td { flex: 1 1 100%; padding: 0 !important; background: none; color: var(--al-text); } }
+}
+.al-panel--flush .al-table.is-stacked tr > td.al-table__more { inset-inline-end: 0; }
+.al-panel--flush .al-table.is-stacked tr:not(:has(> .al-table__check)) { padding-inline: var(--al-4); }
+
+@media (max-width: 600px) {
+	.al .al-search { order: -1; flex: 1 1 100%; & > input.al-input { height: 40px; } & > .al-icon { top: 12px; } & > .al-btn { top: 6px; } }
+	.al-toolbar__main { flex: 1 1 100%; }
+	.al-tag--plain { white-space: normal; align-items: baseline; & .al-mark { flex: none; } }
+	/* The filters stay in one line that can be pushed sideways. */
+	.al-toolbar__filters { display: flex; align-items: center; flex-wrap: wrap; flex: 0 1 auto; gap: var(--al-2); min-width: 0; max-width: calc(100% + 2 * var(--al-gutter)); margin-inline: calc(var(--al-gutter) * -1); padding: 2px var(--al-gutter); overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } & > * { flex: none; } }
+	.al-table td { padding-left: var(--al-2); padding-right: var(--al-2); }
+	.al-table th { padding-left: var(--al-2); padding-right: var(--al-2); }
+	.al-timeline li { grid-template-columns: 58px 12px minmax(0, 1fr); gap: 0 10px; &:not(:last-child)::before { left: 73.5px; } }
+}

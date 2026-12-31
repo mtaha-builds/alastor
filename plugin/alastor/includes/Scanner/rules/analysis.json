@@ -1,0 +1,451 @@
+{
+	"schema": 1,
+	"version": "1.0.3",
+	"updated": "2026-12-30",
+	"copyright": "Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later",
+	"rules": [
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-101",
+			"group": "execution",
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Runs code sent by a visitor",
+			"reason": "Text from the request reaches a place that runs it as PHP. Anyone who knows the address can run any code on this site."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-102",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "high",
+			"title": "Runs code that was hidden by encoding",
+			"reason": "The file decodes a text and runs the result as PHP. Nobody can read what it does without decoding it first.",
+			"limitation": "A few commercial plugins hide their licence check this way."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-103",
+			"group": "execution",
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Runs code loaded from another server",
+			"reason": "The file loads text from another address and runs it as PHP. Whoever controls that address controls this site."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-104",
+			"group": "execution",
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Runs a system command sent by a visitor",
+			"reason": "Text from the request is used as a complete command for the server."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-105",
+			"group": "execution",
+			"severity": "critical",
+			"confidence": "high",
+			"title": "Calls a function named by a visitor",
+			"reason": "The name of the function to call comes from the request, so a visitor can choose any PHP function."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-106",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Loads a file named by a visitor",
+			"reason": "The complete path of an included PHP file comes from the request.",
+			"limitation": "A badly written plugin can do this without bad intent. It is dangerous in both cases."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-107",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Writes a file as told by a visitor",
+			"reason": "The content and the name, or encoded content, of a new file come straight from the request. This is how a file is planted."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-108",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "high",
+			"title": "Runs a hidden system command",
+			"reason": "A command for the server is decoded first and then run."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-109",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Puts text from a visitor into a system command",
+			"reason": "Text from the request is part of a command for the server, and no function that makes it safe was seen.",
+			"limitation": "It can also be a weakness in an honest plugin."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-111",
+			"group": "obfuscation",
+			"severity": "high",
+			"confidence": "high",
+			"title": "Calls a function under a hidden name",
+			"reason": "The name of the function is decoded or put together from pieces, and the call gets text from the request, from another server or from an encoded block."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-113",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Saves code from another server as a PHP file",
+			"reason": "The file loads text from another address and writes it to a file that ends in .php.",
+			"limitation": "Some plugins install their own parts this way."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-114",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Runs code kept in the database",
+			"reason": "The file reads a text from the settings of the site and runs it as PHP. The real code is not in any file, so a comparison of files does not show it.",
+			"limitation": "A plugin for code snippets can do this on purpose."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-115",
+			"group": "execution",
+			"severity": "high",
+			"confidence": "high",
+			"title": "Loads a picture file as PHP",
+			"reason": "The file includes a picture or icon as if it were PHP. Pictures hold no code, so the picture named here most likely does. Look at that file too."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "spam.mail",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-116",
+			"group": "mail",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Lets a visitor send mail to anyone",
+			"reason": "The recipient and the words of a mail both come from the request, and no check was seen before it. Strangers can send spam through this server.",
+			"limitation": "A form that sends visitors a copy of their own message can look the same. It should ask for a nonce or a CAPTCHA."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "backdoor.account",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-117",
+			"group": "account",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Signs in the account a visitor asks for",
+			"reason": "The request decides that somebody is signed in, and no check of a password or a permission was seen before it. Anyone who knows the address could get into that account.",
+			"limitation": "A plugin for sign-in links can do its check in another file. Look for that check before you act."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "injection.skimmer",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-118",
+			"group": "skimmer",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "Sends a complete form to another address",
+			"reason": "Everything a visitor typed into a form is packed and sent on, without choosing single fields. Stolen passwords and card data leave a site this way.",
+			"limitation": "Some form and payment plugins pass a form on to their own service. Check whose address this is."
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "backdoor.account",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored. Then change the passwords of everyone who signed in since the file appeared.",
+			"id": "AL-PHP-119",
+			"group": "account",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Hands on passwords typed at login",
+			"reason": "The code gets the password of somebody who signs in, and sends it to another address or writes it to a file. WordPress never does that.",
+			"limitation": "A plugin that lets another service check the password sends it there on purpose. Check whose address this is."
+		},
+		{
+			"version": "2",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-120",
+			"group": "obfuscation",
+			"severity": "medium",
+			"confidence": "medium",
+			"title": "The code is hidden on purpose",
+			"reason": "Several signs together show that the code was made hard to read. The points of each sign are listed.",
+			"limitation": "Paid plugins sometimes protect their code in the same way.",
+			"scored": true
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "malware.php",
+			"in": [
+				"php"
+			],
+			"recommendation": "Compare the file with a clean copy of the same version. If you do not know it, move it to quarantine: the file can be restored.",
+			"id": "AL-PHP-121",
+			"group": "webshell",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Looks like a remote control page (web shell)",
+			"reason": "One file runs commands, changes files as told by the visitor and shows facts about the server. The points of each trait are listed.",
+			"limitation": "File manager and server tools have some of the same traits.",
+			"scored": true
+		},
+		{
+			"version": "1",
+			"method": "heuristic",
+			"type": "injection.skimmer",
+			"in": [
+				"php"
+			],
+			"recommendation": "Stop taking card payments until you know what this is. Compare the file with the original, and look at the file it writes to.",
+			"id": "AL-PHP-122",
+			"group": "skimmer",
+			"severity": "high",
+			"confidence": "medium",
+			"title": "Writes card details to a file",
+			"reason": "A card number or its check code from a form is written to a file on this server. Stolen card data is often collected this way and fetched later.",
+			"limitation": "A payment plugin that keeps a careless log for its developer looks the same. That is a risk too: card details must not be kept in files."
+		}
+	],
+	"data": {
+		"obfuscation": {
+			"medium": 50,
+			"high": 80,
+			"signs": {
+				"eval": [
+					20,
+					"runs text as code"
+				],
+				"decode": [
+					5,
+					"decodes text"
+				],
+				"decode_nested": [
+					25,
+					"decodes text more than once"
+				],
+				"packed_text": [
+					25,
+					"holds a long encoded block"
+				],
+				"hidden_call": [
+					35,
+					"calls a function whose name is hidden"
+				],
+				"split_decode": [
+					40,
+					"cuts the name of a decoding function into pieces"
+				],
+				"split_name": [
+					40,
+					"cuts the name of a dangerous function into pieces"
+				],
+				"escaped_name": [
+					45,
+					"writes the name of a dangerous function in character codes"
+				],
+				"escaped_text": [
+					8,
+					"writes readable text in character codes"
+				],
+				"globals_call": [
+					25,
+					"calls functions out of the list of global variables"
+				],
+				"odd_names": [
+					25,
+					"uses variable names made of O, 0, I and l"
+				],
+				"goto": [
+					4,
+					"jumps around with goto",
+					10
+				],
+				"chr": [
+					2,
+					"builds text one character at a time",
+					12
+				],
+				"long_line": [
+					10,
+					"has a line of more than 5,000 characters"
+				],
+				"quiet": [
+					5,
+					"switches error messages off"
+				]
+			}
+		},
+		"webshell": {
+			"high": 65,
+			"signs": {
+				"command": [
+					20,
+					"runs system commands"
+				],
+				"command_shell_exec": [
+					5,
+					"knows more than one way to run commands"
+				],
+				"command_passthru": [
+					5,
+					"knows more than one way to run commands"
+				],
+				"command_popen": [
+					5,
+					"knows more than one way to run commands"
+				],
+				"command_proc_open": [
+					5,
+					"knows more than one way to run commands"
+				],
+				"read_input": [
+					20,
+					"opens files or folders named by the visitor"
+				],
+				"change_input": [
+					20,
+					"deletes, renames or changes files named by the visitor"
+				],
+				"write_input": [
+					20,
+					"writes text from the visitor to a file"
+				],
+				"upload": [
+					10,
+					"accepts uploads"
+				],
+				"server_facts": [
+					12,
+					"shows facts about the server"
+				],
+				"quiet": [
+					5,
+					"switches error messages off"
+				],
+				"plain": [
+					8,
+					"is a single script without classes"
+				]
+			},
+			"minus": {
+				"wordpress": [
+					25,
+					"uses WordPress functions for permission and events"
+				]
+			}
+		}
+	}
+}

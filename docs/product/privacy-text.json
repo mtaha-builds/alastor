@@ -1,0 +1,557 @@
+{
+	"format": "alastor-privacy-text",
+	"version": 1,
+	"language": "en",
+	"checked": "2026-12-28",
+	"about": "Short privacy texts for the Privacy screen and for the privacy policy guide of WordPress. The full text is PRIVACY.md. Texts are English source strings. Put a value from the settings in place of each {placeholder}. Show a text only when its show_when is true.",
+	"placeholders": {
+		"event_days": {
+			"setting": "general.event_retention_days",
+			"default": 90
+		},
+		"finding_days": {
+			"setting": "general.finding_retention_days",
+			"default": 180
+		},
+		"login_days": {
+			"setting": "login.log_days",
+			"default": 30
+		},
+		"firewall_days": {
+			"setting": "firewall.keep_days",
+			"default": 30
+		},
+		"session_guard_days": {
+			"setting": "session_guard.keep_days",
+			"default": 30
+		},
+		"geo_days": {
+			"setting": "geo.keep_days",
+			"default": 14
+		},
+		"captcha_name": {
+			"setting": "login.captcha",
+			"default": "",
+			"note": "Cloudflare Turnstile or hCaptcha"
+		},
+		"captcha_privacy": {
+			"setting": "login.captcha",
+			"default": "",
+			"note": "The privacy address of the same service, from services below"
+		}
+	},
+	"short": [
+		{
+			"id": "local",
+			"text": "ALASTOR runs on your own server and keeps its data there."
+		},
+		{
+			"id": "developer",
+			"text": "The author of ALASTOR receives nothing. There is no ALASTOR server, no tracking, no advertising and no account."
+		},
+		{
+			"id": "from_start",
+			"text": "From the start, ALASTOR sends alerts by email to the administration address of your site. It compares your files with the official ones from WordPress.org only after you allow it. ALASTOR contacts other services only after you switch them on."
+		},
+		{
+			"id": "server_address",
+			"text": "Every service that is contacted sees the IP address of your server."
+		},
+		{
+			"id": "free",
+			"text": "ALASTOR is free for everyone, on any number of sites. A service that you connect yourself can have its own prices and terms."
+		},
+		{
+			"id": "delete",
+			"text": "You can delete stored records on this screen. To remove everything, switch on \"Delete everything when ALASTOR is deleted\" in the settings before you delete the plugin."
+		},
+		{
+			"id": "log_days",
+			"text": "The activity log is kept for {event_days} days. Resolved findings, and dismissed ones that no check sees any more, are kept for {finding_days} days."
+		},
+		{
+			"id": "export_limit",
+			"text": "The export and erase tools of WordPress cover the records of a user account: the activity log, the login log, known devices, the firewall log, the session guard, passkeys and the list of administrators. They do not cover records with only an IP address, such as blocked addresses, the log of country rules and tripwires. They also do not cover findings, incidents, reports, saved files, sent messages or backups."
+		},
+		{
+			"id": "responsible",
+			"text": "You decide what is recorded on your site. In most countries this makes you responsible for telling your visitors and users about it."
+		}
+	],
+	"policy_guide": [
+		{
+			"id": "intro",
+			"show_when": "always",
+			"html": "<p class=\"privacy-policy-tutorial\">This text describes what ALASTOR does with its current settings. Read it, change it to fit your site, and remove what does not apply. ALASTOR cannot know which laws apply to you.</p><h3>Security of this site</h3><p>We use the security plugin ALASTOR to protect this site. It runs on our own server. Its author receives no data from us.</p>"
+		},
+		{
+			"id": "activity",
+			"show_when": "always",
+			"html": "<p>We record security events, such as logins, failed logins and changes made by users: what was done, the time, the user name and the IP address. We keep these records for {event_days} days.</p>"
+		},
+		{
+			"id": "login",
+			"show_when": "module:login",
+			"html": "<p>When somebody logs in or tries to, we record the user name, the IP address, the browser, the time and the result. We use this to stop people who guess passwords and keep it for {login_days} days.</p><p>For each user we also remember up to 20 devices, with browser, IP address and the time of the first and last login, for one year after the last login. This lets us warn about an unknown device. The cookie <code>alastor_device_</code> followed by 12 characters is set for this when you log in and lasts one year. If you use two-step login, the cookie <code>alastor_second_step</code> connects the two steps and lasts 10 minutes.</p>"
+		},
+		{
+			"id": "session_guard",
+			"show_when": "module:session_guard",
+			"html": "<p>To notice when somebody else uses a login, we record for sessions of users who work on this site the browser, the operating system, the last IP address, the country and the network. This ends with the session. If something changes suddenly, we keep a record of it for {session_guard_days} days. For this we set a cookie with a random value when you use the site while you are logged in. Its name starts with <code>alastor_browser_</code> and it lasts one year.</p>"
+		},
+		{
+			"id": "firewall",
+			"show_when": "module:firewall",
+			"html": "<p>We check requests to this site for attacks. If a request looks like an attack, or is too large to check completely, we record the IP address, the page, the browser and, where there is one, a short part of the suspicious text. We may block the address. We keep these records for {firewall_days} days.</p>"
+		},
+		{
+			"id": "live",
+			"show_when": "state:live=on",
+			"html": "<p>At times we watch the requests to this site as they arrive, to find faults and attacks. For this we record the time, the page, the answer, a shortened IP address and the name of the browser. We keep these records for at most 24 hours.</p>"
+		},
+		{
+			"id": "email_step",
+			"show_when": "setting:login.email_step!=off",
+			"html": "<p>If you choose a code by email as the second step of your login, we send the code to the email address of your account. The message names the IP address from which somebody signs in.</p>"
+		},
+		{
+			"id": "approval",
+			"show_when": "setting:approval.mode!=off",
+			"html": "<p>If you create an account yourself, an administrator looks at your user name and email address before you can log in. We note that the account waits, and since when.</p>"
+		},
+		{
+			"id": "crawlers",
+			"show_when": "setting:firewall.crawlers!=off",
+			"html": "<p>If a visitor claims to be a search engine, our server looks up the IP address in the domain name system to check this. We keep the result for 7 days.</p>"
+		},
+		{
+			"id": "geo",
+			"show_when": "setting:geo.mode!=off",
+			"html": "<p>We work out the country of a visitor from the IP address, on our own server, to apply our access rules. If a rule applies, we record the IP address, the country, the page and the time for {geo_days} days. The IP address is not sent to anyone for this.</p>"
+		},
+		{
+			"id": "captcha",
+			"show_when": "setting:login.captcha!=off",
+			"html": "<p class=\"privacy-policy-tutorial\">Some countries require consent before a visitor's browser loads a service like this one.</p><p>Our login page uses {captcha_name} to keep out automated programs. Your browser loads it from that company, which receives your IP address and details of your browser, and can set cookies. Read its <a href=\"{captcha_privacy}\">privacy policy</a>.</p>"
+		},
+		{
+			"id": "breach",
+			"show_when": "setting:login.breach",
+			"html": "<p>When you log in or choose a password, we check whether the password is known from a data breach. We send the first 5 characters of a hash of the password to Have I Been Pwned. The password and your user name are not sent.</p>"
+		},
+		{
+			"id": "edge",
+			"show_when": "setting:edge.auto_push",
+			"html": "<p>We send IP addresses that we block to Cloudflare, so that they are blocked there as well. Read the <a href=\"https://www.cloudflare.com/privacypolicy/\">privacy policy of Cloudflare</a>.</p>"
+		},
+		{
+			"id": "messages",
+			"show_when": "setting:notifications.enabled",
+			"html": "<p class=\"privacy-policy-tutorial\">If you use Slack, Teams, Discord, Telegram or a webhook, name the service here.</p><p>Alerts about security events are sent to the people who look after this site. They can contain user names and IP addresses.</p>"
+		},
+		{
+			"id": "backups",
+			"show_when": "module:backup",
+			"html": "<p class=\"privacy-policy-tutorial\">If you store backups with another company, name it here and say in which country it stores them.</p><p>We make backups of this site. They contain everything that is stored on the site, including personal data.</p>"
+		},
+		{
+			"id": "rights",
+			"show_when": "always",
+			"html": "<p class=\"privacy-policy-tutorial\">Say here how people can reach you. The export and erase tools of WordPress cover the records of a user account. They do not cover records with only an IP address, findings, incidents, reports, saved files, sent messages and backups. Check these yourself before you answer a request.</p><p>You can ask us which of these data we have about you, and ask us to delete them.</p>"
+		}
+	],
+	"services": [
+		{
+			"id": "wordpress_org",
+			"name": "WordPress.org",
+			"hosts": [
+				"api.wordpress.org",
+				"downloads.wordpress.org",
+				"core.svn.wordpress.org",
+				"plugins.svn.wordpress.org",
+				"themes.svn.wordpress.org"
+			],
+			"feature": "integrity",
+			"used_for": "Compares your files with the official ones and shows the official copy of a file.",
+			"sent": "Names and versions of WordPress, plugins and themes, the language and, for one file, its name. Left out are plugins and themes that WordPress.org did not know when WordPress last looked for updates, and those whose header names another update address. When the full check-up asks WordPress to look for updates, WordPress also sends the address of the site, the versions of PHP and the database, and the number of users.",
+			"when": "Once a day, during a malware scan if a file of WordPress is too large to read, once a week in the full check-up, when you start a check, and when you open the official copy of a file. A hub also asks for the versions on its connected sites.",
+			"stop": "Switch off \"Compare my files with WordPress.org\" under Settings > General. ALASTOR then refuses every contact with WordPress.org.",
+			"visitor_data": false,
+			"terms": "https://wordpress.org/about/",
+			"privacy": "https://wordpress.org/about/privacy/",
+			"credit": ""
+		},
+		{
+			"id": "wpvulnerability",
+			"name": "WPVulnerability",
+			"hosts": [
+				"www.wpvulnerability.net"
+			],
+			"feature": "vulnerability",
+			"used_for": "Known holes in WordPress, plugins and themes.",
+			"sent": "Names of plugins and themes, and the WordPress version.",
+			"when": "Once a day, after you switch it on.",
+			"stop": "Switch it off under Vulnerabilities.",
+			"visitor_data": false,
+			"terms": "https://www.wpvulnerability.com/license/",
+			"privacy": "https://www.wpvulnerability.com/privacy/",
+			"credit": "Vulnerability data from WPVulnerability"
+		},
+		{
+			"id": "osv",
+			"name": "OSV, run by Google",
+			"hosts": [
+				"api.osv.dev"
+			],
+			"feature": "vulnerability",
+			"used_for": "Second source for known holes.",
+			"sent": "Names of plugins and themes.",
+			"when": "Once a day, after you switch it on.",
+			"stop": "Switch it off under Vulnerabilities.",
+			"visitor_data": false,
+			"terms": "https://google.github.io/osv.dev/data/",
+			"privacy": "https://policies.google.com/privacy",
+			"credit": "Vulnerability data from OSV.dev (CC BY 4.0). CVE © The MITRE Corporation"
+		},
+		{
+			"id": "cisa_kev",
+			"name": "CISA",
+			"hosts": [
+				"www.cisa.gov"
+			],
+			"feature": "vulnerability",
+			"used_for": "List of holes that were used in real attacks.",
+			"sent": "Nothing about the site.",
+			"when": "Once a day, after you switch it on.",
+			"stop": "Switch it off under Vulnerabilities.",
+			"visitor_data": false,
+			"terms": "https://www.cisa.gov/sites/default/files/licenses/kev/license.txt",
+			"privacy": "https://www.cisa.gov/privacy-policy",
+			"credit": "Source: CISA Known Exploited Vulnerabilities catalog"
+		},
+		{
+			"id": "db_ip",
+			"name": "DB-IP",
+			"hosts": [
+				"download.db-ip.com"
+			],
+			"feature": "geo",
+			"used_for": "List of countries and address ranges.",
+			"sent": "Nothing about the site or its visitors.",
+			"when": "About once a month, while country rules are on.",
+			"stop": "Switch it off under Countries and lists.",
+			"visitor_data": false,
+			"terms": "https://db-ip.com/tos.php",
+			"privacy": "https://db-ip.com/privacy.php",
+			"credit": "<a href=\"https://db-ip.com\">IP Geolocation by DB-IP</a>"
+		},
+		{
+			"id": "iptoasn",
+			"name": "IPtoASN",
+			"hosts": [
+				"iptoasn.com"
+			],
+			"feature": "networks",
+			"used_for": "List of networks and their address ranges.",
+			"sent": "Nothing about the site or its visitors.",
+			"when": "About every two weeks, while network data is on.",
+			"stop": "Switch it off under Networks.",
+			"visitor_data": false,
+			"terms": "https://iptoasn.com/",
+			"privacy": "",
+			"credit": ""
+		},
+		{
+			"id": "spamhaus_drop",
+			"name": "Spamhaus DROP",
+			"hosts": [
+				"www.spamhaus.org"
+			],
+			"feature": "threatlists",
+			"used_for": "List of address ranges used for attacks.",
+			"sent": "Nothing about the site or its visitors.",
+			"when": "Once a day, while the list is on.",
+			"stop": "Switch it off under Countries and lists.",
+			"visitor_data": false,
+			"terms": "https://www.spamhaus.org/blocklists/drop-fair-use-policy/",
+			"privacy": "https://www.spamhaus.org/privacy-notice/",
+			"credit": "Data: Spamhaus DROP, © 2026 The Spamhaus Project SLU"
+		},
+		{
+			"id": "cins_army",
+			"name": "CINS Army list",
+			"hosts": [
+				"cinsscore.com"
+			],
+			"feature": "threatlists",
+			"used_for": "List of addresses seen in attacks.",
+			"sent": "Nothing about the site or its visitors.",
+			"when": "Once a day, while the list is on.",
+			"stop": "Switch it off under Countries and lists.",
+			"visitor_data": false,
+			"terms": "https://cinsscore.com/",
+			"privacy": "",
+			"credit": "Data: CINS Army list, Sentinel IPS"
+		},
+		{
+			"id": "tor_exits",
+			"name": "Tor exit list",
+			"hosts": [
+				"check.torproject.org"
+			],
+			"feature": "threatlists",
+			"used_for": "Addresses through which users of the Tor network reach websites. They are not attackers as such.",
+			"sent": "Nothing about the site or its visitors.",
+			"when": "Every 6 hours, while the list is on.",
+			"stop": "Switch it off under Countries and lists.",
+			"visitor_data": false,
+			"terms": "https://metrics.torproject.org/collector.html",
+			"privacy": "",
+			"credit": "Data: The Tor Project"
+		},
+		{
+			"id": "abuseipdb",
+			"name": "AbuseIPDB",
+			"hosts": [
+				"api.abuseipdb.com"
+			],
+			"feature": "threatlists",
+			"used_for": "List of reported addresses, with your own key.",
+			"sent": "Your key. No addresses of visitors.",
+			"when": "Once a day, while the list is on.",
+			"stop": "Switch it off under Countries and lists.",
+			"visitor_data": false,
+			"terms": "https://www.abuseipdb.com/legal",
+			"privacy": "https://www.abuseipdb.com/privacy",
+			"credit": "Data: AbuseIPDB"
+		},
+		{
+			"id": "cloudflare_dns",
+			"name": "Cloudflare 1.1.1.1 for Families",
+			"hosts": [
+				"security.cloudflare-dns.com"
+			],
+			"feature": "reputation",
+			"used_for": "Checks whether your site is on a warning list.",
+			"sent": "The domain of your site.",
+			"when": "Once a day, after you switch it on.",
+			"stop": "Switch it off under Site reputation.",
+			"visitor_data": false,
+			"terms": "https://www.cloudflare.com/website-terms/",
+			"privacy": "https://www.cloudflare.com/privacypolicy/",
+			"credit": "Source: Cloudflare"
+		},
+		{
+			"id": "google_web_risk",
+			"name": "Google Web Risk",
+			"hosts": [
+				"webrisk.googleapis.com"
+			],
+			"feature": "reputation",
+			"used_for": "Checks whether Google warns about your site, with your own key.",
+			"sent": "The address of your site and your key.",
+			"when": "Once a day, after you switch it on.",
+			"stop": "Switch it off under Site reputation.",
+			"visitor_data": false,
+			"terms": "https://cloud.google.com/terms/service-terms",
+			"privacy": "https://policies.google.com/privacy",
+			"credit": "Advisory provided by Google"
+		},
+		{
+			"id": "google_safe_browsing",
+			"name": "Google Safe Browsing",
+			"hosts": [
+				"safebrowsing.googleapis.com"
+			],
+			"feature": "reputation",
+			"used_for": "Checks whether Google warns about your site, with your own key. For non-commercial use only.",
+			"sent": "The address of your site and your key.",
+			"when": "Once a day, after you switch it on.",
+			"stop": "Switch it off under Site reputation.",
+			"visitor_data": false,
+			"terms": "https://developers.google.com/safe-browsing/terms",
+			"privacy": "https://policies.google.com/privacy",
+			"credit": "Advisory provided by Google"
+		},
+		{
+			"id": "jetpack_ranges",
+			"name": "Jetpack",
+			"hosts": [
+				"jetpack.com"
+			],
+			"feature": "firewall",
+			"used_for": "The published address ranges of Jetpack, so that automatic bans never cut its connection.",
+			"sent": "Nothing about your site or visitors.",
+			"when": "About once a week, only while Jetpack is connected and the firewall or a tripwire bans addresses by itself.",
+			"stop": "Switch automatic bans off under Firewall, Settings, and under Tripwires.",
+			"visitor_data": false,
+			"terms": "https://wordpress.com/tos/",
+			"privacy": "https://automattic.com/privacy/",
+			"credit": ""
+		},
+		{
+			"id": "pwned_passwords",
+			"name": "Have I Been Pwned",
+			"hosts": [
+				"api.pwnedpasswords.com"
+			],
+			"feature": "login",
+			"used_for": "Checks whether a password is known from a data breach.",
+			"sent": "The first 5 characters of a hash of the password. Never the password or the user name.",
+			"when": "When somebody logs in or sets a password, after you switch it on.",
+			"stop": "Switch it off under Login security.",
+			"visitor_data": false,
+			"terms": "https://haveibeenpwned.com/TermsOfUse",
+			"privacy": "https://haveibeenpwned.com/Privacy",
+			"credit": "Password check by Have I Been Pwned"
+		},
+		{
+			"id": "turnstile",
+			"name": "Cloudflare Turnstile",
+			"hosts": [
+				"challenges.cloudflare.com"
+			],
+			"feature": "login",
+			"used_for": "Keeps automated programs out of the login page.",
+			"sent": "The browser of each visitor of the login page contacts Cloudflare. Your server sends the IP address and the answer to the test.",
+			"when": "When somebody opens the login page or logs in, after you switch it on.",
+			"stop": "Switch it off under Login security.",
+			"visitor_data": true,
+			"terms": "https://www.cloudflare.com/website-terms/",
+			"privacy": "https://www.cloudflare.com/turnstile-privacy-policy/",
+			"credit": ""
+		},
+		{
+			"id": "hcaptcha",
+			"name": "hCaptcha",
+			"hosts": [
+				"js.hcaptcha.com",
+				"api.hcaptcha.com"
+			],
+			"feature": "login",
+			"used_for": "Keeps automated programs out of the login page.",
+			"sent": "The browser of each visitor of the login page contacts hCaptcha. Your server sends the IP address and the answer to the test.",
+			"when": "When somebody opens the login page or logs in, after you switch it on.",
+			"stop": "Switch it off under Login security.",
+			"visitor_data": true,
+			"terms": "https://www.hcaptcha.com/terms",
+			"privacy": "https://www.hcaptcha.com/privacy",
+			"credit": "This site is protected by hCaptcha and its <a href=\"https://www.hcaptcha.com/privacy\">Privacy Policy</a> and <a href=\"https://www.hcaptcha.com/terms\">Terms of Service</a> apply."
+		},
+		{
+			"id": "cloudflare_api",
+			"name": "Cloudflare",
+			"hosts": [
+				"api.cloudflare.com"
+			],
+			"feature": "edge",
+			"used_for": "Changes the protection settings of your own Cloudflare account and blocks addresses there.",
+			"sent": "Your token, the changes, and the IP addresses to block.",
+			"when": "When you connect, change something there, or ALASTOR adds or removes a blocked address there.",
+			"stop": "Disconnect under Network protection.",
+			"visitor_data": true,
+			"terms": "https://www.cloudflare.com/website-terms/",
+			"privacy": "https://www.cloudflare.com/privacypolicy/",
+			"credit": ""
+		},
+		{
+			"id": "slack",
+			"name": "Slack",
+			"hosts": [
+				"hooks.slack.com"
+			],
+			"feature": "channels",
+			"used_for": "Sends alerts to your channel.",
+			"sent": "Site address, titles, file paths, user names and IP addresses.",
+			"when": "When an alert is sent, after you enter an address.",
+			"stop": "Remove the address under Notifications.",
+			"visitor_data": true,
+			"terms": "https://slack.com/terms-of-service",
+			"privacy": "https://slack.com/trust/privacy/privacy-policy",
+			"credit": ""
+		},
+		{
+			"id": "teams",
+			"name": "Microsoft Teams",
+			"hosts": [
+				"*.api.powerplatform.com",
+				"*.logic.azure.com",
+				"*.webhook.office.com"
+			],
+			"feature": "channels",
+			"used_for": "Sends alerts to your channel.",
+			"sent": "Site address, titles, file paths, user names and IP addresses.",
+			"when": "When an alert is sent, after you enter an address.",
+			"stop": "Remove the address under Notifications.",
+			"visitor_data": true,
+			"terms": "https://www.microsoft.com/servicesagreement",
+			"privacy": "https://www.microsoft.com/privacy/privacystatement",
+			"credit": ""
+		},
+		{
+			"id": "discord",
+			"name": "Discord",
+			"hosts": [
+				"discord.com",
+				"discordapp.com"
+			],
+			"feature": "channels",
+			"used_for": "Sends alerts to your channel.",
+			"sent": "Site address, titles, file paths, user names and IP addresses.",
+			"when": "When an alert is sent, after you enter an address.",
+			"stop": "Remove the address under Notifications.",
+			"visitor_data": true,
+			"terms": "https://discord.com/terms",
+			"privacy": "https://discord.com/privacy",
+			"credit": ""
+		},
+		{
+			"id": "telegram",
+			"name": "Telegram",
+			"hosts": [
+				"api.telegram.org"
+			],
+			"feature": "channels",
+			"used_for": "Sends alerts to your chat.",
+			"sent": "Site address, titles, file paths, user names and IP addresses.",
+			"when": "When an alert is sent, after you enter a token.",
+			"stop": "Remove the token under Notifications.",
+			"visitor_data": true,
+			"terms": "https://telegram.org/tos",
+			"privacy": "https://telegram.org/privacy",
+			"credit": ""
+		}
+	],
+	"services_without_fixed_host": [
+		{
+			"id": "fleet_hub",
+			"feature": "fleet",
+			"text": "Another site that you connect as the hub receives open findings, versions, names of plugins and themes, known holes, times of checks and backup and protection settings and, if you allow it, names, sizes and checksums of code files. If you allow it, the hub also opens your home page and notes whether it answered."
+		},
+		{
+			"id": "fleet_reach",
+			"feature": "fleet",
+			"text": "If this site is the hub and you switch it on, it opens the home pages of the connected sites that allow it. They see the IP address of this server. Nothing about you or your visitors is sent."
+		},
+		{
+			"id": "log_copy",
+			"feature": "logexport",
+			"text": "The places you enter for a copy of the activity log receive its entries. You choose for each place whether user names and IP addresses go along."
+		},
+		{
+			"id": "webhook",
+			"feature": "channels",
+			"text": "Your own webhook receives the same as an alert: site address, titles, file paths, user names and IP addresses."
+		},
+		{
+			"id": "backup_storage",
+			"feature": "backup",
+			"text": "Your own storage (S3, SFTP or FTPS) receives your backups with everything in them. Without encryption, nothing is sent until you confirm that the backups may leave unencrypted."
+		},
+		{
+			"id": "rule_updates",
+			"feature": "rule_updates",
+			"text": "New detection rules can be downloaded once a day after you turn it on. They wait three days or for your decision before they are used. No address is set at the moment, so nothing is contacted. Nothing about your site or its visitors is sent. As with any web request, the other server sees the address of yours."
+		}
+	]
+}

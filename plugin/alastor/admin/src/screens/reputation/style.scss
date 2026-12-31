@@ -1,0 +1,12 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+.al-reputation-steps {
+	max-width: 760px;
+	margin: 0;
+	padding-inline-start: var(--al-5);
+	list-style: decimal;
+
+	li {
+		margin: 0 0 var(--al-3);
+		padding-inline-start: var(--al-1);
+	}
+}

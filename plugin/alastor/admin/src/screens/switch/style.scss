@@ -1,0 +1,11 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+.al-switch-steps {
+	margin: 0;
+	padding-inline-start: var(--al-5);
+	list-style: decimal;
+
+	li {
+		margin: 0 0 var(--al-2);
+		padding-inline-start: var(--al-1);
+	}
+}

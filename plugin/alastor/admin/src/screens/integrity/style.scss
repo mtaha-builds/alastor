@@ -1,0 +1,23 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-integrity-text {
+	max-width: 76ch;
+	margin: 0;
+}
+
+.al-integrity-note {
+	margin: var(--al-3) 0 0;
+	font-size: var(--al-fs-13);
+}
+
+.al-integrity-events {
+	display: grid;
+	gap: var(--al-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.al-integrity-warn {
+	margin-top: var(--al-4);
+}

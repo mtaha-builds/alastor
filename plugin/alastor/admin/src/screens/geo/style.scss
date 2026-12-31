@@ -1,0 +1,72 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+.al-geo-chosen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--al-2);
+	margin: 0 0 var(--al-2);
+	padding: 0;
+	list-style: none;
+}
+
+.al-geo-chosen li {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--al-1);
+	margin: 0;
+	padding-inline-start: var(--al-3);
+	border: 1px solid var(--al-line-strong);
+	border-radius: var(--al-r);
+	font-size: var(--al-fs-13);
+}
+
+.al-geo-rule {
+	max-width: 640px;
+}
+
+.al-geo-lists {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.al-geo-controls .al-field {
+	width: 100%;
+}
+
+.al-geo-credit {
+	margin: var(--al-4) 0 0;
+}
+
+.al-geo-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
+	gap: var(--al-4) var(--al-6);
+	margin: 0;
+	padding: var(--al-5) 0;
+	border-top: 1px solid var(--al-line);
+}
+
+.al-geo-list h3 {
+	margin: 0 0 var(--al-1);
+	font-size: var(--al-fs-16);
+}
+
+.al-geo-list p {
+	margin: 0 0 var(--al-2);
+	max-width: 62ch;
+	overflow-wrap: anywhere;
+}
+
+.al-geo-controls {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--al-3);
+}
+
+@media (max-width: 782px) {
+
+	.al-geo-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -1,0 +1,47 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+/* ---------- Drawings ---------- */
+/* Two facets of metal and one light. The light metal would lose its edge on paper, so there both facets are darker. */
+.al { --al-art-lit: #a29a8e; --al-art-shade: #5e5950; --al-art-line: #87837c; --al-art-dark: #17171a; }
+@mixin art-dark { --al-art-lit: #ded9d1; --al-art-shade: #857d71; --al-art-line: #858280; --al-art-dark: #000; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-al-theme]) .al:not([data-al-theme]),
+	:root:not([data-al-theme]) .al[data-al-theme="system"],
+	:root[data-al-theme="system"] .al { @include art-dark; }
+}
+:root:not([data-al-theme]) .al[data-al-theme="dark"],
+:root[data-al-theme="dark"] .al { @include art-dark; }
+
+.al-art { display: block; width: 240px; max-width: 100%; height: auto; overflow: visible; }
+.al-art__eye { transform-origin: 0 2px; &.is-rest { transform: scaleY(0.62); } }
+.al-art__light, .al-art__eye, .al-art__hang, .al-art__left, .al-art__right, .al-art__part, .al-art__bar, .al-art__slat { transform-box: fill-box; }
+.al-art__eye { transform-box: view-box; }
+
+/* Movement: once, when the drawing appears. It ends in the drawing as it stands, so nothing depends on it. */
+@media (prefers-reduced-motion: no-preference) {
+	.al-art__light { transform-origin: 50% 50%; animation: al-art-light 640ms var(--al-ease) backwards; }
+	.al-art__eye.is-rest { animation: al-art-rest 420ms 200ms var(--al-ease-move) backwards; }
+	.al-art__hang { transform-origin: 50% 0; animation: al-art-hang 640ms var(--al-ease) backwards; }
+	.al-art__left { animation: al-art-left 240ms var(--al-ease) backwards; }
+	.al-art__right { animation: al-art-right 240ms var(--al-ease) backwards; }
+	.al-art__part { animation: al-art-part 200ms var(--al-ease) backwards; &:nth-of-type(2) { animation-delay: 60ms; } &:nth-of-type(3) { animation-delay: 120ms; } }
+	.al-art__bar { animation: al-art-fade 200ms 240ms ease-out backwards; }
+	/* The end of a scan: the light passes under the files and each one is lit as it goes by. */
+	.is-arriving .al-art__light { transform-origin: 0 50%; animation-name: al-art-pass; }
+	.is-arriving .al-art__slat { animation: al-art-lit 160ms calc(var(--i, 0) * 34ms + 60ms) ease-out backwards; }
+	.is-arriving .al-art__eye { animation: al-art-open 240ms 400ms var(--al-ease) backwards; }
+}
+@keyframes al-art-light { from { opacity: 0; transform: scaleX(0.3); } }
+@keyframes al-art-pass { from { transform: scaleX(0); } }
+@keyframes al-art-rest { from { transform: scaleY(1); } }
+@keyframes al-art-open { from { opacity: 0; transform: scaleY(0.07); } }
+@keyframes al-art-hang { 0% { transform: rotate(-3deg); } 45% { transform: rotate(1.4deg); } 75% { transform: rotate(-0.5deg); } }
+@keyframes al-art-left { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes al-art-right { from { opacity: 0; transform: translateX(8px); } }
+@keyframes al-art-part { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes al-art-fade { from { opacity: 0; } }
+@keyframes al-art-lit { from { opacity: 0.18; } }
+
+/* An empty page: the drawing brings its own light, so the horizon is not drawn twice. */
+.al-empty > .al-art { margin-bottom: var(--al-4); }
+@media (max-width: 600px) { .al-empty > .al-art, .al-done > .al-art { width: 192px; } .al-empty:has(> .al-art) { padding-block: var(--al-5) var(--al-6); } }

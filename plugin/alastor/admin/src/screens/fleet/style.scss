@@ -1,0 +1,16 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-fleet-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--al-7) var(--al-6); align-items: start; }
+.al-fleet-right { display: flex; flex-wrap: wrap; gap: var(--al-1) var(--al-4); align-items: flex-start; justify-content: space-between; padding-bottom: var(--al-3); border-bottom: 1px solid var(--al-line); & > .al-check, & > .al-fleet-fixed { flex: 1 1 320px; max-width: 68ch; } }
+.al-fleet-counts { display: inline-flex; flex-wrap: wrap; gap: var(--al-1) var(--al-3); }
+.al-fleet-state { display: grid; gap: var(--al-1); }
+.al-fleet-reasons { display: grid; margin: 0; padding: 0; list-style: none; & > li { display: grid; grid-template-columns: 150px 1fr; gap: var(--al-1) var(--al-4); margin: 0; padding: var(--al-2) 0; border-bottom: 1px solid var(--al-line); } & > li:last-child { border-bottom: 0; } @media (max-width: 600px) { & > li { grid-template-columns: 1fr; } } }
+.al-fleet-choose { display: grid; gap: var(--al-3); max-height: 340px; padding: var(--al-1); overflow: auto; }
+.al-fleet-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--al-4) var(--al-5); align-items: end; }
+.al-fleet-form { max-width: 1080px; }
+.al-fleet-label { align-items: flex-start; }
+.al-fleet-end { justify-content: flex-end; flex-wrap: nowrap; }
+.al-fleet-sheet { display: block; width: 100%; border: 1px solid var(--al-line); border-radius: var(--al-r-panel); background: #fff; } /* Paper stays white in dark mode. */
+.al-fleet-logo { display: inline-flex; padding: var(--al-3); border: 1px solid var(--al-line); border-radius: var(--al-r); background: #fff; & > img { display: block; max-height: 48px; max-width: 200px; } }
+.al-fleet-steps { display: grid; gap: var(--al-2); margin: 0; padding-inline-start: var(--al-5); list-style: decimal; & > li { margin: 0; padding-inline-start: var(--al-1); } }
+.al-dialog .al-fleet-choose { margin-inline: calc(var(--al-1) * -1); } /* Room for the focus ring, without moving the boxes. */

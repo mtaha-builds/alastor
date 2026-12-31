@@ -1,0 +1,12 @@
+/* Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later */
+
+.al-database-wrap { overflow-wrap: anywhere; }
+
+.al-database-findings {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li { display: flex; gap: var(--al-3); align-items: baseline; margin: 0; padding: var(--al-2) 0; border-top: 1px solid var(--al-line); overflow-wrap: anywhere; }
+	li > :first-child { flex: none; }
+}

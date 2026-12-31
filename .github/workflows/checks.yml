@@ -1,0 +1,107 @@
+# Checks every proposed change. Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later
+# "pull_request" (never "pull_request_target"): code from outside runs without secrets and with read access only.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:                     # release.yml runs the same checks.
+
+permissions: {}
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.5']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, sodium, zip
+          coverage: none
+      - name: PHP syntax
+        run: |
+          find plugin/alastor tools -name '*.php' -not -path '*/vendor/*' -not -path '*/node_modules/*' -print0 \
+            | xargs -0 -n 1 -P 4 php -l > lint.txt || { grep -v '^No syntax errors' lint.txt; exit 1; }
+      - name: Tests that need no WordPress
+        run: php tools/feed/tests/run.php
+      - name: Rule files and decisions
+        run: php tools/feed/feed.php check
+      - name: Version numbers
+        run: php tools/ci/version.php
+
+  wordpress:                         # The PHP tests inside a real WordPress: the oldest and the newest supported pair.
+    name: tests (PHP ${{ matrix.php }}, WordPress ${{ matrix.wordpress }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.2', wordpress: '6.5' }
+          - { php: '8.5', wordpress: latest }
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: tests
+          MARIADB_DATABASE: alastor_tests
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/test-site
+        with:
+          php: ${{ matrix.php }}
+          wordpress: ${{ matrix.wordpress }}
+      - name: PHPUnit
+        working-directory: plugin/alastor
+        run: composer install --no-interaction --no-progress
+      - name: Tests
+        working-directory: plugin/alastor
+        env:
+          PHP_CLI_SERVER_WORKERS: 4
+        run: |
+          php -S localhost:8080 -t "$ALASTOR_TEST_WP" "$GITHUB_WORKSPACE/tools/ci/router.php" > "$RUNNER_TEMP/server.log" 2>&1 &
+          composer test
+      - name: Time of the firewall rules
+        run: php tools/benchmark/firewall.php limit
+      - name: What PHP noted
+        if: failure()
+        run: tail -n 100 "$ALASTOR_TEST_WP/wp-content/debug.log" || true
+
+  admin:                             # Can the admin screens be built from the source?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: plugin/alastor
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
