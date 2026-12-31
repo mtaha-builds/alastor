@@ -4,13 +4,15 @@ This file lists what changed in each version of ALASTOR. The newest version is a
 
 Version numbers have three parts, for example 1.2.3. The last part rises for fixes, the middle part for new features, and the first part when something changes that you need to act on.
 
-## 1.0.1 (not released yet)
+## 1.0.1 (2026-12-31)
 
 ### Fixed
 
 - The malware scanner reported "Calls a function named by a visitor" for a normal helper that reads form fields, when the helper had a test with a question mark inside. It no longer does. Real cases are still found.
 - The malware scanner now also follows the first part of the short form `a ?: b`. Harmful code could hide there.
 - The overview warned that ALASTOR cannot reach the owner by email when WordPress runs on the owner's own computer (`localhost`, `127.0.0.1`, names that end in `.test`, or a private address with the environment type `local`). Such a computer normally sends no email. On every other site the warning stays.
+- The automated tests for the auto-update decision used a WordPress test site that had turned auto-updates off at the server level. The decision function returned nothing in that state, so the tests could not see the real rule. The test site no longer sets that switch. The decision itself, and auto-updates on real sites, are unchanged.
+- The automated tests for the list of known vulnerable plugins named a theme that the newest WordPress ships with. Older WordPress used the earlier name, which the tests now accept too.
 
 ### Changed
 
