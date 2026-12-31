@@ -9,7 +9,8 @@ use PHPUnit\Framework\TestCase;
 
 require_once dirname( __DIR__ ) . '/fixtures/OwnSettings.php';
 
-/** The list of known holes that comes with ALASTOR, used when the outside services are refused. */
+/** The list of known holes that comes 50
+ *  ALASTOR, used when the outside services are refused. */
 final class KnownHolesTest extends TestCase {
 
 	use OwnSettings;
@@ -24,7 +25,7 @@ final class KnownHolesTest extends TestCase {
 		$this->rows = (array) $wpdb->get_results( 'SELECT * FROM ' . Db::table( 'vulns' ), ARRAY_A );
 		$wpdb->query( 'DELETE FROM ' . Db::table( 'vulns' ) );
 		$all        = [ [ '', '', '999.2', 'lt' ] ];
-		$this->list = [ 'theme' => [ 'twentytwentyfive' => [
+		$this->list = [ 'theme' => [ 'twentytwentyfour' => [
 			[ 'CVE-2025-90001', $all, 6.1, '2025-03-04', '' ],
 			[ 'CVE-2025-10001', $all, 9.8, '2025-03-05', '2025-04-01' ],
 			[ 'CVE-2020-00001', [ [ '', '', '0.0.1', 'lt' ] ], 9.8, '2020-01-01', '' ],
@@ -60,7 +61,7 @@ final class KnownHolesTest extends TestCase {
 	}
 
 	private function theme(): array {
-		return array_values( array_filter( Inventory::report(), static fn( $c ) => 'theme:twentytwentyfive' === $c['id'] ) )[0];
+		return array_values( array_filter( Inventory::report(), static fn( $c ) => 'theme:twentytwentyfour' === $c['id'] ) )[0];
 	}
 
 	private function open(): array {
@@ -90,7 +91,7 @@ final class KnownHolesTest extends TestCase {
 	}
 
 	public function test_a_private_name_is_compared_here(): void {
-		Settings::update( 'vulnerability', [ 'enabled' => true, 'private' => [ 'twentytwentyfive' ] ] );
+		Settings::update( 'vulnerability', [ 'enabled' => true, 'private' => [ 'twentytwentyfour' ] ] );
 		$this->assertSame( 'vulnerable', $this->theme()['state'] );
 	}
 
@@ -98,7 +99,7 @@ final class KnownHolesTest extends TestCase {
 		global $wpdb;
 		Watch::settle();
 		$this->assertCount( 1, $this->open() );
-		$wpdb->insert( Db::table( 'vulns' ), [ 'kind' => 'theme', 'slug' => 'twentytwentyfive', 'records' => '[]', 'raw' => '[]', 'wpv_at' => time(), 'osv_at' => time() ] );
+		$wpdb->insert( Db::table( 'vulns' ), [ 'kind' => 'theme', 'slug' => 'twentytwentyfour', 'records' => '[]', 'raw' => '[]', 'wpv_at' => time(), 'osv_at' => time() ] );
 		$this->assertSame( [ 'none', [] ], [ $this->theme()['state'], $this->theme()['matches'] ] );
 		Watch::settle();
 		$this->assertCount( 0, $this->open() );
@@ -114,7 +115,7 @@ final class KnownHolesTest extends TestCase {
 		$set = static function () use ( &$kev ) {
 			return $kev;
 		};
-		$offer = static fn() => (object) [ 'response' => [ 'twentytwentyfive' => [ 'new_version' => '998.1' ] ] ];
+		$offer = static fn() => (object) [ 'response' => [ 'twentytwentyfour' => [ 'new_version' => '998.1' ] ] ];
 		add_filter( 'pre_option_' . Sources::KEV, $set );
 		try {
 			$first = Inventory::report();
@@ -127,16 +128,16 @@ final class KnownHolesTest extends TestCase {
 			$this->assertSame( '2025-05-05', array_column( $this->theme()['matches'], 'exploited_since', 'id' )['CVE-2025-90001'], 'A new list of used holes counts.' );
 			$this->assertSame( ++$made, Inventory::$made );
 
-			$this->list['theme']['twentytwentyfive'] = [];
+			$this->list['theme']['twentytwentyfour'] = [];
 			Known::forget();
 			$this->assertSame( [ 'unchecked', [] ], [ $this->theme()['state'], $this->theme()['matches'] ], 'So does another built-in list.' );
 			$this->assertSame( ++$made, Inventory::$made );
 
-			Settings::update( 'vulnerability', [ 'private' => [ 'twentytwentyfive' ] ] );
+			Settings::update( 'vulnerability', [ 'private' => [ 'twentytwentyfour' ] ] );
 			$this->assertSame( 'private', $this->theme()['state'], 'So does a setting.' );
 			Settings::update( 'vulnerability', [ 'private' => [] ] );
 
-			$wpdb->insert( Db::table( 'vulns' ), [ 'kind' => 'theme', 'slug' => 'twentytwentyfive', 'records' => '[]', 'raw' => '[]', 'wpv_at' => time(), 'osv_at' => time() ] );
+			$wpdb->insert( Db::table( 'vulns' ), [ 'kind' => 'theme', 'slug' => 'twentytwentyfour', 'records' => '[]', 'raw' => '[]', 'wpv_at' => time(), 'osv_at' => time() ] );
 			$this->assertSame( 'none', $this->theme()['state'], 'So does an answer of a service.' );
 			$wpdb->query( 'UPDATE ' . Db::table( 'vulns' ) . ' SET closed = 1' );
 			$this->assertTrue( $this->theme()['closed'] );
