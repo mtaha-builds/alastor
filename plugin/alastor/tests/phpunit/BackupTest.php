@@ -261,14 +261,19 @@ final class BackupTest extends TestCase {
 		$scope  = Api::restore_scope( $row['id'], [ 'what' => 'both', 'tables' => null, 'paths' => null, 'config' => false ] );
 		$id     = Module::launch( 'backup.restore', $scope + [ 'ticket' => RestoreJob::ticket( $scope ) ] );
 		$seen   = false;
+		$phases = [];
 		// The budget per step is tight (0.02s), so the whole restore — scan,
 		// copy and proof — can take many iterations, especially on a CI
-		// runner that is busy or has more plugin files to walk. The cap just
-		// prevents an infinite loop if something is actually wrong; the real
-		// termination check is $job->active() below.
+		// runner that is busy or has more plugin files to walk. Loop until
+		// the job is no longer active; the high cap only guards against an
+		// infinite loop if something is actually wrong.
 		for ( $i = 0; $i < 3000; $i++ ) {
 			$job = Jobs::run( $id, new Alastor\Core\Budget( 0.02 ) );
-			if ( ! $seen && 'proof' === ( $job->checkpoint['phase'] ?? '' ) ) {
+			$phase = (string) ( $job->checkpoint['phase'] ?? '' );
+			if ( '' !== $phase && ( empty( $phases ) || end( $phases ) !== $phase ) ) {
+				$phases[] = $phase;
+			}
+			if ( ! $seen && 'proof' === $phase ) {
 				$seen = true;
 				$this->assertFileExists( ABSPATH . '.maintenance' );
 				$this->db->run( 'DELETE FROM jt1_pair WHERE b = 200' ); // Somebody interferes after the switch.
@@ -277,7 +282,7 @@ final class BackupTest extends TestCase {
 				break;
 			}
 		}
-		$this->assertTrue( $seen );
+		$this->assertTrue( $seen, sprintf( 'Never saw the "proof" phase in %d steps. Final state=%s, error=%s, phases seen: %s', $i + 1, $job->state, (string) $job->error, implode( ' -> ', $phases ) ) );
 		$this->assertSame( 'failed', $job->state );
 		$this->assertStringContainsString( 'put back', $job->error );
 		$this->assertSame( $tables, $this->sums( [ 'jt1_types', 'jt1_pair', 'jt1_big' ] ) );
