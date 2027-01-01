@@ -260,20 +260,15 @@ final class BackupTest extends TestCase {
 		$files  = $this->hashes();
 		$scope  = Api::restore_scope( $row['id'], [ 'what' => 'both', 'tables' => null, 'paths' => null, 'config' => false ] );
 		$id     = Module::launch( 'backup.restore', $scope + [ 'ticket' => RestoreJob::ticket( $scope ) ] );
-		$seen   = false;
-		$phases = [];
-		// The budget per step is tight (0.02s), so the whole restore — scan,
-		// copy and proof — can take many iterations, especially on a CI
-		// runner that is busy or has more plugin files to walk. Loop until
-		// the job is no longer active; the high cap only guards against an
-		// infinite loop if something is actually wrong.
-		for ( $i = 0; $i < 3000; $i++ ) {
-			$job = Jobs::run( $id, new Alastor\Core\Budget( 0.02 ) );
-			$phase = (string) ( $job->checkpoint['phase'] ?? '' );
-			if ( '' !== $phase && ( empty( $phases ) || end( $phases ) !== $phase ) ) {
-				$phases[] = $phase;
-			}
-			if ( ! $seen && 'proof' === $phase ) {
+		$seen = false;
+		// Budget 0 means exactly one step per Jobs::run call: Jobs::work()
+		// loops `step()` while $budget->ok(), so a non-zero budget on a fast
+		// runner can zip through write → swap → proof → clean inside one
+		// Jobs::run call and the test never observes the 'proof' phase it
+		// needs to inject interference into.
+		for ( $i = 0; $i < 5000; $i++ ) {
+			$job = Jobs::run( $id, new Alastor\Core\Budget( 0 ) );
+			if ( ! $seen && 'proof' === ( $job->checkpoint['phase'] ?? '' ) ) {
 				$seen = true;
 				$this->assertFileExists( ABSPATH . '.maintenance' );
 				$this->db->run( 'DELETE FROM jt1_pair WHERE b = 200' ); // Somebody interferes after the switch.
@@ -282,7 +277,7 @@ final class BackupTest extends TestCase {
 				break;
 			}
 		}
-		$this->assertTrue( $seen, sprintf( 'Never saw the "proof" phase in %d steps. Final state=%s, error=%s, phases seen: %s', $i + 1, $job->state, (string) $job->error, implode( ' -> ', $phases ) ) );
+		$this->assertTrue( $seen );
 		$this->assertSame( 'failed', $job->state );
 		$this->assertStringContainsString( 'put back', $job->error );
 		$this->assertSame( $tables, $this->sums( [ 'jt1_types', 'jt1_pair', 'jt1_big' ] ) );
