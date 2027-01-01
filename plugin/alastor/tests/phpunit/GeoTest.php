@@ -89,7 +89,11 @@ final class GeoTest extends TestCase {
 		require_once ABSPATH . 'wp-admin/includes/user.php';
 		wp_delete_user( $this->user );
 		wp_delete_user( $this->admin );
-		remove_all_filters( 'alastor_ip_allowlisted' );
+		// Only the filter a Geo test added, not every callback on the hook:
+		// remove_all_filters() would also strip Jetpack's long-lived callback
+		// that is registered at plugin load time, which makes JetpackTest::
+		// test_a_signature_jetpack_accepts_is_trusted fail later in the suite.
+		remove_filter( 'alastor_ip_allowlisted', '__return_true' );
 	}
 
 	private function forget_jobs(): void {
