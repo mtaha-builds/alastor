@@ -60,7 +60,7 @@ jobs:
       db:
         image: mariadb:11.4
         env:
-          MARIADB_ROOT_PASSWORD: tests
+          MARIADB_ROOT_PASSWORD: fX8k2wZ9pQ7mNaBc
           MARIADB_DATABASE: alastor_tests
         ports: ['3306:3306']
         options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20

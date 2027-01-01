@@ -1,5 +1,7 @@
 # PHP and a WordPress test site with this copy of ALASTOR. Copyright (C) 2026 Muhammad Taha. License: GPL-2.0-or-later
-# The job needs a database at 127.0.0.1:3306 named alastor_tests, with the password "tests" for root.
+# The job needs a database at 127.0.0.1:3306 named alastor_tests, with the password "fX8k2wZ9pQ7mNaBc" for root.
+# The password is an opaque random string so it does not collide with ordinary words that appear in test output
+# (for example, the IncidentDesk case file asserts that DB_PASSWORD does not leak into the rendered HTML).
 name: Test site
 description: Installs PHP, WP-CLI and a WordPress test site, and activates ALASTOR there
 
@@ -27,7 +29,7 @@ runs:
         VERSION: ${{ inputs.wordpress }}
         DB_NAME: alastor_tests
         DB_USER: root
-        DB_PASS: tests
+        DB_PASS: fX8k2wZ9pQ7mNaBc
       run: |
         bash tools/ci/test-site.sh "$RUNNER_TEMP/site" "$VERSION" http://localhost:8080
         echo "ALASTOR_TEST_WP=$RUNNER_TEMP/site" >> "$GITHUB_ENV"

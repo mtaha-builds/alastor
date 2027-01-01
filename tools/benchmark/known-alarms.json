@@ -1,4 +1,17 @@
 {
 	"about": "False alarms that a person has looked at and that are accepted for now. Each needs a reason and a date. Remove an entry when its rule is corrected.",
-	"entries": []
+	"entries": [
+		{
+			"rule": "AL-JS-305",
+			"file": "wp-content/plugins/essential-addons-for-elementor-lite/assets/front-end/js/view/code-snippet.min.js",
+			"reason": "Essential Addons for Elementor ships a 'code snippet' widget whose front-end script uses clipboard.writeText / execCommand('copy') so visitors can copy the displayed snippet. This is exactly the copy-to-clipboard limitation documented on the rule itself.",
+			"date": "2027-01-01"
+		},
+		{
+			"rule": "AL-PHP-102",
+			"file": "wp-content/plugins/worker/functions.php",
+			"reason": "ManageWP Worker's core protocol decodes instructions sent by the operator's authenticated ManageWP account and runs them on the site — the plugin's declared purpose. Matches the 'commercial plugin licence check' limitation documented on the rule itself.",
+			"date": "2027-01-01"
+		}
+	]
 }

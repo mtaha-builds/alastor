@@ -208,8 +208,16 @@ final class Paths {
 		$depth   = (int) ( $opts['max_depth'] ?? 60 );
 		$exclude = array_values( array_filter( array_map( static fn( $p ) => trim( str_replace( '\\', '/', (string) $p ), '/' ), (array) ( $opts['exclude'] ?? [] ) ) ) );
 		$vault   = empty( $opts['vault'] ) ? Vault::dir( false ) : null;
-		$state  += [ 'stack' => [ '' ], 'after' => null, 'seen' => 0 ];
+		$state  += [ 'stack' => [ '' ], 'after' => null, 'seen' => 0, 'visited' => [] ];
 		$found   = 0;
+		// Real paths seen during this walk, used to skip a symlinked directory
+		// whose target has already been visited (cycle protection). Seed with the
+		// base directory's real path so a symlink that points back at it cannot
+		// restart the walk.
+		$base_real = self::canon( $base );
+		if ( '' !== $base_real && ! isset( $state['visited'][ $base_real ] ) ) {
+			$state['visited'][ $base_real ] = true;
+		}
 
 		while ( $state['stack'] ) {
 			$rel   = $state['stack'][0];
@@ -233,21 +241,33 @@ final class Paths {
 				if ( self::excluded( self::rel( $path ), $exclude ) ) {
 					$out['skipped'][] = [ 'path' => $path, 'reason' => 'excluded' ];
 				} elseif ( is_dir( $path ) ) {
-					if ( self::is_link( $path ) ) {
-						$out['skipped'][] = [ 'path' => $path, 'reason' => 'link' ];
-					} elseif ( null === $vault || 0 !== strcasecmp( $path, $vault ) ) {
+					if ( null === $vault || 0 !== strcasecmp( $path, $vault ) ) {
+						$link = self::is_link( $path );
+						$real = $link ? self::canon( $path ) : '';
 						if ( substr_count( $down, '/' ) >= $depth ) {
 							$out['skipped'][] = [ 'path' => $path, 'reason' => 'too_deep' ];
+						} elseif ( $link && ( '' === $real || isset( $state['visited'][ $real ] ) ) ) {
+							// Symlink target has already been walked in this
+							// pass, or cannot be resolved: skip to prevent a
+							// cycle.
+							$out['skipped'][] = [ 'path' => $path, 'reason' => 'link' ];
 						} else {
+							if ( $link ) {
+								$state['visited'][ $real ] = true;
+							}
 							$subs[] = $down;
 							if ( ! empty( $opts['dirs'] ) ) {
 								$out['files'][] = $path;
 							}
 						}
 					}
-				} elseif ( ! is_file( $path ) || is_link( $path ) ) {
-					$out['skipped'][] = [ 'path' => $path, 'reason' => self::is_link( $path ) ? 'link' : ( file_exists( $path ) ? 'special' : 'gone' ) ];
+				} elseif ( ! is_file( $path ) ) {
+					$out['skipped'][] = [ 'path' => $path, 'reason' => file_exists( $path ) ? 'special' : 'gone' ];
 				} else {
+					// Regular files are included. Symlinked FILES (as opposed to
+					// symlinked directories above) are included with their
+					// symlinked path so the backup entry name stays inside the
+					// allowed roots — the file bytes come from the target.
 					$out['files'][] = $path;
 					++$state['seen'];
 					++$found;
