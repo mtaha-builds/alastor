@@ -257,6 +257,16 @@ final class SafeUpdateFixesTest extends TestCase {
 			$this->assertSame( [ 'update', 'updating', true ], [ $next['phase'], Records::get( $c['key'] )['state'], is_file( ABSPATH . '.maintenance' ) ] );
 		} finally {
 			$other->close(); // As when the process of the first request ends.
+			// MariaDB releases a GET_LOCK held by a closed session asynchronously
+			// on the server, so briefly wait for it to become free before the
+			// next step, which asks for it with a 0-second timeout. Without
+			// this, on PHP 8.5 / MariaDB 11.4, the step can see the lock still
+			// held and return early, leaving the record in its 'updating' state
+			// instead of moving it to 'failed'.
+			global $wpdb;
+			for ( $i = 0; $i < 50 && '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT IS_FREE_LOCK(%s)', $lock ) ); $i++ ) {
+				usleep( 20000 );
+			}
 			$next = $h->step( $job, $c, new Budget( 5 ) )->checkpoint;
 			is_file( ABSPATH . '.maintenance' ) && unlink( ABSPATH . '.maintenance' );
 		}
