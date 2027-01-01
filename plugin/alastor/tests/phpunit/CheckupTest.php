@@ -33,6 +33,18 @@ final class CheckupTest extends TestCase {
 		foreach ( self::$made as $id ) {
 			$wpdb->delete( Db::table( 'findings' ), [ 'id' => $id ] );
 		}
+		// test_message_only_when_a_planned_check_up_got_worse registers a
+		// 'checkup_test' channel with Notifier::register_channel(). The
+		// Notifier keeps channels in a static property, so without an
+		// explicit removal the test channel would keep firing and returning
+		// true for every mail-sending test that runs later in the suite
+		// (OwnerAlertsTruthTest, SpamTest, …) — they expect a failed send
+		// to schedule a retry, but the leftover channel's truthy return
+		// makes Notifier::send report success and no retry is scheduled.
+		$channels = new \ReflectionProperty( \Alastor\Core\Notifier::class, 'channels' );
+		$list     = $channels->getValue();
+		unset( $list['checkup_test'] );
+		$channels->setValue( null, $list );
 	}
 
 	private function make( string $object = 'wp-content/uploads/alastor-checkup-none.txt', array $more = [] ): int {

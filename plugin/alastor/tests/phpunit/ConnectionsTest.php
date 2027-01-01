@@ -37,6 +37,16 @@ final class ConnectionsTest extends TestCase {
 
 	protected function tearDown(): void {
 		global $wpdb;
+		// Two tests in this class register a 'conntest' channel with
+		// Notifier::register_channel(). The Notifier stores channels in a
+		// static property, so without an explicit removal the test channel
+		// would keep firing (and returning truthy) for every mail-sending
+		// test that runs later in the suite, making OwnerAlertsTruthTest /
+		// SpamTest believe mail is always delivered. Drop it here.
+		$channels = new \ReflectionProperty( Notifier::class, 'channels' );
+		$list     = $channels->getValue();
+		unset( $list['conntest'] );
+		$channels->setValue( null, $list );
 		$_SERVER = $this->server;
 		$ids     = array_map( 'intval', $wpdb->get_col( 'SELECT id FROM ' . Db::table( 'findings' ) . " WHERE module = 'conntest' OR object LIKE '%alastor-connect-test%'" ) );
 		foreach ( $ids as $id ) {
