@@ -33,7 +33,13 @@ defined( 'DISABLE_WP_CRON' ) || define( 'DISABLE_WP_CRON', true ); // The benchm
 define( 'ALASTOR_VAULT_DIR', __DIR__ . '/wp-content/alastor-vault-test' );
 PHP
 run core install --url="$url" --title='ALASTOR tests' --admin_user=tester --admin_password="$(php -r 'echo bin2hex(random_bytes(16));')" --admin_email=tester@example.invalid --skip-email
-ln -s "$source" "$dir/wp-content/plugins/alastor"
+# Copy (not symlink) the plugin into the test site. A symlink places the
+# plugin folder outside ABSPATH, which makes every backup-walker test that
+# expects files inside the plugin folder to be counted fail (the walker
+# correctly refuses to follow a symlink out of the allowed roots — see
+# CoreTest::test_walk_does_not_follow_links). Copying keeps the plugin
+# where WordPress really installs it, so both safety and scan tests hold.
+cp -R "$source" "$dir/wp-content/plugins/alastor"
 # Readable addresses: without them the own login address stays off and its test fails.
 run eval '$GLOBALS["wp_rewrite"]->set_permalink_structure( "/%postname%/" ); flush_rewrite_rules();'
 run plugin activate alastor
