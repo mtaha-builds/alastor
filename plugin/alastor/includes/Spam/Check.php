@@ -25,17 +25,38 @@ final class Check {
 	/** A comment that was checked and is about to be stored. */
 	private static ?array $pending = null;
 
+	/** True once the fixed (settings-independent) hooks below have been added. */
+	private static bool $hooked = false;
+
 	/** Visitors meet this code, so an error in it is written down and never stops a page or a form. */
 	private static function safe( string $method ): \Closure {
 		return static fn( mixed $first = null, mixed ...$more ): mixed => Plugin::guard( 'spam.' . $method, static fn() => self::$method( $first, ...$more ), $first );
 	}
 
 	public static function hooks(): void {
-		add_action( 'comment_form', self::safe( 'comment_fields' ) );
-		add_action( 'register_form', self::safe( 'register_fields' ) );
-		add_action( 'alastor_spam_fields', self::safe( 'form_fields' ) );
-		add_filter( 'alastor_spam_check', self::safe( 'form' ), 10, 2 );
-		Forms::hooks();
+		// The fixed hooks are added only once per process. A second call (for
+		// example after spam.forms changed) must not duplicate them: a second
+		// pre_comment_approved callback would overwrite the pending verdict
+		// that Check::stored needs to write the spam-log row, and tests that
+		// re-read the reasons would see none.
+		if ( ! self::$hooked ) {
+			self::$hooked = true;
+			add_action( 'comment_form', self::safe( 'comment_fields' ) );
+			add_action( 'register_form', self::safe( 'register_fields' ) );
+			add_action( 'alastor_spam_fields', self::safe( 'form_fields' ) );
+			add_filter( 'alastor_spam_check', self::safe( 'form' ), 10, 2 );
+			Forms::hooks();
+			add_filter( 'pre_comment_approved', self::safe( 'comment' ), 20, 2 );
+			add_action( 'wp_insert_comment', self::safe( 'stored' ), 10, 2 );
+			add_filter( 'registration_errors', self::safe( 'registration' ), 99, 3 );
+			add_action( 'transition_comment_status', self::safe( 'moderated' ), 10, 3 );
+			add_action( 'deleted_comment', static fn( $id ) => Log::forget_comment( (int) $id ) );
+			add_filter( 'manage_edit-comments_columns', static fn( $columns ) => is_array( $columns ) && 'off' !== self::mode() ? $columns + [ 'alastor_spam' => __( 'Spam check', 'alastor' ) ] : $columns );
+			add_action( 'manage_comments_custom_column', [ self::class, 'column' ], 10, 2 );
+		}
+		// Settings-dependent: spam.forms can change at runtime, so a repeat
+		// call has to (re-)register its AJAX handlers. The guard above keeps
+		// the rest of the hooks from being added twice by that repeat call.
 		foreach ( 'off' === self::mode() ? [] : (array) Settings::get( 'spam.forms', [] ) as $action ) {
 			if ( Forms\WPForms::ACTION === $action && 'off' !== Forms::mode( 'wpforms' ) ) {
 				continue; // Checked there already. Twice would count the text as repeated.
@@ -44,13 +65,6 @@ final class Check {
 				add_action( $hook . $action, static fn() => Plugin::guard( 'spam.named', static fn() => self::named( wp_unslash( $_POST ) ), null ), -999 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- A form of WordPress or another plugin; it is only read to look for spam.
 			}
 		}
-		add_filter( 'pre_comment_approved', self::safe( 'comment' ), 20, 2 );
-		add_action( 'wp_insert_comment', self::safe( 'stored' ), 10, 2 );
-		add_filter( 'registration_errors', self::safe( 'registration' ), 99, 3 );
-		add_action( 'transition_comment_status', self::safe( 'moderated' ), 10, 3 );
-		add_action( 'deleted_comment', static fn( $id ) => Log::forget_comment( (int) $id ) );
-		add_filter( 'manage_edit-comments_columns', static fn( $columns ) => is_array( $columns ) && 'off' !== self::mode() ? $columns + [ 'alastor_spam' => __( 'Spam check', 'alastor' ) ] : $columns );
-		add_action( 'manage_comments_custom_column', [ self::class, 'column' ], 10, 2 );
 	}
 
 	public static function mode(): string {
